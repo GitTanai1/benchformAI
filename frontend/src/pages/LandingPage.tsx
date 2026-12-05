@@ -11,79 +11,79 @@ import type { NomeIcone } from '../components/Icone';
 
 const PASSOS: { titulo: string; texto: string; icone: NomeIcone }[] = [
   {
-    titulo: 'Escolha a vaga',
-    texto: 'Informe a stack e o nível (júnior, pleno ou sênior). Se quiser, cole a descrição de uma vaga real e envie seu currículo.',
+    titulo: 'Compose an assessment',
+    texto: 'Select versioned technical questions, competencies, and difficulty levels for the role.',
     icone: 'vaga',
   },
   {
-    titulo: 'Faça a entrevista',
-    texto: 'De 5 a 15 perguntas que se adaptam ao que você responde. Escreva ou responda falando.',
+    titulo: 'Collect evidence',
+    texto: 'Candidates work through objective, explanation, debugging, and coding questions in one secure workspace.',
     icone: 'conversa',
   },
   {
-    titulo: 'Receba o relatório',
-    texto: 'Nota, pontos fortes e o que melhorar, com a chance de praticar logo em seguida só o que ficou fraco.',
+    titulo: 'Review with context',
+    texto: 'Compare deterministic scores, response evidence, and reviewer decisions without automated rejection.',
     icone: 'relatorio',
   },
 ];
 
 const RECURSOS: { titulo: string; texto: string; icone: NomeIcone }[] = [
   {
-    titulo: 'Responda falando',
-    texto: 'Grave a resposta como numa entrevista de verdade. A IA transcreve e avalia.',
+    titulo: 'Evidence-first reports',
+    texto: 'Every score can be traced to a published question version and a captured response.',
     icone: 'microfone',
   },
   {
-    titulo: 'Perguntas sob medida',
-    texto: 'Com a vaga e o currículo, a entrevista confirma o que você declarou e cobra o que a vaga pede.',
+    titulo: 'Versioned question bank',
+    texto: 'Build reusable technical questions without changing an assessment that has already been published.',
     icone: 'alvo',
   },
   {
-    titulo: 'Sua evolução',
-    texto: 'Acompanhe suas notas treino após treino e veja se está chegando lá.',
+    titulo: 'Competency scoring',
+    texto: 'Use weighted rubrics and partial credit to turn technical evidence into a clear review queue.',
     icone: 'evolucao',
   },
   {
-    titulo: 'Pontos fracos recorrentes',
-    texto: 'A IA junta o que aparece de novo nos seus relatórios e monta um treino focado nisso.',
+    titulo: 'Human review controls',
+    texto: 'Reviewers can contextualize evidence and justify an override with an audit trail.',
     icone: 'relatorio',
   },
   {
-    titulo: 'Análise de currículo',
-    texto: 'Um retorno sobre o currículo, com ou sem entrevista, comparado à vaga se você quiser.',
+    titulo: 'Candidate privacy',
+    texto: 'Candidate reports remain scoped to the authorized organization and assessment team.',
     icone: 'curriculo',
   },
   {
-    titulo: 'Testes de empresas',
-    texto: 'Recebeu um convite? Faça o teste da empresa aqui mesmo e acompanhe os prazos.',
+    titulo: 'Candidate invitations',
+    texto: 'Expiring invitations, server-enforced deadlines, and a clear submission lifecycle.',
     icone: 'convite',
   },
 ];
 
 const PARA_EMPRESAS: { titulo: string; texto: string; icone: NomeIcone }[] = [
   {
-    titulo: 'Testes por vaga',
-    texto: 'Monte a entrevista uma vez e aplique a mesma para todos os candidatos.',
+    titulo: 'Role-specific assessments',
+    texto: 'Compose a published assessment once and use the same controlled evidence model for every candidate.',
     icone: 'vaga',
   },
   {
-    titulo: 'Convite por link ou email',
-    texto: 'Cada candidato recebe o próprio convite, com prazo para fazer o teste.',
+    titulo: 'Controlled invitations',
+    texto: 'Invite candidates through expiring links with a clear deadline and submission state.',
     icone: 'convite',
   },
   {
-    titulo: 'Resultados comparáveis',
-    texto: 'Nota e relatório de cada candidato, lado a lado na lista do teste.',
+    titulo: 'Comparable evidence',
+    texto: 'Review deterministic scores and evidence alongside human reviewer decisions.',
     icone: 'resultados',
   },
   {
-    titulo: 'Equipe com papéis',
-    texto: 'Cada recrutador com o próprio login. Administradores cuidam da empresa e da equipe.',
+    titulo: 'Role-based review',
+    texto: 'Keep recruiter, candidate, and technical reviewer permissions distinct.',
     icone: 'equipe',
   },
   {
-    titulo: 'A cara da sua empresa',
-    texto: 'Logo, cor da marca e perfil aparecem para o candidato no convite e no teste.',
+    titulo: 'Organization workspace',
+    texto: 'Keep your assessment inventory, reviewers, and candidate evidence in one organization boundary.',
     icone: 'marca',
   },
 ];
@@ -93,23 +93,23 @@ export function LandingPage() {
     <div className="landing">
       <section className="landing-hero">
         <div className="landing-hero-texto">
-          <p className="landing-sobretitulo">Simulador de entrevistas com IA</p>
-          <h1>Treine entrevistas técnicas com IA e chegue preparado na vaga.</h1>
+          <p className="landing-sobretitulo">Engineering assessment platform</p>
+          <h1>Measure skills. Review evidence.</h1>
           <p className="landing-lead">
-            O Entrevix faz as perguntas, ouve suas respostas e devolve um relatório com nota,
-            pontos fortes e o que melhorar. De graça.
+            Benchform AI gives engineering teams a structured way to assess technical skills,
+            preserve the evidence, and make human-reviewed decisions.
           </p>
           <div className="landing-acoes">
-            <Link to="/register" className="botao-link landing-cta">Começar grátis</Link>
-            <Link to="/login" className="botao-link botao-link-secundario">Já tenho conta</Link>
+            <Link to="/register" className="botao-link landing-cta">Create workspace</Link>
+            <Link to="/login" className="botao-link botao-link-secundario">Sign in</Link>
           </div>
-          <a href="#empresas" className="landing-link-empresa">Sou empresa e quero avaliar candidatos →</a>
+          <a href="#empresas" className="landing-link-empresa">Explore reviewer workflows →</a>
         </div>
         <IlustracaoEntrevista />
       </section>
 
       <section className="landing-secao" aria-labelledby="como-funciona">
-        <h2 id="como-funciona">Como funciona</h2>
+        <h2 id="como-funciona">How Benchform works</h2>
         <ol className="landing-passos">
           {PASSOS.map((passo, i) => (
             <li key={passo.titulo} className="landing-card">
@@ -123,7 +123,7 @@ export function LandingPage() {
       </section>
 
       <section className="landing-secao" aria-labelledby="recursos">
-        <h2 id="recursos">O que você tem no Entrevix</h2>
+        <h2 id="recursos">Built for technical evidence</h2>
         <ul className="landing-grade">
           {RECURSOS.map(recurso => (
             <li key={recurso.titulo} className="landing-card">
@@ -137,11 +137,11 @@ export function LandingPage() {
 
       <section id="empresas" className="landing-secao landing-empresas" aria-labelledby="titulo-empresas">
         <div className="landing-empresas-cabecalho">
-          <p className="landing-sobretitulo">Para empresas</p>
-          <h2 id="titulo-empresas">Avalie candidatos com a mesma entrevista para todos.</h2>
+          <p className="landing-sobretitulo">For engineering teams</p>
+          <h2 id="titulo-empresas">Evaluate consistently. Decide responsibly.</h2>
           <p className="landing-lead">
-            Crie testes de entrevista com IA, convide candidatos e compare os resultados,
-            com a sua equipe e a identidade da sua empresa.
+            Publish a versioned assessment, invite candidates, and review comparable evidence
+            with your technical team.
           </p>
         </div>
         <ul className="landing-grade">
@@ -154,22 +154,22 @@ export function LandingPage() {
           ))}
         </ul>
         <div className="landing-acoes">
-          <Link to="/register?perfil=empresa" className="botao-link">Cadastrar minha empresa</Link>
+          <Link to="/register?perfil=empresa" className="botao-link">Set up organization</Link>
         </div>
       </section>
 
       <section className="landing-final" aria-labelledby="chamada-final">
-        <h2 id="chamada-final">Sua próxima entrevista começa aqui.</h2>
-        <p>Crie a conta em menos de um minuto e faça o primeiro treino hoje.</p>
-        <Link to="/register" className="botao-link landing-cta">Criar conta grátis</Link>
+        <h2 id="chamada-final">Make every technical review defensible.</h2>
+        <p>Start a Benchform workspace and build your first evidence-based assessment.</p>
+        <Link to="/register" className="botao-link landing-cta">Create workspace</Link>
       </section>
 
       <footer className="landing-rodape">
-        <span>© {new Date().getFullYear()} Entrevix</span>
+        <span>© {new Date().getFullYear()} Benchform AI</span>
         <nav aria-label="Rodapé">
-          <Link to="/login">Entrar</Link>
-          <Link to="/register">Criar conta</Link>
-          <a href="#empresas">Para empresas</a>
+          <Link to="/login">Sign in</Link>
+          <Link to="/register">Create workspace</Link>
+          <a href="#empresas">For teams</a>
         </nav>
       </footer>
     </div>
@@ -183,25 +183,25 @@ function IlustracaoEntrevista() {
     <div className="landing-ilustracao" aria-hidden="true">
       <div className="landing-mock">
         <div className="landing-mock-topo">
-          <span>React · Pleno</span>
-          <span>Pergunta 3 de 8</span>
+          <span>Java · Backend</span>
+          <span>Question 3 of 8</span>
         </div>
         <div className="landing-mock-msg landing-mock-ia">
-          Como você evitaria renderizações desnecessárias numa lista grande?
+          Which Stream operation preserves the original collection?
         </div>
         <div className="landing-mock-msg landing-mock-voce">
           <span className="landing-mock-audio"><Icone nome="microfone" tamanho={14} /> 0:42</span>
-          Eu começaria medindo com o Profiler e depois usaria React.memo e virtualização...
+          I would use a non-mutating transformation and explain the trade-off...
         </div>
       </div>
       <div className="landing-mock-nota">
         <div>
-          <span className="landing-mock-rotulo">Nota</span>
-          <strong>8,4</strong>
+          <span className="landing-mock-rotulo">Evidence score</span>
+          <strong>84</strong>
         </div>
         <ul>
           <li className="landing-chip-forte"><Icone nome="check" tamanho={14} /> Performance</li>
-          <li className="landing-chip-melhorar">Melhorar: testes</li>
+          <li className="landing-chip-melhorar">Review: testing</li>
         </ul>
       </div>
     </div>

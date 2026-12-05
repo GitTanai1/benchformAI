@@ -150,6 +150,7 @@ sentry:
   exception-resolver-order: 2147483647
 
 server:
+  port: ${PORT:8080}
   # PORT é injetada automaticamente por plataformas como Render/Railway; local
   # e no Docker Compose continua caindo no default 8080 de sempre.
   port: ${PORT:8080}

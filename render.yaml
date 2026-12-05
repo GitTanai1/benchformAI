@@ -15,10 +15,10 @@
 # depende de algo que só existe depois do deploy (a URL do Vercel, por exemplo).
 services:
   - type: web
-    name: entrevista-ia-backend
+    name: benchform-ai-backend
     runtime: docker
-    dockerfilePath: ./backend/Dockerfile
-    dockerContext: ./backend
+    dockerfilePath: ./Dockerfile.render
+    dockerContext: .
     plan: free
     # /health é um endpoint próprio (HealthController), público e mínimo — só
     # responde 200 {"status":"UP"} depois que o Spring terminou de subir. Sem

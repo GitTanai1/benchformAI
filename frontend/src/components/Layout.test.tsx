@@ -22,9 +22,9 @@ const auth = { token: 'tok', nome: 'Guilherme' };
 describe('Layout', () => {
   afterEach(() => localStorage.clear());
 
-  it('sempre mostra a marca "Entrevix"', () => {
+  it('always shows the Benchform AI brand', () => {
     renderWithProviders(<Layout><p>página</p></Layout>);
-    expect(screen.getByText('Entrevix')).toBeInTheDocument();
+    expect(screen.getByText('Benchform AI')).toBeInTheDocument();
   });
 
   it('mostra o botão "Voltar" fora da home/login', () => {
@@ -96,11 +96,11 @@ describe('Layout', () => {
     const { container } = renderWithProviders(<Layout><p>página</p></Layout>, { auth: { ...auth, tipo: 'RECRUTADOR' } });
 
     expect(container.querySelector('.app-shell')).toHaveClass('modo-empresa');
-    expect(screen.getByText('Modo empresa')).toBeInTheDocument();
+    expect(screen.getByText('Organization workspace')).toBeInTheDocument();
     expect(await screen.findByText('Acme')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Painel' })).toHaveAttribute('href', '/');
-    expect(screen.getByRole('link', { name: 'Equipe' })).toHaveAttribute('href', '/empresa/equipe');
-    expect(screen.getByRole('link', { name: 'Empresa' })).toHaveAttribute('href', '/empresa/configuracoes');
+    expect(screen.getByRole('link', { name: 'Reviewers' })).toHaveAttribute('href', '/empresa/equipe');
+    expect(screen.getByRole('link', { name: 'Organization' })).toHaveAttribute('href', '/empresa/configuracoes');
     expect(screen.queryByRole('link', { name: 'Analisar currículo' })).not.toBeInTheDocument();
   });
 

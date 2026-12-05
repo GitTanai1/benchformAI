@@ -11,10 +11,10 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.guilherme</groupId>
-    <artifactId>entrevista-ia</artifactId>
+    <groupId>com.benchform</groupId>
+    <artifactId>benchform-ai</artifactId>
     <version>1.9.0</version>
-    <name>entrevista-ia</name>
+    <name>benchform-ai</name>
     <description>Simulador de Entrevista Tecnica com IA</description>
 
     <properties>

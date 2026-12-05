@@ -19,7 +19,10 @@ import org.springframework.boot.autoconfigure.security.servlet.UserDetailsServic
 // formLogin nem httpBasic. Sem essa exclusão, o Spring Boot cria um usuário
 // "user" em memória e loga "Using generated security password: ..." a cada
 // boot — senha que nunca é usada, só polui o log.
-@SpringBootApplication(exclude = UserDetailsServiceAutoConfiguration.class)
+@SpringBootApplication(
+    scanBasePackages = {"com.guilherme.entrevistaia", "com.benchform"},
+    exclude = UserDetailsServiceAutoConfiguration.class
+)
 public class EntrevistaIaApplication {
     public static void main(String[] args) {
         SpringApplication.run(EntrevistaIaApplication.class, args);

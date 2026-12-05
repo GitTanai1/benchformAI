@@ -4,29 +4,29 @@ import { LandingPage } from './LandingPage';
 import { renderWithProviders } from '../test-utils';
 
 describe('LandingPage', () => {
-  it('fala primeiro com o candidato e leva ao cadastro', () => {
+  it('introduces Benchform and leads to workspace creation', () => {
     renderWithProviders(<LandingPage />);
 
-    expect(screen.getByRole('heading', { level: 1, name: /Treine entrevistas técnicas com IA/ })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Começar grátis' })).toHaveAttribute('href', '/register');
-    expect(screen.getByRole('link', { name: 'Já tenho conta' })).toHaveAttribute('href', '/login');
+    expect(screen.getByRole('heading', { level: 1, name: 'Measure skills. Review evidence.' })).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: 'Create workspace' })[0]).toHaveAttribute('href', '/register');
+    expect(screen.getAllByRole('link', { name: 'Sign in' })[0]).toHaveAttribute('href', '/login');
   });
 
-  it('explica como funciona em 3 passos', () => {
+  it('explains the evidence workflow in three steps', () => {
     renderWithProviders(<LandingPage />);
 
-    const passos = within(screen.getByRole('region', { name: 'Como funciona' })).getAllByRole('listitem');
+    const passos = within(screen.getByRole('region', { name: 'How Benchform works' })).getAllByRole('listitem');
     expect(passos.map(p => within(p).getByRole('heading').textContent))
-      .toEqual(['Escolha a vaga', 'Faça a entrevista', 'Receba o relatório']);
+      .toEqual(['Compose an assessment', 'Collect evidence', 'Review with context']);
   });
 
-  it('tem a seção de empresas, com atalho no topo e cadastro já no caminho da empresa', () => {
+  it('has an organization section and workspace call to action', () => {
     renderWithProviders(<LandingPage />);
 
-    const empresas = screen.getByRole('region', { name: /Avalie candidatos com a mesma entrevista/ });
+    const empresas = screen.getByRole('region', { name: 'Evaluate consistently. Decide responsibly.' });
     expect(empresas).toHaveAttribute('id', 'empresas');
-    expect(screen.getByRole('link', { name: /Sou empresa/ })).toHaveAttribute('href', '#empresas');
-    expect(within(empresas).getByRole('link', { name: 'Cadastrar minha empresa' }))
+    expect(screen.getByRole('link', { name: 'Explore reviewer workflows →' })).toHaveAttribute('href', '#empresas');
+    expect(within(empresas).getByRole('link', { name: 'Set up organization' }))
       .toHaveAttribute('href', '/register?perfil=empresa');
   });
 

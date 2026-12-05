@@ -1,0 +1,16 @@
+FROM maven:3.9-eclipse-temurin-21 AS build
+WORKDIR /workspace/backend
+COPY backend/pom.xml .
+RUN mvn -B dependency:go-offline
+COPY backend/src ./src
+RUN mvn -B package -DskipTests && cp target/benchform-ai-*.jar /tmp/app.jar
+
+FROM eclipse-temurin:21-jre-alpine
+RUN addgroup -S benchform && adduser -S benchform -G benchform
+WORKDIR /app
+COPY --from=build /tmp/app.jar app.jar
+RUN chown benchform:benchform app.jar
+USER benchform
+ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=70 -XX:InitialRAMPercentage=30 -Djava.security.egd=file:/dev/./urandom"
+EXPOSE 8080
+ENTRYPOINT ["sh", "-c", "java -jar app.jar --server.port=${PORT:-8080}"]

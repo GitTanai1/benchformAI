@@ -1,31 +1,32 @@
 :root {
-  --color-bg: #f3f4f8;
+  --color-bg: #f6f7f9;
   --color-surface: #ffffff;
-  --color-surface-alt: #f8f8fc;
-  --color-border: #e4e5ec;
+  --color-surface-alt: #f0f2f5;
+  --color-border: #dde1e7;
   /* Borda dos campos de formulário: 3:1 contra o branco (e o fundo alternativo),
      o mínimo para enxergar onde o campo está. A --color-border é para cartões. */
-  --color-input-border: #8a8f9e;
-  --color-text: #171923;
-  --color-text-muted: #646978;
-  --color-primary: #4f46e5;
-  --color-primary-hover: #4338ca;
-  --color-primary-light: #eef0ff;
-  --color-primary-gradient: linear-gradient(135deg, #5a55ea, #4338ca);
+  --color-input-border: #697386;
+  --color-text: #18212f;
+  --color-text-muted: #626b79;
+  --color-primary: #263d73;
+  --color-primary-hover: #1d315e;
+  --color-primary-light: #e8edf8;
+  --color-primary-gradient: #263d73;
   --color-success: #15803d;
   --color-success-bg: #dcfce7;
   --color-warning: #b45309;
   --color-warning-bg: #fef3c7;
   --color-danger: #c81e1e;
   --color-danger-bg: #fef2f2;
-  --radius-sm: 8px;
-  --radius: 14px;
-  --radius-lg: 20px;
-  --shadow-sm: 0 1px 2px rgba(23, 25, 35, 0.06);
-  --shadow-md: 0 6px 16px -4px rgba(23, 25, 35, 0.12), 0 2px 6px -2px rgba(23, 25, 35, 0.06);
-  --shadow-lg: 0 20px 40px -12px rgba(30, 27, 75, 0.18);
-  --font-display: 'Sora', 'Segoe UI', system-ui, sans-serif;
-  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 8px;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --font-display: 'Public Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Public Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
 * {
@@ -36,10 +37,7 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: var(--font-body);
-  background:
-    radial-gradient(760px 420px at 8% -10%, rgba(99, 102, 241, 0.10), transparent 60%),
-    radial-gradient(640px 360px at 100% 0%, rgba(79, 70, 229, 0.07), transparent 55%),
-    var(--color-bg);
+  background: var(--color-bg);
   color: var(--color-text);
   -webkit-font-smoothing: antialiased;
 }
@@ -59,17 +57,14 @@ button {
   padding: 0.65rem 1.3rem;
   font-size: 0.95rem;
   font-weight: 600;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+  transition: background 0.15s ease, opacity 0.15s ease;
 }
 
 button:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-md);
+  background: var(--color-primary-hover);
 }
 
 button:active:not(:disabled) {
-  transform: translateY(0);
 }
 
 button:disabled {
@@ -264,8 +259,7 @@ input[aria-invalid='true'] {
   align-items: center;
   justify-content: space-between;
   padding: 0.85rem 1.75rem;
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(10px);
+  background: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
 }
 
