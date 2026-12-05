@@ -4,5 +4,5 @@ package com.guilherme.entrevistaia.entity;
 // ARQUIVADO: o recrutador encerrou o teste. Os resultados continuam visíveis,
 //            mas os convites pendentes param de valer.
 public enum AssessmentStatus {
-    ATIVO, ARQUIVADO
+    DRAFT, ATIVO, ARQUIVADO
 }

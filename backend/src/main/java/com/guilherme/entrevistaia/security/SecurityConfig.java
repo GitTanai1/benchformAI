@@ -70,7 +70,7 @@ public class SecurityConfig {
                 // Convite de teste: quem abre o link pode ainda não ter conta. Só
                 // a leitura é pública; o aceite fica em /interviews/invites/**.
                 .requestMatchers(HttpMethod.GET, "/auth/assessment-invites/**").permitAll()
-                .requestMatchers("/health").permitAll()
+                .requestMatchers("/health", "/actuator/health").permitAll()
                 // Tarefas agendadas (GitHub Actions): autenticadas pelo X-Job-Token
                 // no próprio JobsController, não por usuário.
                 .requestMatchers(HttpMethod.POST, "/jobs/**").permitAll()
@@ -84,7 +84,7 @@ public class SecurityConfig {
                 // análise de currículo (e os convites de teste, em
                 // /interviews/invites/**) são do candidato; /company/** e
                 // /assessments/** (empresa e testes) são do recrutador.
-                .requestMatchers("/interviews/**", "/resume-reviews/**").hasRole("CANDIDATO")
+                .requestMatchers("/interviews/**", "/resume-reviews/**", "/assessment-submissions/**").hasRole("CANDIDATO")
                 .requestMatchers("/company/**", "/assessments/**", "/question-bank/**").hasRole("RECRUTADOR")
                 // Todo o resto (ex.: /account) exige um usuário autenticado
                 // — ou seja, exige que o JwtAuthenticationFilter tenha validado

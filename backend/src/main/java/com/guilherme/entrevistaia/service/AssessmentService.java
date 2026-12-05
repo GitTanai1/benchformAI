@@ -103,6 +103,7 @@ public class AssessmentService {
         assessment.setCompany(membro.getCompany());
         assessment.setCriadoPor(membro);
         assessment.setStatus(AssessmentStatus.ATIVO);
+        assessment.setPublishedAt(agora);
         assessment.setCriadoEm(agora);
         assessment.setExpiraEm(agora.plusMonths(validadeMeses));
         preencher(assessment, request);

@@ -14,7 +14,7 @@ COPY src ./src
 # O nome do jar inclui a versão do pom (entrevista-ia-<versão>.jar). Renomear
 # aqui evita que todo bump de versão quebre o COPY da etapa seguinte. O glob
 # não pega o .jar.original que o spring-boot-maven-plugin deixa ao lado.
-RUN mvn -B clean package -DskipTests && cp target/entrevista-ia-*.jar target/app.jar
+RUN mvn -B clean package -DskipTests && cp target/benchform-ai-*.jar target/app.jar
 
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app

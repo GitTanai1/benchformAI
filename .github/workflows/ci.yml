@@ -8,7 +8,7 @@ on:
 
 jobs:
   backend:
-    name: Backend (mvn test)
+    name: Backend (tests and coverage)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -22,9 +22,14 @@ jobs:
           cache: maven
       # Docker está disponível no runner do GitHub Actions, então o teste de
       # integração com Testcontainers (InterviewFlowIntegrationTest) roda também.
-      - run: mvn -B test
+      - run: mvn -B verify
         env:
           JWT_SECRET: ci-test-secret-nao-usar-em-producao-min-32-caracteres
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-coverage
+          path: backend/target/site/jacoco/jacoco.xml
 
   frontend:
     name: Frontend (npm test + build)

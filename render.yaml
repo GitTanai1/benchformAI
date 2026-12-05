@@ -38,6 +38,14 @@ services:
       # Formato: jdbc:postgresql://aws-0-<região>.pooler.supabase.com:5432/postgres?sslmode=require
       - key: DATABASE_URL
         sync: false
+      # Standard Spring variables are supported too; these are useful for
+      # Neon credentials supplied separately by the deployment platform.
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
       # No pooler o usuário tem o formato "postgres.<ref-do-projeto>".
       - key: DB_USERNAME
         sync: false

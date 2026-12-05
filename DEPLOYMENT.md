@@ -5,8 +5,10 @@ Benchform AI separates static frontend hosting from its Spring Boot API.
 ## Render backend
 
 Use `render.yaml`. It builds `Dockerfile.render`, runs Java 21 as a non-root
-user, honors Render's `PORT`, and exposes `/health`. Set `DATABASE_URL`,
-`DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET`, `CORS_ALLOWED_ORIGINS`, and
+user, honors Render's `PORT`, and exposes `/health` and `/actuator/health`.
+Set either `DATABASE_URL` plus `DB_USERNAME`/`DB_PASSWORD`, or
+`SPRING_DATASOURCE_URL` plus `SPRING_DATASOURCE_USERNAME`/
+`SPRING_DATASOURCE_PASSWORD`; also set `JWT_SECRET`, `CORS_ALLOWED_ORIGINS`, and
 `FRONTEND_BASE_URL` in Render. Optional services (`OPENAI_API_KEY`, Redis,
 email, and an isolated code runner) remain disabled when absent.
 

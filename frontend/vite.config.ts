@@ -36,7 +36,7 @@ export default defineConfig({
       // Testes não devem depender do .env local (gitignorado) nem cair no
       // fallback de produção do api/config.ts — precisam ser determinísticos
       // no CI, que não tem esse arquivo.
-      VITE_API_URL: 'http://localhost:8080',
+      VITE_API_BASE_URL: 'http://localhost:8080',
     },
   },
 });

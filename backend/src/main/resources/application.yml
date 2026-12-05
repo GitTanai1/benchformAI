@@ -1,6 +1,13 @@
 spring:
   application:
     name: entrevista-ia
+
+benchform:
+  evaluation:
+    # One small worker pool is deliberate: jobs are persisted and recovered by
+    # lease, so a single Render instance can restart safely without Redis.
+    poll-ms: ${BENCHFORM_EVALUATION_POLL_MS:5000}
+    max-attempts: ${BENCHFORM_EVALUATION_MAX_ATTEMPTS:3}
   datasource:
     # Duas formas de apontar o banco, nesta ordem de precedência:
     #
@@ -18,8 +25,8 @@ spring:
     # pooler tem o formato "postgres.<ref-do-projeto>", e deixá-lo numa
     # variável própria evita ter que montar query string com credencial.
     url: ${DATABASE_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5433}/${DB_NAME:entrevista_ia}}
-    username: ${DB_USERNAME:postgres}
-    password: ${DB_PASSWORD}
+    username: ${DB_USERNAME:${SPRING_DATASOURCE_USERNAME:postgres}}
+    password: ${DB_PASSWORD:${SPRING_DATASOURCE_PASSWORD:}}
   servlet:
     multipart:
       # Cobre os dois uploads da app: currículo PDF (POST /interviews/{id}/resume,
@@ -151,6 +158,16 @@ sentry:
 
 server:
   port: ${PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
   # PORT é injetada automaticamente por plataformas como Render/Railway; local
   # e no Docker Compose continua caindo no default 8080 de sempre.
   port: ${PORT:8080}

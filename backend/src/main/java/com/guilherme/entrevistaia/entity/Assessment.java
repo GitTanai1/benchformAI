@@ -55,6 +55,14 @@ public class Assessment {
     @Column(nullable = false)
     private OffsetDateTime expiraEm;
 
+    @Column(name = "duration_minutes", nullable = false)
+    private Integer durationMinutes = 60;
+
+    @Column(columnDefinition = "TEXT")
+    private String instructions;
+
+    private OffsetDateTime publishedAt;
+
     // orphanRemoval: editar o teste substitui a lista inteira de perguntas fixas.
     @OneToMany(mappedBy = "assessment", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("ordem ASC")
@@ -110,6 +118,15 @@ public class Assessment {
 
     public OffsetDateTime getExpiraEm() { return expiraEm; }
     public void setExpiraEm(OffsetDateTime expiraEm) { this.expiraEm = expiraEm; }
+
+    public Integer getDurationMinutes() { return durationMinutes; }
+    public void setDurationMinutes(Integer durationMinutes) { this.durationMinutes = durationMinutes; }
+
+    public String getInstructions() { return instructions; }
+    public void setInstructions(String instructions) { this.instructions = instructions; }
+
+    public OffsetDateTime getPublishedAt() { return publishedAt; }
+    public void setPublishedAt(OffsetDateTime publishedAt) { this.publishedAt = publishedAt; }
 
     public List<AssessmentQuestion> getPerguntasFixas() { return perguntasFixas; }
     public void setPerguntasFixas(List<AssessmentQuestion> perguntasFixas) { this.perguntasFixas = perguntasFixas; }

@@ -7,6 +7,16 @@ import { API_BASE, apiFetch, authHeaders, handleResponse } from './client';
 // de outra empresa responde 404 ASSESSMENT_NOT_FOUND; arquivado ou vencido, 409
 // ASSESSMENT_CLOSED; editar depois que alguém começou, 409 ASSESSMENT_LOCKED.
 export const assessmentApi = {
+  // Question-bank composition and publication are separate from legacy free-text
+  // prompts: this keeps every candidate on an immutable versioned rubric.
+  compose: (id: string, questions: Array<{ questionVersionId: string; weight: number; requiresHumanReview: boolean }>) =>
+    apiFetch(`${API_BASE}/assessments/${id}/bank-questions`, { method: 'PUT', headers: authHeaders(), body: JSON.stringify(questions) })
+      .then(res => handleResponse<void>(res)),
+
+  publish: (id: string) =>
+    apiFetch(`${API_BASE}/assessments/${id}/publish`, { method: 'POST', headers: authHeaders() })
+      .then(res => handleResponse<void>(res)),
+
   list: () =>
     apiFetch(`${API_BASE}/assessments`, { headers: authHeaders() })
       .then(res => handleResponse<Assessment[]>(res)),
