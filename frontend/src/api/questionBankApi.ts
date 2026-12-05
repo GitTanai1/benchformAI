@@ -1,0 +1,3 @@
+import { API_BASE, apiFetch, authHeaders, handleResponse } from './client';
+export type Question={id:string;title:string;skill:string;difficulty:string;archived:boolean;version:number;type:string;prompt:string}; export type Page={content:Question[]};
+export const questionBankApi={list:(query='')=>apiFetch(`${API_BASE}/question-bank?query=${encodeURIComponent(query)}`,{headers:authHeaders()}).then(r=>handleResponse<Page>(r)),create:(body:object)=>apiFetch(`${API_BASE}/question-bank`,{method:'POST',headers:authHeaders(),body:JSON.stringify(body)}).then(r=>handleResponse<Question>(r)),archive:(id:string)=>apiFetch(`${API_BASE}/question-bank/${id}/archive`,{method:'POST',headers:authHeaders()}).then(r=>handleResponse<void>(r))};

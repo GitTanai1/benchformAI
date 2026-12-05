@@ -1,0 +1,6 @@
+package com.benchform.questionbank;
+import jakarta.persistence.*; import java.time.OffsetDateTime; import java.util.*;
+@Entity @Table(name="technical_question_versions") public class TechnicalQuestionVersion {
+ @Id @GeneratedValue(strategy=GenerationType.UUID) UUID id; @ManyToOne(optional=false) @JoinColumn(name="question_id") TechnicalQuestion question; @Column(name="version_number",nullable=false) int versionNumber; @Enumerated(EnumType.STRING) @Column(name="question_type",nullable=false) QuestionType type; @Column(nullable=false,columnDefinition="text") String prompt; @Column(name="options_json",nullable=false,columnDefinition="text") String optionsJson="[]"; @Column(name="correct_options_json",nullable=false,columnDefinition="text") String correctOptionsJson="[]"; @Column(name="created_at") OffsetDateTime createdAt;
+ @PrePersist void create(){createdAt=OffsetDateTime.now();} public int getVersionNumber(){return versionNumber;} public void setVersionNumber(int n){versionNumber=n;} public void setQuestion(TechnicalQuestion q){question=q;} public void setType(QuestionType t){type=t;} public void setPrompt(String p){prompt=p;} public void setOptionsJson(String s){optionsJson=s;} public void setCorrectOptionsJson(String s){correctOptionsJson=s;} public QuestionType getType(){return type;} public String getPrompt(){return prompt;}
+}

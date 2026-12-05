@@ -3,6 +3,8 @@ package com.guilherme.entrevistaia;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration;
+import org.springframework.boot.autoconfigure.domain.EntityScan;
+import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
 // PONTO DE ENTRADA da aplicação — é a classe que você roda (mvn spring-boot:run
 // ou o main() direto). @SpringBootApplication é uma anotação "combo" que liga:
@@ -23,6 +25,8 @@ import org.springframework.boot.autoconfigure.security.servlet.UserDetailsServic
     scanBasePackages = {"com.guilherme.entrevistaia", "com.benchform"},
     exclude = UserDetailsServiceAutoConfiguration.class
 )
+@EntityScan(basePackages = {"com.guilherme.entrevistaia.entity", "com.benchform"})
+@EnableJpaRepositories(basePackages = {"com.guilherme.entrevistaia.repository", "com.benchform"})
 public class EntrevistaIaApplication {
     public static void main(String[] args) {
         SpringApplication.run(EntrevistaIaApplication.class, args);

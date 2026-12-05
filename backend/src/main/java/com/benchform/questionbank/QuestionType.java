@@ -1,0 +1,2 @@
+package com.benchform.questionbank;
+public enum QuestionType { MULTIPLE_CHOICE, MULTIPLE_SELECT, TECHNICAL_EXPLANATION, DEBUGGING, CODE_REVIEW, JAVA_PROGRAMMING }

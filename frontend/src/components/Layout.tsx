@@ -131,6 +131,7 @@ export function Layout({ children }: { children: ReactNode }) {
                 <nav className="nav-empresa" aria-label="Modo empresa">
                   <NavLink to="/" end className="header-nav-link">Painel</NavLink>
                   <NavLink to="/empresa/testes" className="header-nav-link">Assessments</NavLink>
+                  <NavLink to="/empresa/question-bank" className="header-nav-link">Question bank</NavLink>
                   <NavLink to="/empresa/equipe" className="header-nav-link">Reviewers</NavLink>
                   <NavLink to="/empresa/configuracoes" className="header-nav-link">Organization</NavLink>
                 </nav>

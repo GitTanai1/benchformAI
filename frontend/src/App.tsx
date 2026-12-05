@@ -25,6 +25,7 @@ import { CandidateResultPage } from './pages/CandidateResultPage';
 import { ComparacaoCandidatosPage } from './pages/ComparacaoCandidatosPage';
 import { NaoEncontradoPage } from './pages/NaoEncontradoPage';
 import { LandingPage } from './pages/LandingPage';
+import { QuestionBankPage } from './pages/QuestionBankPage';
 import { useAuth } from './hooks/useAuth';
 
 // "/" é a raiz de quem está logado, e cada tipo de conta tem a sua: o candidato
@@ -57,6 +58,7 @@ export function App() {
         {/* Pública: quem abre o link do teste pode não estar logado (a página manda pro login/cadastro). */}
         <Route path="/teste/:token" element={<AssessmentInvitePage />} />
         <Route path="/empresa/testes" element={<ProtectedRoute tipo="RECRUTADOR"><AssessmentsPage /></ProtectedRoute>} />
+        <Route path="/empresa/question-bank" element={<ProtectedRoute tipo="RECRUTADOR"><QuestionBankPage /></ProtectedRoute>} />
         <Route path="/empresa/testes/novo" element={<ProtectedRoute tipo="RECRUTADOR"><AssessmentFormPage /></ProtectedRoute>} />
         <Route path="/empresa/testes/:id" element={<ProtectedRoute tipo="RECRUTADOR"><AssessmentDetailPage /></ProtectedRoute>} />
         <Route path="/empresa/testes/:id/comparar" element={<ProtectedRoute tipo="RECRUTADOR"><ComparacaoCandidatosPage /></ProtectedRoute>} />

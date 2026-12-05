@@ -85,7 +85,7 @@ public class SecurityConfig {
                 // /interviews/invites/**) são do candidato; /company/** e
                 // /assessments/** (empresa e testes) são do recrutador.
                 .requestMatchers("/interviews/**", "/resume-reviews/**").hasRole("CANDIDATO")
-                .requestMatchers("/company/**", "/assessments/**").hasRole("RECRUTADOR")
+                .requestMatchers("/company/**", "/assessments/**", "/question-bank/**").hasRole("RECRUTADOR")
                 // Todo o resto (ex.: /account) exige um usuário autenticado
                 // — ou seja, exige que o JwtAuthenticationFilter tenha validado
                 // um token e populado o SecurityContextHolder antes de chegar aqui.
