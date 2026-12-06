@@ -6,38 +6,31 @@ import { duracaoEstimada } from '../lib/duracao';
 export function ComoFuncionaTeste({ totalPerguntas, aberto = false }: { totalPerguntas?: number; aberto?: boolean }) {
   return (
     <details className="como-funciona" open={aberto}>
-      <summary>Como funciona o teste</summary>
+      <summary>How the assessment works</summary>
       <ul>
         <li>
-          <strong>Uma vez só.</strong> Cada teste pode ser feito uma única vez e não dá para
-          refazer, então reserve um tempo antes de começar.
+          <strong>One attempt.</strong> You only get one attempt, so set aside some time before you begin.
         </li>
         <li>
-          <strong>Sem cronômetro.</strong> Responda no seu ritmo
+          <strong>No timer.</strong> Answer at your own pace.
           {totalPerguntas
-            ? `: são ${totalPerguntas} perguntas, ${duracaoEstimada(totalPerguntas)}.`
-            : '. Cada convite mostra quantas perguntas tem e quanto tempo leva, em média.'}
+            ? ` This assessment has ${totalPerguntas} questions and takes ${duracaoEstimada(totalPerguntas)}.`
+            : 'Each invitation shows how many questions you have and how long it takes, on average.'}
         </li>
         <li>
-          <strong>Dá para pausar.</strong> Feche a página e continue depois pela aba Convites.
-          O prazo vale só para começar: depois de começado, o teste não vence.
+          <strong>You can pause.</strong> Close the page and return from the Invitations tab. The deadline is for starting the assessment, not finishing it.
         </li>
         <li>
-          <strong>Sair encerra.</strong> O botão &quot;Sair do teste&quot; termina o teste na hora, e
-          a empresa recebe só o que você já respondeu.
+          <strong>Leaving ends the assessment.</strong> Select “Leave assessment” to end your attempt. The company receives only the answers you already submitted.
         </li>
         <li>
-          <strong>Texto ou voz.</strong> Escreva a resposta ou, se o navegador permitir, grave
-          pelo microfone e revise o texto antes de enviar.
+          <strong>Text or voice.</strong> Type your answer, or record it if your browser supports audio. Review the transcript before submitting.
         </li>
         <li>
-          <strong>Sem colar, sem sair da aba.</strong> Colar texto no campo de resposta fica
-          desativado, e a empresa vê quantas vezes você saiu da aba ou da janela do teste, e por
-          quanto tempo, em cada resposta.
+          <strong>Integrity checks.</strong> Pasting is disabled. For each answer, the company can see how often you left the assessment tab or window and for how long.
         </li>
         <li>
-          <strong>O resultado é da empresa.</strong> Ela vê suas respostas e a avaliação da IA.
-          Você não vê nota nem feedback, como acontece nos treinos.
+          <strong>Results go to the company.</strong> Recruiters can see your submitted answers and evaluation. Unlike practice interviews, assessments do not show you scores or feedback.
         </li>
       </ul>
     </details>

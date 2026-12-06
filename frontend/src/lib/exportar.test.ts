@@ -33,10 +33,10 @@ describe('resultadosCsv', () => {
     const linhas = csv.replace('\uFEFF', '').trim().split('\r\n');
 
     expect(csv.startsWith('\uFEFF')).toBe(true);
-    expect(linhas[0]).toBe('Nome;Email;Situação;Começou em;Concluiu em;Perguntas respondidas;Total de perguntas;'
-      + 'Nota;Recomendação;Nível percebido;Respostas com alerta de integridade');
-    expect(linhas[1]).toMatch(/^Ana;ana@x.com;Concluiu;.+;8;8;7;Aprovado;Pleno;1$/);
-    expect(linhas[2]).toMatch(/^"Caio; ""o Dev""";ana@x.com;Fazendo o teste;.+;;3?8?;8;;;;0$|^"Caio; ""o Dev""";/);
+    expect(linhas[0]).toBe('Name;Email;Situation;Started on;Completed on;Questions answered;Total questions;'
+      + 'Score;Recommendation;Perceived level;Answers flagged for integrity review');
+    expect(linhas[1]).toMatch(/^Ana;ana@x.com;Completed;.+;8;8;7;Recommended;Mid-level;1$/);
+    expect(linhas[2]).toMatch(/^"Caio; ""o Dev""";ana@x.com;In progress;.+;;3?8?;8;;;;0$|^"Caio; ""o Dev""";/);
   });
 
   it('neutraliza fórmulas no começo da célula', () => {
@@ -45,8 +45,8 @@ describe('resultadosCsv', () => {
   });
 
   it('nome do arquivo sem acentos nem espaços', () => {
-    expect(nomeArquivoCsv('Back-end Java Sênior')).toBe('resultados-back-end-java-senior.csv');
-    expect(nomeArquivoCsv('!!!')).toBe('resultados-teste.csv');
+    expect(nomeArquivoCsv('Back-end Java Sênior')).toBe('results-back-end-java-senior.csv');
+    expect(nomeArquivoCsv('!!!')).toBe('results-assessment.csv');
   });
 });
 

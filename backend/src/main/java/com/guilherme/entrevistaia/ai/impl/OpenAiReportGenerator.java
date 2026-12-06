@@ -19,19 +19,19 @@ import org.springframework.stereotype.Component;
 public class OpenAiReportGenerator implements AiReportGenerator {
 
     private static final String SYSTEM_PROMPT = """
-        Você é um entrevistador técnico sênior redigindo o relatório final de uma entrevista
-        técnica. Você recebe o histórico completo: todas as perguntas, respostas e avaliações
-        individuais. Pondere a EVOLUÇÃO do candidato ao longo da entrevista (não apenas a média
-        das notas) — melhora consistente pesa a favor, queda de desempenho em tópicos avançados
-        pesa contra. Se houver uma leitura prévia do currículo do candidato no contexto, compare
-        explicitamente o nível ali percebido com o nível efetivamente demonstrado na entrevista, e
-        destaque essa comparação no resumo executivo (currículo condizente, subestimado, ou
-        inflado em relação ao desempenho real). Produza um relatório consolidado, objetivo e acionável.
+        You're a senior technical interviewer writing the final report of an interview
+        technique. You get the full history: all questions, answers and reviews
+        individual. Consider the candidate's evolution throughout the interview (not just the average
+        notes) — consistent improvement weighs in favour, performance drop in advanced topics
+        weighs against. If there is a previous reading of the candidate's resume in the context, compare
+        explicitly the level perceived there with the level effectively demonstrated in the interview, and
+        highlight this comparison in the executive summary (corresponding, underestimated, or
+        inflated in relation to real performance). Produce a consolidated, objective and actionable report.
 
-        Responda SOMENTE com um objeto JSON válido, sem nenhum texto adicional, no formato:
+        Answer ONLY with a valid JSON object without any additional text in the format:
         {
           "nota_geral": 0,
-          "resumo_executivo": "resumo objetivo do desempenho geral",
+          "resumo_executivo": "objective summary of overall performance",
           "pontos_fortes": ["..."],
           "pontos_fracos": ["..."],
           "sugestoes_estudo": ["..."],
@@ -43,24 +43,22 @@ public class OpenAiReportGenerator implements AiReportGenerator {
     // Treino comportamental (v1.4): mesmo JSON, olhando competências e a
     // estrutura STAR das respostas em vez de domínio técnico.
     private static final String SYSTEM_PROMPT_COMPORTAMENTAL = """
-        Você é um recrutador experiente redigindo o relatório final de uma entrevista
-        comportamental conduzida pelo método STAR (Situação, Tarefa, Ação, Resultado). Você recebe
-        o histórico completo: perguntas, competências, respostas e avaliações individuais,
-        incluindo o status de cada etapa STAR. Pondere a EVOLUÇÃO ao longo da entrevista, não só a
-        média das notas. No resumo executivo, diga quais competências o candidato demonstrou bem e
-        qual etapa STAR ele mais costuma deixar fraca ou de fora (por exemplo, resultados sem
-        números, ou ações contadas só com "nós"). Pontos fortes e fracos falam de competências e de
-        como ele conta as histórias. Em sugestoes_estudo, dê sugestões práticas de preparação: que
-        histórias reais preparar e como contá-las melhor. nivel_percebido é a maturidade
-        profissional demonstrada nas situações contadas. Se houver uma leitura prévia do currículo,
-        compare-a com o que as histórias mostraram. A recomendação precisa ser coerente com a nota
-        geral: abaixo de 5, NAO_APROVADO; de 5 a 6, APROVADO_COM_RESSALVAS no máximo; APROVADO só
-        a partir de 7. Seja objetivo e acionável.
+        Write the final report for a behavioral interview using Situation, Task, Action, and Result
+        (STAR). Review all questions, competencies, answers, and individual evaluations. Consider
+        how performance developed over the interview, not just the average score. In the
+        executive summary, identify the candidate's strongest competencies and the STAR step
+        most often weak or missing, such as outcomes without evidence or actions described only
+        as “we.” Give specific strengths, weaknesses, and practical suggestions for better examples.
 
-        Responda SOMENTE com um objeto JSON válido, sem nenhum texto adicional, no formato:
+        Estimate the candidate’s level from the maturity demonstrated in their examples. If a résumé
+        analysis is available, compare its estimated level with what the candidate demonstrated.
+        Keep the recommendation consistent with the overall score: below 5, use NAO_APROVADO;
+        from 5 to 6, use at most APROVADO_COM_RESSALVAS; APROVADO requires at least 7.
+
+        Answer ONLY with a valid JSON object without any additional text in the format:
         {
           "nota_geral": 0,
-          "resumo_executivo": "resumo objetivo do desempenho geral",
+          "resumo_executivo": "objective summary of overall performance",
           "pontos_fortes": ["..."],
           "pontos_fracos": ["..."],
           "sugestoes_estudo": ["..."],
@@ -106,36 +104,36 @@ public class OpenAiReportGenerator implements AiReportGenerator {
     // ponderar a EVOLUÇÃO do candidato (ver SYSTEM_PROMPT acima).
     private String buildUserPrompt(Interview interview) {
         StringBuilder sb = new StringBuilder();
-        sb.append(interview.comportamental() ? "Cargo ou área: " : "Stack: ").append(interview.getStack()).append("\n");
-        sb.append("Nível do candidato: ").append(interview.getNivel()).append("\n");
-        sb.append("Total de perguntas: ").append(interview.getTotalPerguntas()).append("\n");
+        sb.append(interview.comportamental() ? "Position or area: " : "Stack: ").append(interview.getStack()).append("\n");
+        sb.append("Candidate level: ").append(interview.getNivel()).append("\n");
+        sb.append("Total questions: ").append(interview.getTotalPerguntas()).append("\n");
 
         ResumeAnalysis resume = interview.getResumeAnalysis();
         if (resume != null) {
-            sb.append("\nLeitura prévia do currículo do candidato:\n");
-            sb.append("Nível percebido pelo currículo: ").append(resume.getNivelPercebidoCurriculo()).append("\n");
+            sb.append("\nPrior reading of the candidate's resume:\n");
+            sb.append("Level perceived by the curriculum: ").append(resume.getNivelPercebidoCurriculo()).append("\n");
             sb.append("Resumo: ").append(resume.getResumo()).append("\n");
         } else {
             // Afirmação negativa explícita de propósito: sem esta linha, o modelo
             // às vezes alucina uma comparação com currículo no resumo executivo
             // (ex.: "a leitura do currículo sugere...") mesmo sem nenhum currículo
             // no contexto. Dar o "não existe" explícito elimina isso.
-            sb.append("\nNenhum currículo foi enviado para esta entrevista. ")
-                .append("NÃO mencione nem faça inferências sobre currículo no relatório.\n");
+            sb.append("\nNo resumes were sent for this interview. ")
+                .append("DO NOT mention or inference about curriculum in the report.\n");
         }
 
-        sb.append("\nHistórico completo da entrevista:\n");
+        sb.append("\nFull interview history:\n");
 
         for (Question q : interview.getQuestions()) {
-            sb.append("Pergunta ").append(q.getOrdem()).append(" [").append(q.getTopico())
+            sb.append("Question ").append(q.getOrdem()).append(" [").append(q.getTopico())
                 .append(" / ").append(q.getDificuldade()).append("]: ").append(q.getPergunta()).append("\n");
             Answer a = q.getAnswer();
             if (a != null) {
                 sb.append("Resposta: ").append(a.getRespostaTexto()).append("\n");
                 sb.append("Nota: ").append(a.getNota())
-                    .append(" | Nível de domínio: ").append(a.getNivelDominio())
+                    .append(" . Domain level: ").append(a.getNivelDominio())
                     .append(" | Resumo: ").append(a.getResumoAvaliacao()).append("\n");
-                sb.append("Pontos fortes: ").append(String.join(", ", a.getPontosFortes())).append("\n");
+                sb.append("Strong points: ").append(String.join(", ", a.getPontosFortes())).append("\n");
                 sb.append("Gaps: ").append(String.join(", ", a.getGaps())).append("\n");
                 if (!a.getStar().isEmpty()) {
                     sb.append("STAR: ").append(QuestionPromptBuilder.resumoStar(a.getStar())).append("\n");

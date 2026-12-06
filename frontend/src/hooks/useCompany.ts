@@ -47,7 +47,7 @@ export function CompanyProvider({ children }: { children: ReactNode }) {
       if (err instanceof ApiError && err.errorCode === 'COMPANY_NOT_FOUND') {
         setSemEmpresa(true);
       } else {
-        setErro(err instanceof Error ? err.message : 'Erro ao carregar a empresa');
+        setErro(err instanceof Error ? err.message : 'Error loading company');
       }
     } finally {
       setCarregando(false);

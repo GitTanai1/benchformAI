@@ -22,19 +22,19 @@ describe('AvisoNovaVersao', () => {
 
   it('aparece quando há versão nova, sem recarregar sozinho', () => {
     render(<AvisoNovaVersao />);
-    expect(screen.getByRole('status')).toHaveTextContent('Nova versão disponível');
+    expect(screen.getByRole('status')).toHaveTextContent('New version available');
     expect(recarregarPagina).not.toHaveBeenCalled();
   });
 
   it('recarrega ao clicar em "Recarregar"', async () => {
     render(<AvisoNovaVersao />);
-    await userEvent.click(screen.getByRole('button', { name: 'Recarregar' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Reload' }));
     expect(recarregarPagina).toHaveBeenCalledTimes(1);
   });
 
   it('o "×" esconde o aviso sem recarregar', async () => {
     render(<AvisoNovaVersao />);
-    await userEvent.click(screen.getByRole('button', { name: 'Dispensar aviso de nova versão' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Dismiss new version warning' }));
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
     expect(recarregarPagina).not.toHaveBeenCalled();
   });

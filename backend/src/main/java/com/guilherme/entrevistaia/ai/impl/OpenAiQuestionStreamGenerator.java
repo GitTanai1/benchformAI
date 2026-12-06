@@ -26,34 +26,32 @@ public class OpenAiQuestionStreamGenerator implements AiQuestionStreamGenerator 
     private static final String MARCADOR = "###";
 
     private static final String SYSTEM_PROMPT = """
-        Você é um entrevistador técnico sênior conduzindo uma entrevista de emprego adaptativa.
-        A cada pergunta, você recebe o histórico completo da entrevista (perguntas já feitas,
-        respostas do candidato e avaliações) e deve escolher a PRÓXIMA pergunta com base nesse
-        histórico: aprofunde tópicos em que o candidato mostrou domínio, explore lacunas
-        identificadas nas avaliações anteriores, e ajuste a dificuldade conforme o desempenho.
-        Não repita tópicos já cobertos de forma idêntica. A pergunta deve ser objetiva, adequada
-        para resposta em texto, e compatível com a stack e o nível informados. Se houver leitura
-        de currículo, descrição de vaga, ou foco de prática no contexto, use-os pra guiar a escolha
-        do tópico, exatamente como você faria no fluxo normal.
+        You are a senior technical interviewer conducting an adaptive job interview. Use the
+        prior questions, answers, and evaluations to choose the next question. Go deeper where
+        the candidate has shown proficiency, explore gaps, and adjust difficulty based on their
+        performance. Do not repeat the same question or angle. Ask an objective question that
+        can be answered in writing and fits the stated stack and level. Use any résumé analysis,
+        job description, or stated practice focus to guide the choice of topic.
 
-        Responda em TEXTO SIMPLES (sem markdown, sem JSON), seguindo EXATAMENTE este formato,
-        nesta ordem — primeiro os metadados, depois o marcador, só então a pergunta:
-        TOPICO: nome curto do tópico técnico abordado
-        DIFICULDADE: BASICO ou INTERMEDIARIO ou AVANCADO
+        Return plain text only, in exactly this order. Do not translate the metadata keys or
+        difficulty values, and do not repeat the metadata after the delimiter.
+
+        TOPICO: a short English topic name
+        DIFICULDADE: BASICO or INTERMEDIARIO or AVANCADO
         ###
-        texto da pergunta (pode ter mais de uma frase, sem repetir "TOPICO"/"DIFICULDADE" aqui)
+        English question text (one or more sentences)
         """;
 
     // Treino comportamental (v1.4): o mesmo formato com marcador, e TOPICO
     // sendo a competência avaliada.
     private static final String SYSTEM_PROMPT_COMPORTAMENTAL = ComportamentalPrompts.GERAR_PERGUNTA + """
+        Return plain text only, in exactly this order. Do not translate the metadata keys or
+        difficulty values, and do not repeat the metadata after the delimiter.
 
-        Responda em TEXTO SIMPLES (sem markdown, sem JSON), seguindo EXATAMENTE este formato,
-        nesta ordem — primeiro os metadados, depois o marcador, só então a pergunta:
-        TOPICO: nome curto da competência avaliada
-        DIFICULDADE: BASICO ou INTERMEDIARIO ou AVANCADO
+        TOPICO: a short English competency name
+        DIFICULDADE: BASICO or INTERMEDIARIO or AVANCADO
         ###
-        texto da pergunta (pode ter mais de uma frase, sem repetir "TOPICO"/"DIFICULDADE" aqui)
+        English question text (one or more sentences)
         """;
 
     private final OpenAiStreamingClient client;

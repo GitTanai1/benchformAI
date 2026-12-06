@@ -65,11 +65,11 @@ describe('AssessmentDetailPage', () => {
 
     expect(await screen.findByRole('heading', { name: 'Back-end Java' })).toBeInTheDocument();
     expect(screen.getByText('Fale de um projeto seu.')).toBeInTheDocument();
-    expect(screen.getByText('Convites (2)')).toBeInTheDocument();
-    expect(screen.getByText('Aguardando o candidato')).toBeInTheDocument();
-    expect(screen.getByText('Concluiu')).toBeInTheDocument();
+    expect(screen.getByText('Invitations (2)')).toBeInTheDocument();
+    expect(screen.getByText('Awaiting candidate')).toBeInTheDocument();
+    expect(screen.getByText('Completed')).toBeInTheDocument();
     // Só o convite pendente pode ser cancelado.
-    expect(screen.getAllByRole('button', { name: 'Cancelar convite' })).toHaveLength(1);
+    expect(screen.getAllByRole('button', { name: 'Cancel invitation' })).toHaveLength(1);
   });
 
   it('convidar mostra o link para copiar e recarrega a lista', async () => {
@@ -79,12 +79,12 @@ describe('AssessmentDetailPage', () => {
     });
     render();
 
-    await user.type(await screen.findByLabelText('Email do candidato'), 'ana@x.com');
-    await user.click(screen.getByRole('button', { name: 'Enviar convite' }));
+    await user.type(await screen.findByLabelText('Candidate email'), 'ana@x.com');
+    await user.click(screen.getByRole('button', { name: 'Send invitation' }));
 
     expect(assessmentApi.invite).toHaveBeenCalledWith('as-1', 'ana@x.com');
     expect(await screen.findByDisplayValue('https://app/teste/tok')).toBeInTheDocument();
-    expect(screen.getByText(/copie o link/)).toBeInTheDocument();
+    expect(screen.getByText(/copy the link/)).toBeInTheDocument();
     await waitFor(() => expect(assessmentApi.invites).toHaveBeenCalledTimes(2));
   });
 
@@ -94,7 +94,7 @@ describe('AssessmentDetailPage', () => {
     vi.mocked(assessmentApi.avisoConclusao).mockResolvedValue(makeAssessment({ criadoPorMim: true, avisarConclusao: false }));
     render();
 
-    const caixa = await screen.findByLabelText('Avisar por email quando um candidato terminar ou desistir');
+    const caixa = await screen.findByLabelText('Email me when a candidate finishes or withdraws');
     expect(caixa).toBeChecked();
     await user.click(caixa);
 
@@ -106,18 +106,18 @@ describe('AssessmentDetailPage', () => {
     vi.mocked(assessmentApi.get).mockResolvedValue(makeAssessment({ criadoPorMim: false, avisarConclusao: true }));
     render();
 
-    expect(await screen.findByText('Quando um candidato termina ou desiste, Rita recebe um aviso por email.')).toBeInTheDocument();
-    expect(screen.queryByLabelText('Avisar por email quando um candidato terminar ou desistir')).not.toBeInTheDocument();
+    expect(await screen.findByText('When a candidate finishes or quits, Rita receives an email notice.')).toBeInTheDocument();
+    expect(screen.queryByLabelText('Email me when a candidate finishes or withdraws')).not.toBeInTheDocument();
   });
 
   it('teste arquivado não oferece convite nem edição', async () => {
     vi.mocked(assessmentApi.get).mockResolvedValue(makeAssessment({ status: 'ARQUIVADO', aberto: false, editavel: false }));
     render();
 
-    expect(await screen.findByText(/foi arquivado e não aceita novos convites/)).toBeInTheDocument();
-    expect(screen.queryByLabelText('Email do candidato')).not.toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'Editar' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Arquivar' })).not.toBeInTheDocument();
+    expect(await screen.findByText(/was archived and no longer accepts invitations/)).toBeInTheDocument();
+    expect(screen.queryByLabelText('Candidate email')).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Edit' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Archive' })).not.toBeInTheDocument();
   });
 
   it('cancelar convite pede confirmação e chama a API', async () => {
@@ -126,10 +126,10 @@ describe('AssessmentDetailPage', () => {
     vi.mocked(assessmentApi.invites).mockResolvedValue([makeInvite()]);
     render();
 
-    await user.click(await screen.findByRole('button', { name: 'Cancelar convite' }));
+    await user.click(await screen.findByRole('button', { name: 'Cancel invitation' }));
 
     expect(assessmentApi.cancelInvite).toHaveBeenCalledWith('as-1', 'ci-1');
-    expect(await screen.findByText('Convite cancelado.')).toBeInTheDocument();
+    expect(await screen.findByText('Invitation cancelled.')).toBeInTheDocument();
   });
 
   describe('resultados', () => {
@@ -152,7 +152,7 @@ describe('AssessmentDetailPage', () => {
     ];
 
     function nomesNaOrdem() {
-      const lista = screen.getByRole('heading', { name: 'Resultados (3)' }).closest('section')!;
+      const lista = screen.getByRole('heading', { name: 'Results (3)' }).closest('section')!;
       return within(lista).getAllByRole('listitem').map(li => li.querySelector('.item-equipe-nome')!.textContent);
     }
 
@@ -160,11 +160,11 @@ describe('AssessmentDetailPage', () => {
       vi.mocked(assessmentApi.results).mockResolvedValue(resultados);
       render();
 
-      await screen.findByRole('heading', { name: 'Resultados (3)' });
+      await screen.findByRole('heading', { name: 'Results (3)' });
       expect(nomesNaOrdem()).toEqual(['Bia', 'Ana', 'Caio']);
-      expect(screen.getByText('Aprovado', { selector: '.tag-papel' })).toBeInTheDocument();
-      expect(screen.getByText(/3 de 8 respondidas/)).toBeInTheDocument();
-      expect(screen.getAllByRole('link', { name: 'Ver resultado' })[0])
+      expect(screen.getByText('Recommended', { selector: '.tag-papel' })).toBeInTheDocument();
+      expect(screen.getByText(/3 of 8 answered/)).toBeInTheDocument();
+      expect(screen.getAllByRole('link', { name: 'View result' })[0])
         .toHaveAttribute('href', '/empresa/testes/as-1/candidatos/int-2');
     });
 
@@ -173,10 +173,10 @@ describe('AssessmentDetailPage', () => {
       vi.mocked(assessmentApi.results).mockResolvedValue(resultados);
       render();
 
-      await user.selectOptions(await screen.findByLabelText('Ordenar por'), 'recentes');
+      await user.selectOptions(await screen.findByLabelText('Sort by'), 'recentes');
       expect(nomesNaOrdem()).toEqual(['Caio', 'Ana', 'Bia']);
 
-      await user.selectOptions(screen.getByLabelText('Recomendação'), 'SEM_NOTA');
+      await user.selectOptions(screen.getByLabelText('Recommendation'), 'SEM_NOTA');
       expect(nomesNaOrdem()).toEqual(['Caio']);
     });
 
@@ -186,12 +186,12 @@ describe('AssessmentDetailPage', () => {
       vi.mocked(assessmentApi.results).mockResolvedValue(resultados);
       render();
 
-      const comparar = await screen.findByRole('button', { name: 'Comparar' });
+      const comparar = await screen.findByRole('button', { name: 'Compare' });
       expect(comparar).toBeDisabled();
-      await user.click(screen.getByLabelText('Selecionar Bia para comparar'));
+      await user.click(screen.getByLabelText('Select Bia to compare'));
       expect(comparar).toBeDisabled();
-      await user.click(screen.getByLabelText('Selecionar Ana para comparar'));
-      expect(screen.getByText('2 selecionados')).toBeInTheDocument();
+      await user.click(screen.getByLabelText('Select Ana to compare'));
+      expect(screen.getByText('2 selected')).toBeInTheDocument();
 
       await user.click(comparar);
       expect(navigateSpy).toHaveBeenCalledWith('/empresa/testes/as-1/comparar?c=int-2,int-1');
@@ -202,10 +202,10 @@ describe('AssessmentDetailPage', () => {
       vi.mocked(assessmentApi.results).mockResolvedValue(resultados);
       render();
 
-      await user.click(await screen.findByRole('button', { name: 'Exportar CSV' }));
+      await user.click(await screen.findByRole('button', { name: 'Export CSV' }));
 
       const [conteudo, nome] = vi.mocked(baixarArquivo).mock.calls[0];
-      expect(nome).toBe('resultados-back-end-java.csv');
+      expect(nome).toBe('results-back-end-java.csv');
       expect(conteudo.split('\r\n')[1]).toMatch(/^Bia;/);
     });
   });

@@ -33,21 +33,21 @@ class EmailLembreteMailerTest {
 
         assertThat(mailer.enviar("ana@x.com", "Ana", l)).isTrue();
 
-        assertThat(EmailLembreteMailer.assunto(l)).isEqualTo("Entrevista na Acme: faltam 3 treinos em 4 dias");
+        assertThat(EmailLembreteMailer.assunto(l)).isEqualTo("Entrevista na Acme: 3 practice sessions left in 4 days");
         String texto = mailer.texto("Ana", l);
-        assertThat(texto).startsWith("Olá Ana,")
-            .contains("2 de 5 treinos concluídos", "faltam 4 dias", "https://entrevix.com.br\n",
-                "desmarque \"Receber lembretes por email\"");
+        assertThat(texto).startsWith("Hello Ana,")
+            .contains("2 of 5 practice sessions completed", "4 days left", "https://entrevix.com.br\n",
+                "turn off \"Receive email reminders\"");
         verify(sender).enviar(eq("LEMBRETE_RITMO"), eq("ana@x.com"), eq(EmailLembreteMailer.assunto(l)), eq(texto));
     }
 
     @Test
     void vesperaESequencia() {
         assertThat(EmailLembreteMailer.assunto(new Lembrete(Lembrete.Tipo.VESPERA, meta(), 5, 1, 0)))
-            .isEqualTo("Amanhã é o dia: Entrevista na Acme");
+            .isEqualTo("Your goal is tomorrow: Entrevista na Acme");
         assertThat(mailer.texto(null, new Lembrete(Lembrete.Tipo.VESPERA, meta(), 5, 1, 0)))
-            .startsWith("Olá,").contains("é amanhã (12/12)", "Meta cumprida");
+            .startsWith("Hello,").contains("is tomorrow (12/12)", "Goal reached");
         assertThat(EmailLembreteMailer.assunto(new Lembrete(Lembrete.Tipo.SEQUENCIA, meta(), 1, 2, 3)))
-            .isEqualTo("Sua sequência de 3 dias termina hoje");
+            .isEqualTo("Your 3-day practice streak ends today");
     }
 }

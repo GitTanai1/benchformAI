@@ -43,15 +43,15 @@ describe('TeamInviteAcceptPage', () => {
     vi.mocked(authApi.acceptTeamInvite).mockResolvedValue({ token: 'tok-bia', nome: 'Bia', tipo: 'RECRUTADOR', emailConfirmado: true });
     render();
 
-    expect(await screen.findByRole('heading', { name: 'Entrar na equipe da Acme' })).toBeInTheDocument();
-    expect(screen.getByText(/Ana convidou você/)).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Join the team of Acme' })).toBeInTheDocument();
+    expect(screen.getByText(/Ana invited you/)).toBeInTheDocument();
     expect(screen.getByLabelText('Email')).toHaveValue('bia@acme.com');
     expect(screen.getByLabelText('Email')).toHaveAttribute('readonly');
 
-    await user.type(screen.getByLabelText('Seu nome'), 'Bia');
-    await user.type(screen.getByLabelText('Senha'), 'segredo1');
-    await user.type(screen.getByLabelText('Confirmar senha'), 'segredo1');
-    await user.click(screen.getByRole('button', { name: 'Aceitar convite' }));
+    await user.type(screen.getByLabelText('Your name'), 'Bia');
+    await user.type(screen.getByLabelText('Password'), 'segredo1');
+    await user.type(screen.getByLabelText('Confirm password'), 'segredo1');
+    await user.click(screen.getByRole('button', { name: 'Accept Invitation' }));
 
     expect(authApi.getTeamInvite).toHaveBeenCalledWith('tok123');
     await waitFor(() => expect(authApi.acceptTeamInvite).toHaveBeenCalledWith('tok123', 'Bia', 'segredo1'));
@@ -62,24 +62,24 @@ describe('TeamInviteAcceptPage', () => {
   it('senhas diferentes: nem chama a API', async () => {
     const user = userEvent.setup();
     render();
-    await screen.findByLabelText('Seu nome');
+    await screen.findByLabelText('Your name');
 
-    await user.type(screen.getByLabelText('Seu nome'), 'Bia');
-    await user.type(screen.getByLabelText('Senha'), 'segredo1');
-    await user.type(screen.getByLabelText('Confirmar senha'), 'outra123');
-    await user.click(screen.getByRole('button', { name: 'Aceitar convite' }));
+    await user.type(screen.getByLabelText('Your name'), 'Bia');
+    await user.type(screen.getByLabelText('Password'), 'segredo1');
+    await user.type(screen.getByLabelText('Confirm password'), 'outra123');
+    await user.click(screen.getByRole('button', { name: 'Accept Invitation' }));
 
-    expect(screen.getByText('As senhas não conferem.')).toBeInTheDocument();
+    expect(screen.getByText('Passwords don\'t match.')).toBeInTheDocument();
     expect(authApi.acceptTeamInvite).not.toHaveBeenCalled();
   });
 
   it('convite expirado/usado: explica e não mostra o formulário', async () => {
     vi.mocked(authApi.getTeamInvite).mockRejectedValue(new ApiError(
-      'Este convite não é válido: pode ter expirado, sido cancelado ou já usado.', 404, 'COMPANY_INVITE_INVALID'));
+      'This invitation is not valid: it may have expired, cancelled or already used.', 404, 'COMPANY_INVITE_INVALID'));
     render();
 
-    expect(await screen.findByText('Convite indisponível')).toBeInTheDocument();
-    expect(screen.getByText(/pode ter expirado/)).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Aceitar convite' })).not.toBeInTheDocument();
+    expect(await screen.findByText('Invitation unavailable')).toBeInTheDocument();
+    expect(screen.getByText(/may have expired/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Accept Invitation' })).not.toBeInTheDocument();
   });
 });

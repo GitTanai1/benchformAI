@@ -19,10 +19,10 @@ export class ImagemInvalida extends Error {}
 // o backend também aceita. Se mesmo assim passar do limite, baixa a qualidade.
 export async function prepararImagem(arquivo: File): Promise<Blob> {
   if (!TIPOS_ACEITOS.includes(arquivo.type)) {
-    throw new ImagemInvalida('Formato não aceito. Use PNG, JPEG ou WebP.');
+    throw new ImagemInvalida('Format not accepted. Use PNG, JPEG or WebP.');
   }
   const bitmap = await createImageBitmap(arquivo).catch(() => {
-    throw new ImagemInvalida('Não foi possível ler essa imagem.');
+    throw new ImagemInvalida('Could not read this image.');
   });
   const escala = Math.min(1, LADO_MAX / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement('canvas');
@@ -35,5 +35,5 @@ export async function prepararImagem(arquivo: File): Promise<Blob> {
     const blob = await new Promise<Blob | null>(r => canvas.toBlob(r, 'image/webp', qualidade));
     if (blob && blob.size <= MAX_BYTES) return blob;
   }
-  throw new ImagemInvalida('A imagem ficou grande demais mesmo reduzida. Tente outra.');
+  throw new ImagemInvalida('The image got too big even reduced. Try another.');
 }

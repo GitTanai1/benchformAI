@@ -3,7 +3,7 @@
 export function formatarData(iso: string | null | undefined): string {
   if (!iso) return '—';
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? '—' : d.toLocaleDateString('pt-BR');
+  return Number.isNaN(d.getTime()) ? '—' : d.toLocaleDateString('en-US');
 }
 
 export function formatarDataHora(iso: string | null | undefined): string {
@@ -11,5 +11,5 @@ export function formatarDataHora(iso: string | null | undefined): string {
   const d = new Date(iso);
   return Number.isNaN(d.getTime())
     ? '—'
-    : d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    : d.toLocaleString('en-US', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 }

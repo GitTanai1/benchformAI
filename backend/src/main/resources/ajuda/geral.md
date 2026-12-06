@@ -1,33 +1,12 @@
-# Entrevix: o que vale para todas as contas
+# Accounts and getting started
 
-## O que é o app
-Simulador de entrevistas técnicas com IA. Há dois tipos de conta, escolhidos no cadastro, e o tipo não muda depois:
-- **Candidato:** treina entrevistas, analisa o currículo e faz os testes para os quais uma empresa o convidou.
-- **Recrutador:** trabalha em nome de uma empresa, monta testes de entrevista, convida candidatos e vê os resultados.
-Quem quer os dois papéis precisa de duas contas, com emails diferentes.
-Hoje o app é gratuito para os dois tipos de conta: não há planos pagos nem assinatura.
+BenchForm AI supports candidate and recruiter accounts. The account type is selected at registration and cannot be changed. Use a separate email address if you need both types.
 
-## Cadastro e login
-- O cadastro começa pela escolha de um de três caminhos:
-  - **"Sou candidato":** pede nome, email, CPF (validado) e senha com confirmação.
-  - **"Quero cadastrar minha empresa":** cria a empresa e faz de você o administrador dela. Pede nome, email, nome da empresa, CNPJ (opcional) e senha com confirmação, sem CPF.
-  - **"Sou recrutador de uma empresa já cadastrada":** não tem cadastro nessa tela. Cada recrutador tem a própria conta, com email e senha próprios; ninguém usa o login da empresa. Peça ao administrador da sua empresa um convite em "Equipe" e crie a conta pelo link do convite.
-- Cada email e cada CPF só podem ter uma conta.
-- Esqueceu a senha: na tela de login, clique em "Esqueceu sua senha?" e informe o email. Se houver conta, chega um link para criar uma senha nova. O link vale 30 minutos e funciona uma vez só. A mensagem é a mesma exista a conta ou não, por segurança.
-- Depois de um tempo a sessão expira. O app avisa e pede login de novo. Depois do login, ele volta para a página em que você estava.
-
-## Minha conta
-Fica no menu que abre ao clicar no seu nome, no canto superior direito.
-- **Detalhes:** nome, email, tipo de conta e data de cadastro. O candidato vê o CPF mascarado, e o recrutador vê a empresa e o papel nela.
-- **Configurações:** editar o nome, trocar a senha (pede a senha atual) e excluir a conta.
-- **Excluir conta:** pede confirmação e não tem volta. Apaga também as entrevistas, as análises de currículo e o resto dos dados da conta.
-- **Sair:** no mesmo menu. Ao sair, os rascunhos guardados no navegador são apagados.
-- O email não pode ser trocado pelo app.
-
-## Coisas que acontecem com qualquer conta
-- **Servidor acordando:** o servidor dorme depois de uns 15 minutos sem uso. A primeira ação depois disso pode levar até 1 minuto, e o app mostra um aviso. Basta esperar; não é erro.
-- **Versão nova:** quando sai uma versão nova, aparece o aviso "Nova versão disponível" no topo. Recarregue a página para usar a versão nova.
-- **Rascunhos:** o que você digita numa resposta ou no formulário de teste fica guardado na aba do navegador. Se a página recarregar, o texto volta. Fechar a aba apaga o rascunho.
-- **Sem internet:** quando a conexão cai, o app mostra a mensagem e o botão "Tentar de novo".
-- **Muitas ações seguidas:** o app limita quantas ações com IA cada pessoa faz por minuto. Se aparecer "Muitas requisições", espere um minuto.
-- **Navegação:** o botão "Voltar" no topo volta para a página anterior. O nome "Entrevix" no topo leva para a tela inicial.
+- **Candidate:** Create a candidate account with a name, email, Brazilian CPF, and password. Use your candidate account to practice, review a résumé, and take employer assessments.
+- **Recruiter:** Create a workspace with your name, email, company name, and password. A company CNPJ is optional. If the workspace already exists, ask an administrator for a team invitation instead; each recruiter uses a separate login.
+- **Sign in:** Choose “Sign in” and enter your email and password. If the session expires, sign in again. BenchForm normally returns you to the requested page.
+- **Reset a password:** Select “Forgot your password?” on the sign-in screen. If the account exists and email delivery is configured, a single-use link is sent. The link expires after 30 minutes by default.
+- **Verify your email:** Open the verification link sent after registration. Sign in and choose “Resend email” to request a new link or “I've verified my email” to refresh your verification status. Some workflows require verification. The public demo does not send email.
+- **My account:** Open the menu under your name. “Details” shows your account information. “Settings” lets you update your name, change your password, or permanently delete your account.
+- **Cold starts:** The free backend can sleep while idle. The first request after a period of inactivity can take longer. Wait for the server to wake; if the network request fails, use “Try again.”
+- **Drafts:** Some forms and interview answers save drafts in the browser. Reloading a page can restore a draft in that tab. Signing out or closing the tab can clear it.

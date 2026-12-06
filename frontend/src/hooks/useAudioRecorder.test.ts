@@ -80,7 +80,7 @@ describe('useAudioRecorder', () => {
 
     await act(async () => { result.current.start(); });
 
-    await waitFor(() => expect(result.current.error).toBe('Permissão de microfone negada.'));
+    await waitFor(() => expect(result.current.error).toBe('Mike permission denied.'));
     expect(result.current.recording).toBe(false);
     expect(FakeMediaRecorder.instances).toHaveLength(0);
   });

@@ -47,7 +47,7 @@ public class EmailSender {
 
     public EmailSender(@Value("${app.mail.brevo-api-key:}") String brevoApiKey,
                        @Value("${app.mail.from}") String remetente,
-                       @Value("${app.mail.from-name:Entrevix}") String nomeRemetente,
+                       @Value("${app.mail.from-name:BenchForm AI}") String nomeRemetente,
                        @Nullable JavaMailSender smtp,
                        RestClient.Builder restClientBuilder) {
         this.remetente = remetente;
@@ -130,7 +130,7 @@ public class EmailSender {
         Sentry.withScope(scope -> {
             scope.setTag("email.tipo", tipo);
             scope.setTag("email.canal", canal);
-            Sentry.captureMessage("Falha ao enviar email (" + tipo + ", " + canal + ")", SentryLevel.ERROR);
+            Sentry.captureMessage("Failed to send email (" + tipo + ", " + canal + ")", SentryLevel.ERROR);
         });
     }
 }

@@ -16,7 +16,7 @@ import java.time.format.DateTimeFormatter;
 public class EmailTeamInviteMailer implements TeamInviteMailer {
 
     private static final Logger log = LoggerFactory.getLogger(EmailTeamInviteMailer.class);
-    private static final DateTimeFormatter DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy 'às' HH:mm");
+    private static final DateTimeFormatter DATA = DateTimeFormatter.ofPattern("dd /MM/yyyy 'at' HH:mm");
     private static final ZoneId FUSO = ZoneId.of("America/Sao_Paulo");
 
     private final EmailSender emailSender;
@@ -30,19 +30,19 @@ public class EmailTeamInviteMailer implements TeamInviteMailer {
                                   String linkConvite, OffsetDateTime expiraEm) {
         if (!emailSender.configurado()) {
             log.info("[TEAM_INVITE_MAIL_DISABLED] Email não configurado (defina BREVO_API_KEY ou MAIL_HOST); "
-                + "convite para {} fica só com o link copiado na tela", destinatario);
+                + "invitation to {} gets only the link copied on the screen", destinatario);
             return false;
         }
 
         return emailSender.enviar("TEAM_INVITE", destinatario,
-            "Convite para a equipe " + nomeEmpresa + " - Entrevix",
-            "Olá,\n\n"
-            + (nomeConvidante != null && !nomeConvidante.isBlank() ? nomeConvidante : "Um administrador")
-            + " convidou você para a equipe de recrutadores da empresa " + nomeEmpresa
-            + " no Entrevix.\n\n"
-            + "Para aceitar, abra o link abaixo e crie sua conta:\n\n"
+            "Invitation to team " + nomeEmpresa + " - Entrevix",
+            "Hello,\n\n"
+            + (nomeConvidante != null && !nomeConvidante.isBlank() ? nomeConvidante : "An administrator")
+            + " invited you to the company recruiter team " + nomeEmpresa
+            + " in BenchForm AI.\n\n"
+            + "To accept, open the link below and create your account:\n\n"
             + linkConvite + "\n\n"
-            + "O convite vale até " + DATA.format(expiraEm.atZoneSameInstant(FUSO)) + ".\n"
-            + "Se você não esperava este convite, é só ignorar este email.\n");
+            + "The invitation is worth until " + DATA.format(expiraEm.atZoneSameInstant(FUSO)) + ".\n"
+            + "If you did not expect this invitation, just ignore this email.\n");
     }
 }

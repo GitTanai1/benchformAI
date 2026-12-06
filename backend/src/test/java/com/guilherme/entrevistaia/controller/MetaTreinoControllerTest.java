@@ -114,7 +114,7 @@ class MetaTreinoControllerTest {
     @Test
     void dataPassada_vira400() throws Exception {
         when(service.salvar(eq(user), any(MetaTreinoRequest.class)))
-            .thenThrow(new MetaRuleException("dataAlvo: escolha hoje ou uma data futura"));
+            .thenThrow(new MetaRuleException("target date: choose today or a future date"));
 
         mockMvc.perform(put("/interviews/meta").with(authentication(auth(user)))
                 .contentType("application/json")

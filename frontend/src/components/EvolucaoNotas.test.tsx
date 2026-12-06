@@ -34,13 +34,13 @@ describe('EvolucaoNotas', () => {
   it('mostra última, média, melhor e a tendência em relação à média anterior', () => {
     render(<EvolucaoNotas treinos={tres} onAbrir={vi.fn()} />);
 
-    const numeros = screen.getByText('Última').closest('dl')!;
-    expect(within(numeros).getByText('Última').nextSibling).toHaveTextContent('8/10');
-    expect(within(numeros).getByText('Média').nextSibling).toHaveTextContent('6,3/10');
-    expect(within(numeros).getByText('Melhor').nextSibling).toHaveTextContent('8/10');
+    const numeros = screen.getByText('Last').closest('dl')!;
+    expect(within(numeros).getByText('Last').nextSibling).toHaveTextContent('8/10');
+    expect(within(numeros).getByText('Average').nextSibling).toHaveTextContent('6.3/10');
+    expect(within(numeros).getByText('Best').nextSibling).toHaveTextContent('8/10');
     // 8 contra a média de 5 e 6 (5,5).
-    expect(screen.getByText('↑ 2,5 acima da sua média anterior')).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: /Notas dos últimos 3 treinos/ })).toBeInTheDocument();
+    expect(screen.getByText('↑ 2.5 above your previous average')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /Scores from the latest 3 practice interviews/ })).toBeInTheDocument();
   });
 
   it('filtra por stack sem diferenciar maiúsculas e espaços', async () => {
@@ -49,7 +49,7 @@ describe('EvolucaoNotas', () => {
 
     await user.selectOptions(screen.getByLabelText('Filtrar por stack'), 'java');
 
-    expect(screen.getByText('↑ 3 acima da sua média anterior')).toBeInTheDocument();
+    expect(screen.getByText('↑ 3 above your previous average')).toBeInTheDocument();
     expect(screen.getAllByRole('row')).toHaveLength(3); // cabeçalho + 2 treinos de Java
   });
 
@@ -63,7 +63,7 @@ describe('EvolucaoNotas', () => {
     const onAbrir = vi.fn();
     render(<EvolucaoNotas treinos={tres} onAbrir={onAbrir} />);
 
-    const ponto = screen.getByRole('button', { name: /nota 6 de 10/ });
+    const ponto = screen.getByRole('button', { name: /score 6 out of 10/ });
     ponto.focus();
     await user.keyboard('{Enter}');
 
@@ -73,7 +73,7 @@ describe('EvolucaoNotas', () => {
   it('com um treino só, pede mais um para desenhar a linha', () => {
     render(<EvolucaoNotas treinos={[tres[0]]} onAbrir={vi.fn()} />);
 
-    expect(screen.getByText('Faça mais um treino para ver a linha da sua evolução.')).toBeInTheDocument();
+    expect(screen.getByText('Start another practice interview to see your progress.')).toBeInTheDocument();
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
   });
 
@@ -81,7 +81,7 @@ describe('EvolucaoNotas', () => {
     render(<EvolucaoNotas treinos={[...tres, treino({ id: 'x', notaGeral: null }), treino({ id: 'y', notaGeral: null })]}
       onAbrir={vi.fn()} />);
 
-    expect(screen.getByText(/^2 treinos finalizados ainda não têm nota/)).toBeInTheDocument();
+    expect(screen.getByText(/^2 completed practice interviews do not have a score yet/)).toBeInTheDocument();
   });
 
   it('sem nenhum treino finalizado, não mostra nada', () => {

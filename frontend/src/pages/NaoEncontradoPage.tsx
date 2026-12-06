@@ -4,11 +4,11 @@ export function NaoEncontradoPage() {
   return (
     <div className="auth-page">
       <div className="auth-form">
-        <h1>Página não encontrada</h1>
+        <h1>Page not found</h1>
         <p className="auth-intro">
-          Este endereço não existe ou mudou. Se veio de um link, confira se ele foi copiado inteiro.
+          This address does not exist or changed. If it came from a link, check if it was copied whole.
         </p>
-        <Link className="botao-link" to="/">Ir para o início</Link>
+        <Link className="botao-link" to="/">Go to home</Link>
       </div>
     </div>
   );

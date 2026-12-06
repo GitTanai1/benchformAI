@@ -56,7 +56,7 @@ export function ChatBubble({ item }: { item: ChatItem }) {
         <p>{item.texto}</p>
         {item.integridade && <IntegridadeResposta sinais={item.integridade} />}
         {item.feedback && <FeedbackBadge feedback={item.feedback} />}
-        {!item.feedback && item.enviada && <p className="resposta-enviada">✓ Resposta enviada</p>}
+        {!item.feedback && item.enviada && <p className="resposta-enviada">✓ Answer submitted</p>}
       </div>
     </div>
   );

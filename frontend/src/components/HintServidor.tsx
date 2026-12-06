@@ -7,8 +7,7 @@ export function HintServidor({ ativo }: { ativo: boolean }) {
   if (!acordando) return null;
   return (
     <p className="hint-servidor" role="status">
-      O servidor está acordando. A primeira resposta pode levar até 2 minutos:
-      pode deixar esta tela aberta.
+      The server is waking up. The first answer can take up to 2 minutes: you can leave this screen open.
     </p>
   );
 }

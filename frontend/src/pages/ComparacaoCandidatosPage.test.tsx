@@ -64,13 +64,13 @@ describe('ComparacaoCandidatosPage', () => {
     expect(within(linhaSql).getAllByRole('cell').map(c => c.textContent)).toEqual(['6', '—']);
     const linhaIntegridade = screen.getByRole('row', { name: /Integridade/ });
     expect(within(linhaIntegridade).getAllByRole('cell').map(c => c.textContent))
-      .toEqual(['⚠ 1 tentativa de colar', 'Sem alertas']);
-    expect(screen.getByRole('button', { name: 'Imprimir / salvar PDF' })).toBeInTheDocument();
+      .toEqual(['⚠ 1 paste attempt', 'No alerts']);
+    expect(screen.getByRole('button', { name: 'Print / Save PDF' })).toBeInTheDocument();
   });
 
   it('com menos de 2 candidatos, pede para escolher', () => {
     render('?c=int-1');
-    expect(screen.getByText(/Escolha de 2 a 4 candidatos/)).toBeInTheDocument();
+    expect(screen.getByText(/Select 2 to 4 candidates/)).toBeInTheDocument();
     expect(assessmentApi.result).not.toHaveBeenCalled();
   });
 });

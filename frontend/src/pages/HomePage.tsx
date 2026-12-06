@@ -1,3 +1,4 @@
+import { nivelLabel } from '../labels';
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -11,17 +12,17 @@ import { conviteEmAberto } from './CandidateInvitesPage';
 import type { Interview, TipoEntrevista } from '../types/interview';
 
 const statusLabel: Record<Interview['status'], string> = {
-  EM_ANDAMENTO: 'Em andamento',
+  EM_ANDAMENTO: 'In progress',
   FINALIZADA: 'Finalizada',
   ABANDONADA: 'Abandonada',
 };
 
 const TIPOS: { valor: TipoEntrevista; titulo: string; descricao: string }[] = [
-  { valor: 'TECNICA', titulo: 'Técnica', descricao: 'Perguntas sobre a tecnologia que você usa.' },
+  { valor: 'TECNICA', titulo: 'Technical', descricao: 'Questions about the technology you use.' },
   {
     valor: 'COMPORTAMENTAL',
-    titulo: 'Comportamental',
-    descricao: '"Conte uma situação em que..." com feedback pelo método STAR.',
+    titulo: 'Behavioral',
+    descricao: '"Tell a situation where..." with feedback from the STAR method.',
   },
 ];
 
@@ -29,11 +30,11 @@ const TIPOS: { valor: TipoEntrevista; titulo: string; descricao: string }[] = [
 function ComoFunciona() {
   return (
     <div className="como-funciona-treino">
-      <p className="como-funciona-treino-titulo">Como funciona</p>
+      <p className="como-funciona-treino-titulo">How it works</p>
       <ol>
-        <li><span><strong>Escolha o tipo e a stack</strong> em Nova entrevista.</span></li>
-        <li><span><strong>Responda as perguntas</strong> por texto ou por voz.</span></li>
-        <li><span><strong>Receba feedback</strong> e acompanhe sua evolução aqui.</span></li>
+        <li><span><strong>Choose the type and stack</strong> in New interview.</span></li>
+        <li><span><strong>Answer the questions</strong> by typing or speaking.</span></li>
+        <li><span><strong>Get feedback</strong> and track your progress here.</span></li>
       </ol>
     </div>
   );
@@ -48,7 +49,7 @@ export function HomePage() {
   const [curriculo, setCurriculo] = useState<File | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [criando, setCriando] = useState(false);
-  const [etapaCriacao, setEtapaCriacao] = useState<'entrevista' | 'curriculo' | null>(null);
+  const [etapaCriacao, setEtapaCriacao] = useState<'interview' | 'curriculo' | null>(null);
 
   const [historico, setHistorico] = useState<Interview[]>([]);
   const [carregandoHistorico, setCarregandoHistorico] = useState(true);
@@ -65,7 +66,7 @@ export function HomePage() {
       // Testes de empresa ficam na aba Convites; aqui só os treinos.
       .then(lista => setHistorico(lista.filter(i => i.origem !== 'CONVITE')))
       // Falha aqui não bloqueia o formulário, mas não pode parecer lista vazia.
-      .catch(err => setErroHistorico(err instanceof Error ? err.message : 'Erro ao carregar os treinos'))
+      .catch(err => setErroHistorico(err instanceof Error ? err.message : 'Error loading workouts'))
       .finally(() => setCarregandoHistorico(false));
   }, [tentativaHistorico]);
 
@@ -79,7 +80,7 @@ export function HomePage() {
     e.preventDefault();
     setErro(null);
     setCriando(true);
-    setEtapaCriacao('entrevista');
+    setEtapaCriacao('interview');
     try {
       const interview = await interviewApi.start(
         stack.trim(), nivel, totalPerguntas, descricaoVaga.trim() || null, null, tipo);
@@ -93,7 +94,7 @@ export function HomePage() {
 
       navigate(`/interview/${interview.id}`);
     } catch (err) {
-      setErro(err instanceof Error ? err.message : 'Erro ao iniciar entrevista');
+      setErro(err instanceof Error ? err.message : 'Error opening interview');
       setCriando(false);
       setEtapaCriacao(null);
     }
@@ -104,21 +105,21 @@ export function HomePage() {
       {convitesEmAberto > 0 && (
         <Link to="/convites" className="aviso-convites">
           <span>
-            <strong>{convitesEmAberto === 1 ? 'Você tem 1 convite' : `Você tem ${convitesEmAberto} convites`}</strong>
-            {' '}de empresa para fazer.
+            <strong>{convitesEmAberto === 1 ? 'You have one invitation' : `You have ${convitesEmAberto} invitations`}</strong>
+            {' '}from company to do.
           </span>
-          <span className="aviso-convites-acao">Ver convites →</span>
+          <span className="aviso-convites-acao">View invitations →</span>
         </Link>
       )}
 
       {!carregandoHistorico && !erroHistorico && <MetaESequencia treinos={historico} />}
 
       <section className="start-interview">
-        <h1>Nova entrevista</h1>
+        <h1>New interview</h1>
         <form onSubmit={handleSubmit}>
           {erro && <p className="erro" role="alert">{erro}</p>}
           <fieldset className="tipo-treino">
-            <legend>Tipo de entrevista</legend>
+            <legend>Type of interview</legend>
             {TIPOS.map(opcao => (
               <label key={opcao.valor} className="tipo-treino-opcao">
                 <input
@@ -135,10 +136,10 @@ export function HomePage() {
           </fieldset>
           <div className="form-linha form-linha-stack">
             <label>
-              {tipo === 'COMPORTAMENTAL' ? 'Cargo ou área' : 'Stack'}
+              {tipo === 'COMPORTAMENTAL' ? 'Position or area' : 'Stack'}
               {tipo === 'COMPORTAMENTAL' && (
                 <span className="curriculo-hint">
-                  Conte situações reais em Situação, Tarefa, Ação e Resultado. A IA diz qual parte ficou clara, fraca ou faltou.
+                  Count real situations in Situation, Task, Action and Result. The AI says which part was clear, weak or missing.
                 </span>
               )}
               <input
@@ -146,22 +147,22 @@ export function HomePage() {
                 value={stack}
                 onChange={e => setStack(e.target.value)}
                 placeholder={tipo === 'COMPORTAMENTAL'
-                  ? 'Ex: Desenvolvedor back-end, Analista de dados...'
+                  ? 'Ex: Developer back-end, Data Analyst...'
                   : 'Ex: Java, React, Python...'}
                 required
               />
             </label>
             <label>
-              Nível
+              Level
               <select value={nivel} onChange={e => setNivel(e.target.value)}>
-                <option value="junior">Júnior</option>
-                <option value="pleno">Pleno</option>
-                <option value="senior">Sênior</option>
+                <option value="junior">Junior</option>
+                <option value="pleno">Mid-level</option>
+                <option value="senior">Senior</option>
               </select>
             </label>
           </div>
           <label>
-            Quantidade de perguntas ({totalPerguntas})
+            Number of questions ({totalPerguntas})
             <input
               type="range"
               min={5}
@@ -172,21 +173,21 @@ export function HomePage() {
           </label>
           <div className="form-linha form-linha-extras">
             <label>
-              Descrição da vaga (opcional)
+              Job description (optional)
               <span className="curriculo-hint">
-                Cole a vaga pra guiar as perguntas — e, se enviar currículo, comparar sua aderência a ela
+                Use the job description to guide the questions and compare your résumé to the role.
               </span>
               <textarea
                 value={descricaoVaga}
                 onChange={e => setDescricaoVaga(e.target.value)}
-                placeholder="Cole aqui os requisitos da vaga..."
+                placeholder="Here are the requirements of the vacancy..."
                 rows={4}
               />
             </label>
             <label>
-              Currículo (PDF, opcional)
+              Résumé (PDF, optional)
               <span className="curriculo-hint">
-                A IA lê seu currículo e ajusta as perguntas pra confirmar o que foi declarado
+                The AI reads your resume and adjusts the questions to confirm what was declared
               </span>
               <input
                 type="file"
@@ -196,18 +197,18 @@ export function HomePage() {
             </label>
           </div>
           <button type="submit" disabled={criando}>
-            {etapaCriacao === 'curriculo' ? 'Analisando currículo...' : criando ? 'Iniciando...' : 'Começar entrevista'}
+            {etapaCriacao === 'curriculo' ? 'Analyzing resume...' : criando ? 'Iniciando...' : 'Start interview'}
           </button>
-          <HintServidor ativo={etapaCriacao === 'entrevista'} />
+          <HintServidor ativo={etapaCriacao === 'interview'} />
         </form>
         <p className="start-interview-alt">
-          Só quer um retorno sobre o currículo? <Link to="/curriculo">Analisar currículo sem entrevista</Link>
+          Only looking for résumé feedback? <Link to="/curriculo">Review your résumé without an interview</Link>
         </p>
       </section>
 
       <section className="historico home-lateral">
-        <h2>Treinos anteriores</h2>
-        {carregandoHistorico && <Carregando texto="Carregando..." />}
+        <h2>Previous practice</h2>
+        {carregandoHistorico && <Carregando texto="Loading..." />}
         {erroHistorico && (
           <ErroCarga mensagem={erroHistorico} onTentar={() => setTentativaHistorico(t => t + 1)} />
         )}
@@ -234,8 +235,8 @@ export function HomePage() {
               >
                 <span className="historico-item-row">
                   <span className="historico-stack">
-                    {interview.stack} · {interview.nivel}
-                    {interview.tipo === 'COMPORTAMENTAL' && <span className="historico-tipo">Comportamental</span>}
+                    {interview.stack} · {nivelLabel[interview.nivel] ?? interview.nivel}
+                    {interview.tipo === 'COMPORTAMENTAL' && <span className="historico-tipo">Behavioral</span>}
                   </span>
                   <span className={`historico-status status-${interview.status.toLowerCase()}`}>
                     {statusLabel[interview.status]}
@@ -249,12 +250,12 @@ export function HomePage() {
                 </span>
                 <span className="historico-item-row">
                   <span className="historico-progresso">
-                    {interview.perguntasRespondidas}/{interview.totalPerguntas} perguntas
+                    {interview.perguntasRespondidas}/{interview.totalPerguntas} questions
                   </span>
                   {interview.notaGeral != null ? (
-                    <span className="historico-nota">Nota {interview.notaGeral}/10</span>
+                    <span className="historico-nota">Score {interview.notaGeral}/10</span>
                   ) : interview.status === 'FINALIZADA' && (
-                    <span className="historico-progresso">Abra o relatório para ver a nota</span>
+                    <span className="historico-progresso">Open the report to see the note</span>
                   )}
                 </span>
               </button>

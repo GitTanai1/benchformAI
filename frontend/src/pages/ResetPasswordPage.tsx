@@ -22,7 +22,7 @@ export function ResetPasswordPage() {
     setErro(null);
 
     if (senha !== confirmarSenha) {
-      setErroConfirmacao('As senhas não conferem.');
+      setErroConfirmacao('Passwords don\'t match.');
       return;
     }
 
@@ -31,7 +31,7 @@ export function ResetPasswordPage() {
       await authApi.resetPassword(token, senha);
       setConcluido(true);
     } catch (err) {
-      setErro(err instanceof Error ? err.message : 'Erro ao redefinir a senha');
+      setErro(err instanceof Error ? err.message : 'Error resetting password');
     } finally {
       setCarregando(false);
     }
@@ -41,10 +41,10 @@ export function ResetPasswordPage() {
     return (
       <div className="auth-page">
         <form className="auth-form" onSubmit={e => e.preventDefault()}>
-          <h1>Redefinir senha</h1>
-          <p className="erro" role="alert">Link inválido — falta o token de recuperação.</p>
+          <h1>Reset Password</h1>
+          <p className="erro" role="alert">Invalid link — missing recovery token.</p>
           <p className="auth-switch">
-            <Link to="/esqueci-senha">Pedir um novo link</Link>
+            <Link to="/esqueci-senha">Ask for a new link</Link>
           </p>
         </form>
       </div>
@@ -54,21 +54,21 @@ export function ResetPasswordPage() {
   return (
     <div className="auth-page">
       <form className="auth-form" onSubmit={handleSubmit}>
-        <h1>Redefinir senha</h1>
+        <h1>Reset Password</h1>
 
         {concluido ? (
           <>
-            <p className="aviso" role="status">Senha redefinida com sucesso. Você já pode entrar com a nova senha.</p>
+            <p className="aviso" role="status">Password reset successfully. You can now sign in with your new password.</p>
             <p className="auth-switch">
-              <Link to="/login">Ir para o login</Link>
+              <Link to="/login">Go to sign-in</Link>
             </p>
           </>
         ) : (
           <>
             {erro && <p className="erro" role="alert">{erro}</p>}
-            <p className="auth-intro">Escolha uma nova senha para a sua conta.</p>
+            <p className="auth-intro">Choose a new password for your account.</p>
             <label>
-              Nova senha
+              New Password
               <PasswordInput
                 value={senha}
                 onChange={e => setSenha(e.target.value)}
@@ -78,7 +78,7 @@ export function ResetPasswordPage() {
               />
             </label>
             <label>
-              Confirmar nova senha
+              Confirm new password
               <PasswordInput
                 value={confirmarSenha}
                 onChange={e => { setConfirmarSenha(e.target.value); setErroConfirmacao(null); }}
@@ -90,11 +90,11 @@ export function ResetPasswordPage() {
               <CampoErro mensagem={erroConfirmacao} />
             </label>
             <button type="submit" disabled={carregando}>
-              {carregando ? 'Salvando...' : 'Salvar nova senha'}
+              {carregando ? 'Saving...' : 'Save New Password'}
             </button>
             <HintServidor ativo={carregando} />
             <p className="auth-switch">
-              <Link to="/login">Voltar para o login</Link>
+              <Link to="/login">Back to login</Link>
             </p>
           </>
         )}

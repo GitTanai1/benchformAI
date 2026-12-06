@@ -5,6 +5,6 @@ package com.guilherme.entrevistaia.exception;
 // sinaliza pro front-end "tenta de novo daqui a pouco".
 public class AiRetriesExhaustedException extends AppException {
     public AiRetriesExhaustedException(int tentativas, String contexto) {
-        super("AI_RETRIES_EXHAUSTED", String.format("Esgotadas %d tentativas. Contexto: %s", tentativas, contexto), null);
+        super("AI_RETRIES_EXHAUSTED", String.format("Exhausted %d attempts. Context: %s", tentativas, contexto), null);
     }
 }

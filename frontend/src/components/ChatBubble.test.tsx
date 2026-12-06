@@ -20,7 +20,7 @@ describe('ChatBubble', () => {
     const { container } = render(<ChatBubble item={perguntaItem} />);
 
     expect(screen.getByText('Spring Core')).toBeInTheDocument();
-    expect(screen.getByText('Intermediário')).toBeInTheDocument();
+    expect(screen.getByText('Intermediate')).toBeInTheDocument();
     expect(screen.getByText('O que é injeção de dependência?')).toBeInTheDocument();
     expect(container.querySelector('.chat-bubble.bubble-ia')).not.toBeNull();
   });

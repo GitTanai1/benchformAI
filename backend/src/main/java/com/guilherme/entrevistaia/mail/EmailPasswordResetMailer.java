@@ -24,18 +24,18 @@ public class EmailPasswordResetMailer implements PasswordResetMailer {
             // Sem envio configurado: o link precisa chegar em algum lugar pra
             // dev/demo. Vai pro log do servidor.
             log.warn("[PASSWORD_RESET_MAIL_DISABLED] Email não configurado (defina BREVO_API_KEY ou MAIL_HOST). "
-                + "Link de recuperação para {}: {}", destinatario, linkRecuperacao);
+                + "Recovery Link to {}: {}", destinatario, linkRecuperacao);
             return;
         }
 
         // O resultado não muda a resposta: o forgot-password sempre responde 200
         // pra não vazar existência de email. Falha de envio fica no log.
         emailSender.enviar("PASSWORD_RESET", destinatario,
-            "Recuperação de senha - Entrevix",
-            "Olá" + (nome != null && !nome.isBlank() ? " " + nome : "") + ",\n\n"
+            "Password Recovery - BenchForm AI",
+            "Hello" + (nome != null && !nome.isBlank() ? " " + nome : "") + ",\n\n"
             + "Recebemos um pedido para redefinir a senha da sua conta.\n"
-            + "Abra o link abaixo para escolher uma nova senha (válido por tempo limitado):\n\n"
+            + "Open the link below to choose a new password (limited-time valid):\n\n"
             + linkRecuperacao + "\n\n"
-            + "Se você não pediu isso, é só ignorar este email — sua senha continua a mesma.\n");
+            + "If you did not request a reset, ignore this email. Your password will not change.\n");
     }
 }

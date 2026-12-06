@@ -15,7 +15,7 @@ export function formatarSegundos(total: number): string {
 }
 
 function vezes(n: number): string {
-  return n === 1 ? '1 vez' : `${n} vezes`;
+  return n === 1 ? 'once' : `${n} times`;
 }
 
 // Partes da linha de uma resposta: "Tentou colar 2 vezes", "Saiu da aba 1 vez
@@ -24,10 +24,10 @@ export function descreverAlertas(s: SinaisIntegridade): string[] {
   const partes: string[] = [];
   const colagens = s.colagensBloqueadas ?? 0;
   const saidas = s.saidasAba ?? 0;
-  if (colagens > 0) partes.push(`Tentou colar ${vezes(colagens)}`);
+  if (colagens > 0) partes.push(`Tried to paste ${vezes(colagens)}`);
   if (saidas > 0) {
-    const fora = s.segundosFora ? ` (${formatarSegundos(s.segundosFora)} fora)` : '';
-    partes.push(`Saiu da aba ${vezes(saidas)}${fora}`);
+    const fora = s.segundosFora ? ` (${formatarSegundos(s.segundosFora)} out)` : '';
+    partes.push(`Left the tab ${vezes(saidas)}${fora}`);
   }
   return partes;
 }

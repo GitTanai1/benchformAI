@@ -34,7 +34,7 @@ class RateLimitFilterTest {
         assertThat(bloqueada.getContentAsString()).contains("RATE_LIMITED");
         assertThat(bloqueada.getHeader("Retry-After")).isEqualTo("60");
         assertThat(bloqueada.getCharacterEncoding()).isEqualTo("UTF-8");
-        assertThat(bloqueada.getContentAsString(java.nio.charset.StandardCharsets.UTF_8)).contains("requisições");
+        assertThat(bloqueada.getContentAsString(java.nio.charset.StandardCharsets.UTF_8)).contains("Too many requests");
 
         // A 4ª não chega a passar adiante na cadeia.
         verify(chain, times(3)).doFilter(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());

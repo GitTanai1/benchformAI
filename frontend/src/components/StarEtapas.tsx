@@ -6,7 +6,7 @@ import { etapaStarLabel, statusEtapaStarLabel } from '../labels';
 export function StarEtapas({ etapas }: { etapas: StarEtapa[] }) {
   return (
     <div className="star-etapas">
-      <p className="star-etapas-titulo">Método STAR</p>
+      <p className="star-etapas-titulo">STAR Method</p>
       <ul>
         {etapas.map(e => (
           <li key={e.etapa} className={`star-etapa star-${e.status.toLowerCase()}`}>

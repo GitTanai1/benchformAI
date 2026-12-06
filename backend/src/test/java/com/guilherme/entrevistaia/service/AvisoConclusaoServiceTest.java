@@ -107,7 +107,7 @@ class AvisoConclusaoServiceTest {
 
         assertThat(service.avisar(interview.getId())).isTrue();
 
-        verify(mailer).enviar("rita@acme.com", "Rita", "Ana", "Back-end Java", 8, "Aprovado com ressalvas",
+        verify(mailer).enviar("rita@acme.com", "Rita", "Ana", "Back-end Java", 8, "Recommended with reservations",
             "https://entrevix.com.br/empresa/testes/" + teste.getId() + "/candidatos/" + interview.getId());
     }
 

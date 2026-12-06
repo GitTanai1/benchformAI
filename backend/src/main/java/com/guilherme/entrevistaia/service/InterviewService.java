@@ -533,7 +533,7 @@ public class InterviewService {
         question.setInterview(interview);
         question.setOrdem(ordem);
         question.setPergunta(texto);
-        question.setTopico("Pergunta da empresa");
+        question.setTopico("Question from the company");
         question.setDificuldade(Dificuldade.INTERMEDIARIO);
         questionRepository.save(question);
         interview.getQuestions().add(question);

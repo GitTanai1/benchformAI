@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AnswerInput } from './AnswerInput';
 import { interviewApi } from '../api/interviewApi';
 
-const PLACEHOLDER = 'Digite ou grave sua resposta...';
+const PLACEHOLDER = 'Enter or record your answer...';
 
 // useAudioRecorder é mockado: capturamos o onRecordingComplete pra disparar a
 // "gravação terminou" na mão, e controlamos supported/recording/error por teste.
@@ -53,7 +53,7 @@ describe('AnswerInput', () => {
 
     const textarea = screen.getByPlaceholderText(PLACEHOLDER);
     await user.type(textarea, '  minha resposta  ');
-    await user.click(screen.getByRole('button', { name: 'Enviar resposta' }));
+    await user.click(screen.getByRole('button', { name: 'Send reply' }));
 
     expect(onSubmit).toHaveBeenCalledWith('minha resposta');
     expect(textarea).toHaveValue('');
@@ -77,14 +77,14 @@ describe('AnswerInput', () => {
     render(<AnswerInput disabled onSubmit={vi.fn()} />);
 
     expect(screen.getByPlaceholderText('Aguarde...')).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'Enviar resposta' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Send reply' })).toBeDisabled();
   });
 
   it('o botão de enviar fica desabilitado enquanto o campo está vazio ou só com espaços', async () => {
     const user = userEvent.setup();
     render(<AnswerInput disabled={false} onSubmit={vi.fn()} />);
 
-    const botao = screen.getByRole('button', { name: 'Enviar resposta' });
+    const botao = screen.getByRole('button', { name: 'Send reply' });
     expect(botao).toBeDisabled();
 
     await user.type(screen.getByPlaceholderText(PLACEHOLDER), '   ');
@@ -105,7 +105,7 @@ describe('AnswerInput', () => {
       const user = userEvent.setup();
       render(<AnswerInput disabled={false} onSubmit={vi.fn()} />);
 
-      const mic = screen.getByRole('button', { name: 'Gravar resposta por voz' });
+      const mic = screen.getByRole('button', { name: 'Record answer' });
       expect(mic).toHaveAttribute('aria-pressed', 'false');
       await user.click(mic);
       expect(recorderState.start).toHaveBeenCalledTimes(1);
@@ -116,7 +116,7 @@ describe('AnswerInput', () => {
       stubRecorder({ recording: true });
       render(<AnswerInput disabled={false} onSubmit={vi.fn()} />);
 
-      const parar = screen.getByRole('button', { name: 'Parar e transcrever' });
+      const parar = screen.getByRole('button', { name: 'Stop and transcribe' });
       expect(parar).toHaveAttribute('aria-pressed', 'true');
       await user.click(parar);
       expect(recorderState.stop).toHaveBeenCalledTimes(1);
@@ -146,15 +146,15 @@ describe('AnswerInput', () => {
       recorderOpts!.onRecordingComplete(new Blob(['x'], { type: 'audio/webm' }));
 
       expect(
-        await screen.findByText(/Não foi possível transcrever o áudio/i),
+        await screen.findByText(/transcribe the audio/i),
       ).toBeInTheDocument();
     });
 
     it('propaga o erro de permissão de microfone vindo do hook', () => {
-      stubRecorder({ error: 'Permissão de microfone negada.' });
+      stubRecorder({ error: 'Mike permission denied.' });
       render(<AnswerInput disabled={false} onSubmit={vi.fn()} />);
 
-      expect(screen.getByText('Permissão de microfone negada.')).toBeInTheDocument();
+      expect(screen.getByText('Mike permission denied.')).toBeInTheDocument();
     });
   });
 
@@ -216,7 +216,7 @@ describe('AnswerInput', () => {
       await user.paste('resposta pronta do ChatGPT');
 
       expect(textarea).toHaveValue('');
-      expect(screen.getByRole('alert')).toHaveTextContent('Colar texto está desativado');
+      expect(screen.getByRole('alert')).toHaveTextContent('Pasting is disabled');
 
       await user.type(textarea, 'minha resposta{Enter}');
       expect(onSubmit).toHaveBeenCalledWith('minha resposta', expect.objectContaining({ colagensBloqueadas: 1, saidasAba: 0 }));

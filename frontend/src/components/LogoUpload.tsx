@@ -25,9 +25,9 @@ export function LogoUpload({ company, onAtualizada }: {
     try {
       const blob = await prepararImagem(arquivo);
       onAtualizada(await companyApi.uploadLogo(blob));
-      setSucesso('Logo atualizada.');
+      setSucesso('Company logo updated.');
     } catch (err) {
-      setErro(err instanceof ImagemInvalida || err instanceof Error ? err.message : 'Não foi possível enviar a logo.');
+      setErro(err instanceof ImagemInvalida || err instanceof Error ? err.message : 'Could not send logo.');
     } finally {
       setEnviando(false);
     }
@@ -39,9 +39,9 @@ export function LogoUpload({ company, onAtualizada }: {
     setEnviando(true);
     try {
       onAtualizada(await companyApi.removeLogo());
-      setSucesso('Logo removida.');
+      setSucesso('Company logo removed.');
     } catch (err) {
-      setErro(err instanceof Error ? err.message : 'Não foi possível remover a logo.');
+      setErro(err instanceof Error ? err.message : 'Could not remove logo.');
     } finally {
       setEnviando(false);
     }
@@ -52,15 +52,15 @@ export function LogoUpload({ company, onAtualizada }: {
       <LogoEmpresa logoId={company.logoId} nome={company.nome} tamanho="grande" />
       <div className="logo-upload-acoes">
         <p className="hint-campo">
-          PNG, JPEG ou WebP. Ela aparece no topo do modo empresa e para o candidato, no convite e no teste.
+          PNG, JPEG or WebP. It appears at the top of enterprise mode and for the candidate, invitation and test.
         </p>
         <div className="logo-upload-botoes">
           <button type="button" onClick={() => inputRef.current?.click()} disabled={enviando}>
-            {enviando ? 'Enviando...' : company.logoId ? 'Trocar logo' : 'Enviar logo'}
+            {enviando ? 'Enviando...' : company.logoId ? 'Swap soon' : 'Upload logo'}
           </button>
           {company.logoId && (
             <button type="button" className="botao-secundario" onClick={remover} disabled={enviando}>
-              Remover logo
+              Remove logo
             </button>
           )}
         </div>
@@ -70,7 +70,7 @@ export function LogoUpload({ company, onAtualizada }: {
           accept={TIPOS_ACEITOS.join(',')}
           onChange={aoEscolher}
           hidden
-          aria-label="Arquivo da logo"
+          aria-label="Logo file"
           data-testid="logo-arquivo"
         />
         {erro && <p className="erro" role="alert">{erro}</p>}

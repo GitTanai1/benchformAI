@@ -166,7 +166,7 @@ export function LandingPage() {
 
       <footer className="landing-rodape">
         <span>© {new Date().getFullYear()} Benchform AI</span>
-        <nav aria-label="Rodapé">
+        <nav aria-label="Footer">
           <Link to="/login">Sign in</Link>
           <Link to="/register">Create workspace</Link>
           <a href="#empresas">For teams</a>
@@ -201,7 +201,7 @@ function IlustracaoEntrevista() {
         </div>
         <ul>
           <li className="landing-chip-forte"><Icone nome="check" tamanho={14} /> Performance</li>
-          <li className="landing-chip-melhorar">Review: testing</li>
+          <li className="landing-chip-melhorar">Assessment review</li>
         </ul>
       </div>
     </div>

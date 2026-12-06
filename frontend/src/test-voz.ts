@@ -19,8 +19,8 @@ class FalaFalsa {
 export function instalarVozFalsa(): VozFalsa {
   const voz: VozFalsa = { faladas: [], cancel: vi.fn() };
   const vozes = [
-    { name: 'Microsoft Maria', lang: 'pt-BR' },
-    { name: 'Microsoft Francisca Online (Natural)', lang: 'pt-BR' },
+    { name: 'Microsoft David', lang: 'en-US' },
+    { name: 'Microsoft Aria Online (Natural)', lang: 'en-US' },
     { name: 'Google US English', lang: 'en-US' },
   ];
   Object.defineProperty(window, 'speechSynthesis', {

@@ -68,7 +68,7 @@ class ResumeReviewServiceTest {
     @Test
     void review_propagaResumeParseExceptionENaoChamaIaNemSalva() {
         when(resumeTextExtractor.extract(any()))
-            .thenThrow(new ResumeParseException("Não foi possível ler o arquivo enviado. Confirme que é um PDF válido."));
+            .thenThrow(new ResumeParseException("Could not read the uploaded file. Confirm it is a valid PDF."));
 
         assertThatThrownBy(() -> service.review(user, "nao-e-pdf".getBytes()))
             .isInstanceOf(ResumeParseException.class);

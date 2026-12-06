@@ -28,7 +28,7 @@ export function LoginPage() {
       login(token, nome, tipo, emailConfirmado);
       navigate(voltar ?? '/');
     } catch (err) {
-      setErro(err instanceof Error ? err.message : 'Erro ao entrar');
+      setErro(err instanceof Error ? err.message : 'Error entering');
     } finally {
       setCarregando(false);
     }
@@ -41,9 +41,9 @@ export function LoginPage() {
   return (
     <div className="auth-page">
       <form className="auth-form" onSubmit={handleSubmit}>
-        <h1>Entrar</h1>
+        <h1>Sign in</h1>
         {sessionExpired && !erro && (
-          <p className="aviso" role="status">Sua sessão expirou. Faça login novamente.</p>
+          <p className="aviso" role="status">Your session has expired. Log in again.</p>
         )}
         {erro && <p className="erro" role="alert">{erro}</p>}
         <label>
@@ -51,7 +51,7 @@ export function LoginPage() {
           <input type="email" value={email} onChange={e => setEmail(e.target.value)} required />
         </label>
         <label>
-          Senha
+          Password
           <PasswordInput
             value={senha}
             onChange={e => setSenha(e.target.value)}
@@ -60,14 +60,14 @@ export function LoginPage() {
           />
         </label>
         <button type="submit" disabled={carregando}>
-          {carregando ? 'Entrando...' : 'Entrar'}
+          {carregando ? 'Signing in...' : 'Sign in'}
         </button>
         <p className="auth-switch">
-          <Link to="/esqueci-senha">Esqueceu sua senha?</Link>
+          <Link to="/esqueci-senha">Forgot your password?</Link>
         </p>
         <HintServidor ativo={carregando} />
         <p className="auth-switch">
-          Não tem conta? <Link to={voltar ? `/register?voltar=${encodeURIComponent(voltar)}` : '/register'}>Cadastre-se</Link>
+          Don't have an account? <Link to={voltar ? `/register?voltar=${encodeURIComponent(voltar)}` : '/register'}>Sign up</Link>
         </p>
       </form>
     </div>

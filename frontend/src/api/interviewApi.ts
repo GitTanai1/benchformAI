@@ -58,7 +58,7 @@ export const interviewApi = {
     });
 
     if (erroRecebido) throw new Error(erroRecebido);
-    if (!questionFinal) throw new Error('Conexão encerrada antes da pergunta terminar.');
+    if (!questionFinal) throw new Error('Connection terminated before the question is over.');
     return questionFinal;
   },
 

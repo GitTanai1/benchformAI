@@ -38,7 +38,7 @@ export function TeamInviteAcceptPage() {
       .catch(err => {
         const recusado = err instanceof ApiError && err.status < 500;
         if (recusado) setInvalido(err.message);
-        else setFalhaCarga(err instanceof Error ? err.message : 'Erro ao carregar o convite');
+        else setFalhaCarga(err instanceof Error ? err.message : 'Error loading invitation');
       });
   }, [token, tentativa]);
 
@@ -46,7 +46,7 @@ export function TeamInviteAcceptPage() {
     e.preventDefault();
     setErro(null);
     if (senha !== confirmar) {
-      setErroConfirmacao('As senhas não conferem.');
+      setErroConfirmacao('Passwords don\'t match.');
       return;
     }
     setEnviando(true);
@@ -57,7 +57,7 @@ export function TeamInviteAcceptPage() {
       login(resposta.token, resposta.nome, resposta.tipo, resposta.emailConfirmado);
       navigate('/', { replace: true });
     } catch (err) {
-      setErro(err instanceof Error ? err.message : 'Erro ao aceitar o convite');
+      setErro(err instanceof Error ? err.message : 'Error accepting invitation');
     } finally {
       setEnviando(false);
     }
@@ -67,10 +67,10 @@ export function TeamInviteAcceptPage() {
     return (
       <div className="auth-page">
         <div className="auth-form">
-          <h1>Convite indisponível</h1>
+          <h1>Invitation unavailable</h1>
           <p className="erro" role="alert">{invalido}</p>
-          <p className="auth-intro">Peça um novo convite a um administrador da empresa.</p>
-          <p className="auth-switch"><Link to="/login">Ir para o login</Link></p>
+          <p className="auth-intro">Ask for a new invitation from a company administrator.</p>
+          <p className="auth-switch"><Link to="/login">Go to sign-in</Link></p>
         </div>
       </div>
     );
@@ -85,7 +85,7 @@ export function TeamInviteAcceptPage() {
   }
 
   if (!convite) {
-    return <div className="auth-page"><Carregando texto="Carregando convite..." /></div>;
+    return <div className="auth-page"><Carregando texto="Loading invitation..." /></div>;
   }
 
   return (
@@ -93,13 +93,11 @@ export function TeamInviteAcceptPage() {
       <form className="auth-form" onSubmit={handleSubmit}>
         <div className="convite-empresa-cabecalho">
           <LogoEmpresa logoId={convite.logoId} nome={convite.nomeEmpresa} />
-          <p className="selo-empresa selo-empresa-claro">Convite de equipe</p>
+          <p className="selo-empresa selo-empresa-claro">Team invitation</p>
         </div>
-        <h1>Entrar na equipe da {convite.nomeEmpresa}</h1>
+        <h1>Join the team of {convite.nomeEmpresa}</h1>
         <p className="auth-intro">
-          {convite.convidadoPor ? `${convite.convidadoPor} convidou você` : 'Você foi convidado'} para
-          a equipe de recrutadores. Crie sua senha para entrar. O convite vale
-          até {formatarDataHora(convite.expiraEm)}.
+          {convite.convidadoPor ? `${convite.convidadoPor} invited you` : 'You\'ve been invited'} for the recruiter team. Create your password to enter. The invitation goes up {formatarDataHora(convite.expiraEm)}.
         </p>
         {erro && <p className="erro" role="alert">{erro}</p>}
         <label>
@@ -107,21 +105,21 @@ export function TeamInviteAcceptPage() {
           <input type="email" value={convite.email} readOnly />
         </label>
         <label>
-          Seu nome
+          Your name
           <input type="text" value={nome} onChange={e => setNome(e.target.value)} required />
         </label>
         <label>
-          Senha
+          Password
           <PasswordInput value={senha} onChange={e => setSenha(e.target.value)} autoComplete="new-password" minLength={6} required />
         </label>
         <label>
-          Confirmar senha
+          Confirm password
           <PasswordInput value={confirmar} onChange={e => { setConfirmar(e.target.value); setErroConfirmacao(null); }}
             aria-invalid={Boolean(erroConfirmacao)} autoComplete="new-password" minLength={6} required />
           <CampoErro mensagem={erroConfirmacao} />
         </label>
         <button type="submit" disabled={enviando}>
-          {enviando ? 'Entrando...' : 'Aceitar convite'}
+          {enviando ? 'Signing in...' : 'Accept Invitation'}
         </button>
       </form>
     </div>

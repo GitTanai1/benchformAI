@@ -20,7 +20,7 @@ export function ForgotPasswordPage() {
       // então a mensagem de sucesso é sempre a mesma.
       setEnviado(true);
     } catch (err) {
-      setErro(err instanceof Error ? err.message : 'Erro ao enviar o email');
+      setErro(err instanceof Error ? err.message : 'Error sending email');
     } finally {
       setCarregando(false);
     }
@@ -29,34 +29,33 @@ export function ForgotPasswordPage() {
   return (
     <div className="auth-page">
       <form className="auth-form" onSubmit={handleSubmit}>
-        <h1>Recuperar senha</h1>
+        <h1>Reset password</h1>
 
         {enviado ? (
           <>
             <p className="aviso" role="status">
-              Se existir uma conta com esse email, enviamos um link para redefinir a senha.
-              Confira sua caixa de entrada (e o spam).
+              If this email is registered, we sent a link to reset your password. Check your inbox and spam folder.
             </p>
             <p className="auth-switch">
-              <Link to="/login">Voltar para o login</Link>
+              <Link to="/login">Back to login</Link>
             </p>
           </>
         ) : (
           <>
             {erro && <p className="erro" role="alert">{erro}</p>}
             <p className="auth-intro">
-              Informe o email da sua conta e enviaremos um link para você criar uma nova senha.
+              Please enter your account email and we will send you a link to create a new password.
             </p>
             <label>
               Email
               <input type="email" value={email} onChange={e => setEmail(e.target.value)} required />
             </label>
             <button type="submit" disabled={carregando}>
-              {carregando ? 'Enviando...' : 'Enviar link de recuperação'}
+              {carregando ? 'Sending...' : 'Send Recovery Link'}
             </button>
             <HintServidor ativo={carregando} />
             <p className="auth-switch">
-              Lembrou a senha? <Link to="/login">Entrar</Link>
+              Remember your password? <Link to="/login">Sign in</Link>
             </p>
           </>
         )}

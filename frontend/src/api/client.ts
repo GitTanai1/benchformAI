@@ -31,7 +31,7 @@ export class ApiError extends Error {
 // "convite inválido" e "sem conexão" pedem reações opostas.
 export class ErroDeRede extends Error {
   constructor() {
-    super('Não foi possível falar com o servidor. Confira sua internet e tente de novo.');
+    super('Could not speak to the server. Check your internet and try again.');
     this.name = 'ErroDeRede';
   }
 }
@@ -47,7 +47,7 @@ export async function apiFetch(url: string, init?: RequestInit): Promise<Respons
 }
 
 function mensagemPadrao(status: number) {
-  return status >= 500 ? 'O servidor está com problemas. Tente de novo em instantes.' : `Erro ${status}`;
+  return status >= 500 ? 'The server\'s in trouble.' : `Erro ${status}`;
 }
 
 async function parseBody(res: Response): Promise<unknown> {
@@ -66,7 +66,7 @@ export async function handleResponse<T>(res: Response): Promise<T> {
 
     if ((res.status === 401 || res.status === 403) && !body?.errorCode) {
       window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
-      throw new Error('Sessão expirada. Faça login novamente.');
+      throw new Error('Session expired. Log in again.');
     }
 
     // Conta que ainda não confirmou o email: além da mensagem na tela, o aviso

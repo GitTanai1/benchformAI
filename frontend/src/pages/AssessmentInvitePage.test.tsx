@@ -48,8 +48,8 @@ describe('AssessmentInvitePage', () => {
     expect(authApi.getAssessmentInvite).toHaveBeenCalledWith('tok123');
     expect(screen.getByText('Fintech de pagamentos.')).toBeInTheDocument();
     expect(screen.getByText('API de pagamentos.')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /entrar/ })).toHaveAttribute('href', '/login?voltar=%2Fteste%2Ftok123');
-    expect(screen.getByRole('link', { name: 'Criar conta de candidato' }))
+    expect(screen.getByRole('link', { name: /sign in/i })).toHaveAttribute('href', '/login?voltar=%2Fteste%2Ftok123');
+    expect(screen.getByRole('link', { name: 'Create candidate account' }))
       .toHaveAttribute('href', '/register?voltar=%2Fteste%2Ftok123&email=ana%40x.com');
   });
 
@@ -61,7 +61,7 @@ describe('AssessmentInvitePage', () => {
     });
     render('CANDIDATO');
 
-    await user.click(await screen.findByRole('button', { name: 'Começar o teste' }));
+    await user.click(await screen.findByRole('button', { name: 'Start assessment' }));
 
     expect(interviewApi.acceptAssessmentInvite).toHaveBeenCalledWith('inv-1', 'tok123');
     await waitFor(() => expect(navigateSpy).toHaveBeenCalledWith('/interview/int-9', { replace: true }));
@@ -73,19 +73,19 @@ describe('AssessmentInvitePage', () => {
       new ApiError('Este convite foi enviado para outro email.', 403, 'ASSESSMENT_INVITE_WRONG_ACCOUNT'));
     render('CANDIDATO');
 
-    await user.click(await screen.findByRole('button', { name: 'Começar o teste' }));
+    await user.click(await screen.findByRole('button', { name: 'Start assessment' }));
 
     expect(await screen.findByText('Este convite foi enviado para outro email.')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Sair e entrar com ana@x.com' }));
+    await user.click(screen.getByRole('button', { name: 'Sign out and sign in with ana@x.com' }));
     expect(localStorage.getItem('token')).toBeNull();
-    expect(screen.getByRole('link', { name: 'Criar conta de candidato' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Create candidate account' })).toBeInTheDocument();
   });
 
   it('recrutador logado não pode fazer o teste', async () => {
     render('RECRUTADOR');
 
-    expect(await screen.findByText(/Você está numa conta de recrutador/)).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Começar o teste' })).not.toBeInTheDocument();
+    expect(await screen.findByText(/recruiter account/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Start assessment' })).not.toBeInTheDocument();
   });
 
   it('convite inválido mostra a mensagem do servidor', async () => {
@@ -93,7 +93,7 @@ describe('AssessmentInvitePage', () => {
       new ApiError('Este convite não é válido.', 404, 'ASSESSMENT_INVITE_INVALID'));
     render();
 
-    expect(await screen.findByText('Convite indisponível')).toBeInTheDocument();
+    expect(await screen.findByText('Invitation unavailable')).toBeInTheDocument();
     expect(screen.getByText('Este convite não é válido.')).toBeInTheDocument();
   });
 
@@ -101,10 +101,10 @@ describe('AssessmentInvitePage', () => {
     vi.mocked(authApi.getAssessmentInvite).mockRejectedValueOnce(new ErroDeRede());
     render();
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Não foi possível falar com o servidor');
-    expect(screen.queryByText('Convite indisponível')).not.toBeInTheDocument();
+    expect(await screen.findByRole('alert')).toHaveTextContent('Could not speak to the server');
+    expect(screen.queryByText('Invitation unavailable')).not.toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
 
     expect(await screen.findByRole('heading', { name: 'Back-end Java' })).toBeInTheDocument();
   });
@@ -114,11 +114,11 @@ describe('AssessmentInvitePage', () => {
     render();
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Fora do ar');
-    expect(screen.queryByText('Convite indisponível')).not.toBeInTheDocument();
+    expect(screen.queryByText('Invitation unavailable')).not.toBeInTheDocument();
   });
 
   it('mostra a duração estimada', async () => {
     render();
-    expect(await screen.findByText('cerca de 24 min')).toBeInTheDocument();
+    expect(await screen.findByText('about 24 min')).toBeInTheDocument();
   });
 });

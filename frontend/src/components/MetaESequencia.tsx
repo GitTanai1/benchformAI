@@ -16,22 +16,22 @@ function inicialDoDia(dia: string): string {
 
 function dataCurta(dia: string): string {
   const [a, m, d] = dia.split('-').map(Number);
-  return new Date(a, m - 1, d, 12).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+  return new Date(a, m - 1, d, 12).toLocaleDateString('en-US', { day: '2-digit', month: '2-digit' });
 }
 
 function textoPrazo(dias: number): string {
-  if (dias > 1) return `faltam ${dias} dias`;
-  if (dias === 1) return 'é amanhã';
-  if (dias === 0) return 'é hoje';
-  return 'a data passou';
+  if (dias > 1) return `${dias} days left`;
+  if (dias === 1) return 'it\'s tomorrow';
+  if (dias === 0) return 'is today';
+  return 'the date has passed';
 }
 
 // "em 13 dias", "amanhã", "hoje": a forma curta do prazo, na linha compacta.
 function prazoCurto(dias: number): string {
-  if (dias > 1) return `em ${dias} dias`;
-  if (dias === 1) return 'amanhã';
-  if (dias === 0) return 'hoje';
-  return '(a data passou)';
+  if (dias > 1) return `in ${dias} days`;
+  if (dias === 1) return 'tomorrow';
+  if (dias === 0) return 'today';
+  return '(the date has passed)';
 }
 
 // Uma linha só, para quem ainda não tem sequência nem recorde: o cartão
@@ -48,24 +48,24 @@ function RitmoCompacto({ meta, treinos, carregou, onDefinir, onEditar, onRemover
   return (
     <div className="ritmo-compacto">
       <p>
-        <strong>0 dias seguidos</strong>
+        <strong>0-day streak</strong>
         {meta && progresso ? (
           <>
             {' · '}{meta.titulo} {prazoCurto(progresso.diasRestantes)}
-            {' · '}{progresso.feitos} de {meta.treinosAlvo} treinos
+            {' · '}{progresso.feitos} of {meta.treinosAlvo} practice sessions
           </>
         ) : (
-          <> · Conclua um treino para começar uma sequência.</>
+          <> · Complete a practice session to start a streak.</>
         )}
       </p>
       {carregou && <div className="ritmo-acoes">
         {meta ? (
           <>
-            <button type="button" className="botao-secundario" onClick={onEditar}>Editar</button>
-            <button type="button" className="botao-secundario" onClick={onRemover}>Remover</button>
+            <button type="button" className="botao-secundario" onClick={onEditar}>Edit</button>
+            <button type="button" className="botao-secundario" onClick={onRemover}>Remove</button>
           </>
         ) : (
-          <button type="button" className="botao-secundario" onClick={onDefinir}>Definir uma meta</button>
+          <button type="button" className="botao-secundario" onClick={onDefinir}>Set a goal</button>
         )}
       </div>}
     </div>
@@ -75,23 +75,23 @@ function RitmoCompacto({ meta, treinos, carregou, onDefinir, onEditar, onRemover
 function SequenciaDias({ treinos }: { treinos: Interview[] }) {
   const { atual, recorde, treinouHoje, semana } = calcularSequencia(treinos);
   const dica = atual === 0
-    ? 'Conclua um treino hoje para começar uma sequência.'
+    ? 'Finish a practice today to start a sequel.'
     : treinouHoje
-      ? 'Treino de hoje feito. Volte amanhã para continuar.'
-      : 'Conclua um treino hoje para manter a sequência.';
+      ? 'Today\'s practice done, come back tomorrow to continue.'
+      : 'Complete a practice today to maintain the sequence.';
   return (
     <div className="ritmo-bloco">
       <p className="ritmo-numero">
-        <strong>{atual}</strong> {atual === 1 ? 'dia seguido' : 'dias seguidos'}
-        {recorde > atual && <span className="ritmo-recorde"> · recorde: {recorde}</span>}
+        <strong>{atual}</strong> {atual === 1 ? 'day in a row' : 'days in a row'}
+        {recorde > atual && <span className="ritmo-recorde"> · best streak: {recorde}</span>}
       </p>
-      <ol className="ritmo-semana" aria-label="Últimos 7 dias">
+      <ol className="ritmo-semana" aria-label="Last 7 days">
         {semana.map(({ dia, treinou }) => (
           <li
             key={dia}
             className={treinou ? 'ritmo-dia ritmo-dia-feito' : 'ritmo-dia'}
-            title={`${dataCurta(dia)}: ${treinou ? 'treinou' : 'sem treino'}`}
-            aria-label={`${dataCurta(dia)}: ${treinou ? 'treinou' : 'sem treino'}`}
+            title={`${dataCurta(dia)} : ${treinou ? 'practiced' : 'no practice'}`}
+            aria-label={`${dataCurta(dia)} : ${treinou ? 'practiced' : 'no practice'}`}
           >
             {inicialDoDia(dia)}
           </li>
@@ -121,7 +121,7 @@ function FormularioMeta({ inicial, onSalvar, onCancelar }: {
     try {
       onSalvar(await interviewApi.salvarMeta({ titulo: titulo.trim(), dataAlvo, treinosAlvo, lembretes }));
     } catch (err) {
-      setErro(err instanceof Error ? err.message : 'Não foi possível salvar a meta.');
+      setErro(err instanceof Error ? err.message : 'Could not save target.');
       setSalvando(false);
     }
   }
@@ -129,35 +129,35 @@ function FormularioMeta({ inicial, onSalvar, onCancelar }: {
   return (
     <form className="ritmo-form" onSubmit={enviar}>
       <label>
-        Objetivo
+        Objective
         <input
           value={titulo}
           onChange={e => setTitulo(e.target.value)}
-          placeholder="Ex.: entrevista na Acme"
+          placeholder="E.g. Acme interview"
           maxLength={120}
           required
         />
       </label>
       <div className="ritmo-form-linha">
         <label>
-          Data
+          Date
           <input type="date" value={dataAlvo} min={hojeLocal()} max={daquiAUmAno()}
             onChange={e => setDataAlvo(e.target.value)} required />
         </label>
         <label>
-          Treinos até lá
+          Practice sessions by then
           <input type="number" value={treinosAlvo} min={1} max={50}
             onChange={e => setTreinosAlvo(Number(e.target.value))} required />
         </label>
       </div>
       <label className="ritmo-check">
         <input type="checkbox" checked={lembretes} onChange={e => setLembretes(e.target.checked)} />
-        Receber lembretes por email (no máximo um por dia)
+        Receive email reminders (at most one per day)
       </label>
       {erro && <p className="erro" role="alert">{erro}</p>}
       <div className="ritmo-acoes">
-        <button type="submit" disabled={salvando}>{salvando ? 'Salvando...' : 'Salvar meta'}</button>
-        <button type="button" className="botao-secundario" onClick={onCancelar} disabled={salvando}>Cancelar</button>
+        <button type="submit" disabled={salvando}>{salvando ? 'Saving...' : 'Save goal'}</button>
+        <button type="button" className="botao-secundario" onClick={onCancelar} disabled={salvando}>Cancel</button>
       </div>
     </form>
   );
@@ -173,10 +173,10 @@ function MetaAtual({ meta, treinos, onEditar, onRemover }: {
   const pct = Math.min(100, Math.round((feitos / meta.treinosAlvo) * 100));
   const passou = diasRestantes < 0;
   const status = cumprida
-    ? 'Meta cumprida! Continue treinando até o dia.'
+    ? 'Keep training till the day.'
     : passou
-      ? `A data passou com ${feitos} de ${meta.treinosAlvo} treinos. Que tal uma meta nova?`
-      : `Faltam ${meta.treinosAlvo - feitos} ${meta.treinosAlvo - feitos === 1 ? 'treino' : 'treinos'}.`;
+      ? `The date passed with ${feitos} of ${meta.treinosAlvo} trainings. How about a new goal?`
+      : `${meta.treinosAlvo - feitos} ${meta.treinosAlvo - feitos === 1 ? 'practice session' : 'practice sessions'} left.`;
   return (
     <div className="ritmo-bloco">
       <p className="ritmo-meta-titulo">
@@ -186,7 +186,7 @@ function MetaAtual({ meta, treinos, onEditar, onRemover }: {
       <div
         className={`ritmo-barra${cumprida ? ' ritmo-barra-cumprida' : ''}`}
         role="progressbar"
-        aria-label="Progresso da meta"
+        aria-label="Progress of the goal"
         aria-valuemin={0}
         aria-valuemax={meta.treinosAlvo}
         aria-valuenow={Math.min(feitos, meta.treinosAlvo)}
@@ -194,13 +194,13 @@ function MetaAtual({ meta, treinos, onEditar, onRemover }: {
         <span style={{ width: `${pct}%` }} />
       </div>
       <p className="ritmo-dica">
-        <strong>{feitos} de {meta.treinosAlvo}</strong> treinos concluídos. {status}
+        <strong>{feitos} of {meta.treinosAlvo}</strong> practice sessions completed. {status}
       </p>
-      <p className="ritmo-dica">Lembretes por email {meta.lembretes ? 'ligados' : 'desligados'}.</p>
+      <p className="ritmo-dica">Email reminders {meta.lembretes ? 'on' : 'off'}.</p>
       <div className="ritmo-acoes">
-        <button type="button" className="botao-secundario" onClick={onEditar}>Editar</button>
+        <button type="button" className="botao-secundario" onClick={onEditar}>Edit</button>
         <button type="button" className="botao-secundario" onClick={onRemover}>
-          {passou || cumprida ? 'Encerrar meta' : 'Remover'}
+          {passou || cumprida ? 'End goal' : 'Remove'}
         </button>
       </div>
     </div>
@@ -227,7 +227,7 @@ export function MetaESequencia({ treinos }: { treinos: Interview[] }) {
       await interviewApi.removerMeta();
       setMeta(null);
     } catch (err) {
-      setErro(err instanceof Error ? err.message : 'Não foi possível remover a meta.');
+      setErro(err instanceof Error ? err.message : 'Could not end the goal.');
     }
   }
 
@@ -237,7 +237,7 @@ export function MetaESequencia({ treinos }: { treinos: Interview[] }) {
   if (!editando && atual === 0 && recorde === 0) {
     return (
       <section className="ritmo ritmo-enxuto" aria-labelledby="ritmo-titulo">
-        <h2 id="ritmo-titulo">Seu ritmo</h2>
+        <h2 id="ritmo-titulo">Your practice streak</h2>
         <RitmoCompacto
           meta={meta}
           treinos={treinos}
@@ -253,7 +253,7 @@ export function MetaESequencia({ treinos }: { treinos: Interview[] }) {
 
   return (
     <section className="ritmo" aria-labelledby="ritmo-titulo">
-      <h2 id="ritmo-titulo">Seu ritmo</h2>
+      <h2 id="ritmo-titulo">Your practice streak</h2>
       <div className="ritmo-grade">
         <SequenciaDias treinos={treinos} />
         {editando ? (
@@ -267,10 +267,10 @@ export function MetaESequencia({ treinos }: { treinos: Interview[] }) {
         ) : carregou ? (
           <div className="ritmo-bloco">
             <p className="ritmo-dica">
-              Tem uma entrevista marcada? Defina uma meta de treinos até a data e acompanhe aqui.
+              Set up a training goal to date and follow it here.
             </p>
             <div className="ritmo-acoes">
-              <button type="button" onClick={() => setEditando(true)}>Definir uma meta</button>
+              <button type="button" onClick={() => setEditando(true)}>Set a goal</button>
             </div>
           </div>
         ) : null}

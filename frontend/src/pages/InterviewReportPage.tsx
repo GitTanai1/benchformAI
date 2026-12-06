@@ -25,7 +25,7 @@ export function InterviewReportPage() {
     setErro(null);
     interviewApi.getReport(id)
       .then(setReport)
-      .catch(err => setErro(err instanceof Error ? err.message : 'Erro ao carregar relatório'));
+      .catch(err => setErro(err instanceof Error ? err.message : 'Error loading report'));
   }, [id, tentativa]);
 
   useEffect(() => {
@@ -56,7 +56,7 @@ export function InterviewReportPage() {
       const { shareToken: token } = await interviewApi.share(id);
       setShareToken(token);
     } catch (err) {
-      setErroAcao(err instanceof Error ? err.message : 'Erro ao gerar link de compartilhamento');
+      setErroAcao(err instanceof Error ? err.message : 'Error while generating share link');
     } finally {
       setCompartilhando(false);
     }
@@ -92,7 +92,7 @@ export function InterviewReportPage() {
         interview.stack, interview.nivel, interview.totalPerguntas, null, foco, interview.tipo ?? 'TECNICA');
       navigate(`/interview/${nova.id}`);
     } catch (err) {
-      setErroAcao(err instanceof Error ? err.message : 'Erro ao criar entrevista de prática');
+      setErroAcao(err instanceof Error ? err.message : 'Error creating practice interview');
       setPraticando(false);
     }
   }
@@ -101,18 +101,18 @@ export function InterviewReportPage() {
     return (
       <div className="report-page">
         <ErroCarga mensagem={erro} onTentar={() => setTentativa(t => t + 1)} />
-        <Link to="/">Voltar</Link>
+        <Link to="/">Back</Link>
       </div>
     );
   }
 
   if (!report) {
-    return <div className="report-page"><p>Gerando relatório...</p></div>;
+    return <div className="report-page"><p>Generating report...</p></div>;
   }
 
   return (
     <div className="report-page">
-      <h1>{interview?.tipo === 'COMPORTAMENTAL' ? 'Relatório da entrevista comportamental' : 'Relatório da entrevista'}</h1>
+      <h1>{interview?.tipo === 'COMPORTAMENTAL' ? 'Behavioral interview report' : 'Interview report'}</h1>
 
       <RelatorioConteudo report={report} resumeAnalysis={resumeAnalysis} transcript={transcript} />
 
@@ -121,7 +121,7 @@ export function InterviewReportPage() {
       <div className="report-acoes">
         {report.pontosFracos.length > 0 && (
           <button type="button" className="botao-secundario" onClick={praticarGaps} disabled={praticando || !interview}>
-            {praticando ? 'Preparando prática...' : 'Praticar os gaps identificados'}
+            {praticando ? 'Preparing practice...' : 'Practice identified gaps'}
           </button>
         )}
 
@@ -130,21 +130,21 @@ export function InterviewReportPage() {
             <input
               type="text"
               readOnly
-              aria-label="Link público do relatório"
+              aria-label="Public link of the report"
               value={`${window.location.origin}/relatorio-publico/${shareToken}`}
               onFocus={e => e.target.select()}
             />
             <button type="button" onClick={copiarLink}>{linkCopiado ? 'Copiado!' : 'Copiar link'}</button>
-            <button type="button" className="botao-secundario" onClick={pararDeCompartilhar}>Parar de compartilhar</button>
+            <button type="button" className="botao-secundario" onClick={pararDeCompartilhar}>Stop sharing</button>
           </div>
         ) : (
           <button type="button" className="botao-secundario" onClick={compartilhar} disabled={compartilhando}>
-            {compartilhando ? 'Gerando link...' : 'Compartilhar relatório'}
+            {compartilhando ? 'Gerando link...' : 'Share report'}
           </button>
         )}
       </div>
 
-      <Link to="/" className="nova-entrevista">Nova entrevista</Link>
+      <Link to="/" className="nova-entrevista">New interview</Link>
     </div>
   );
 }

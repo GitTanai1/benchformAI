@@ -37,7 +37,7 @@ export function useInterview(interviewId: string) {
     } catch (err) {
       setStatus('error');
       setFailedAction('question');
-      setErrorMessage(err instanceof Error ? err.message : 'Erro ao carregar pergunta');
+      setErrorMessage(err instanceof Error ? err.message : 'Error loading question');
     }
   }, [interviewId]);
 
@@ -72,7 +72,7 @@ export function useInterview(interviewId: string) {
       setStatus('error');
       setFailedAction('answer');
       setPendingAnswer({ texto, integridade });
-      setErrorMessage(err instanceof Error ? err.message : 'Erro ao avaliar resposta');
+      setErrorMessage(err instanceof Error ? err.message : 'Error evaluating response');
     }
   }, [loadNextQuestion]);
 

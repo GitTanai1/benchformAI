@@ -32,20 +32,20 @@ describe('AvisoConfirmarEmail', () => {
 
   it('não aparece para conta confirmada (inclusive sessões antigas, sem a marca)', () => {
     renderWithProviders(<AvisoConfirmarEmail />, { auth: { token: 't', nome: 'Ana', tipo: 'CANDIDATO' } });
-    expect(screen.queryByText(/Confirme seu email/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Verify your email/)).not.toBeInTheDocument();
     expect(accountApi.get).not.toHaveBeenCalled();
   });
 
   it('mostra o aviso com o email da conta', async () => {
     renderPendente();
-    expect(screen.getByText(/Confirme seu email/)).toBeInTheDocument();
+    expect(screen.getByText(/Verify your email/)).toBeInTheDocument();
     expect(await screen.findByText('ana@x.com')).toBeInTheDocument();
   });
 
   it('some sozinho se a conta já foi confirmada em outro aparelho', async () => {
     vi.mocked(accountApi.get).mockResolvedValue(conta(true));
     renderPendente();
-    await waitFor(() => expect(screen.queryByText(/Confirme seu email/)).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByText(/Verify your email/)).not.toBeInTheDocument());
     expect(localStorage.getItem('emailConfirmado')).toBe('true');
   });
 
@@ -53,14 +53,14 @@ describe('AvisoConfirmarEmail', () => {
     const user = userEvent.setup();
     renderPendente();
 
-    await user.click(screen.getByRole('button', { name: 'Reenviar email' }));
+    await user.click(screen.getByRole('button', { name: 'Resend email' }));
     expect(accountApi.reenviarConfirmacao).toHaveBeenCalled();
-    expect(await screen.findByText(/Enviamos um novo link/)).toBeInTheDocument();
+    expect(await screen.findByText(/sent a new link/)).toBeInTheDocument();
 
     vi.mocked(accountApi.reenviarConfirmacao).mockRejectedValue(
       new ApiError('Acabamos de enviar um email. Aguarde 40 segundos para pedir outro.', 429, 'EMAIL_CONFIRM_TOO_SOON'),
     );
-    await user.click(screen.getByRole('button', { name: 'Reenviar email' }));
+    await user.click(screen.getByRole('button', { name: 'Resend email' }));
     expect(await screen.findByText(/Aguarde 40 segundos/)).toBeInTheDocument();
   });
 
@@ -69,11 +69,11 @@ describe('AvisoConfirmarEmail', () => {
     renderPendente();
     await screen.findByText('ana@x.com');
 
-    await user.click(screen.getByRole('button', { name: 'Já confirmei' }));
-    expect(await screen.findByText(/Ainda não recebemos a confirmação/)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'I\'ve verified my email' }));
+    expect(await screen.findByText(/haven\'t received confirmation/)).toBeInTheDocument();
 
     vi.mocked(accountApi.get).mockResolvedValue(conta(true));
-    await user.click(screen.getByRole('button', { name: 'Já confirmei' }));
-    await waitFor(() => expect(screen.queryByText(/Confirme seu email/)).not.toBeInTheDocument());
+    await user.click(screen.getByRole('button', { name: 'I\'ve verified my email' }));
+    await waitFor(() => expect(screen.queryByText(/Verify your email/)).not.toBeInTheDocument());
   });
 });

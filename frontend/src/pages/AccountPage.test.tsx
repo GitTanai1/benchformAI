@@ -55,8 +55,8 @@ describe('AccountPage', () => {
 
     expect(await screen.findByText('ana@teste.com')).toBeInTheDocument();
     expect(screen.getByText('529.***.***-25')).toBeInTheDocument();
-    expect(screen.getByText('Candidato')).toBeInTheDocument();
-    expect(screen.getByText('05/01/2026')).toBeInTheDocument();
+    expect(screen.getByText('Candidate')).toBeInTheDocument();
+    expect(screen.getByText('1/5/2026')).toBeInTheDocument();
   });
 
   it('recrutador: mostra a empresa e o papel nela no lugar do CPF', async () => {
@@ -66,8 +66,8 @@ describe('AccountPage', () => {
     render();
 
     expect(await screen.findByText('Acme')).toBeInTheDocument();
-    expect(screen.getByText('Administrador')).toBeInTheDocument();
-    expect(screen.getByText('Recrutador')).toBeInTheDocument();
+    expect(screen.getByText('Administrator')).toBeInTheDocument();
+    expect(screen.getByText('Recruiter')).toBeInTheDocument();
     expect(screen.queryByText('CPF')).not.toBeInTheDocument();
   });
 
@@ -76,11 +76,11 @@ describe('AccountPage', () => {
     render();
     await screen.findByText('ana@teste.com');
 
-    await user.click(screen.getByRole('tab', { name: 'Configurações' }));
+    await user.click(screen.getByRole('tab', { name: 'Settings' }));
 
-    expect(screen.getByRole('heading', { name: 'Editar nome' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Trocar senha' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Excluir conta' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Edit Name' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Change password' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Delete Account' })).toBeInTheDocument();
   });
 
   it('editar nome: chama a API e confirma na tela', async () => {
@@ -88,14 +88,14 @@ describe('AccountPage', () => {
     vi.mocked(accountApi.updateNome).mockResolvedValue({ ...detalhes, nome: 'Ana Paula' });
     render();
     await screen.findByText('ana@teste.com');
-    await user.click(screen.getByRole('tab', { name: 'Configurações' }));
+    await user.click(screen.getByRole('tab', { name: 'Settings' }));
 
-    const input = screen.getByLabelText('Nome de exibição');
+    const input = screen.getByLabelText('Display name');
     await user.clear(input);
     await user.type(input, 'Ana Paula');
-    await user.click(screen.getByRole('button', { name: 'Salvar nome' }));
+    await user.click(screen.getByRole('button', { name: 'Save Name' }));
 
-    expect(await screen.findByText('Nome atualizado.')).toBeInTheDocument();
+    expect(await screen.findByText('Name updated.')).toBeInTheDocument();
     expect(accountApi.updateNome).toHaveBeenCalledWith('Ana Paula');
   });
 
@@ -103,14 +103,14 @@ describe('AccountPage', () => {
     const user = userEvent.setup();
     render();
     await screen.findByText('ana@teste.com');
-    await user.click(screen.getByRole('tab', { name: 'Configurações' }));
+    await user.click(screen.getByRole('tab', { name: 'Settings' }));
 
-    await user.type(screen.getByLabelText('Senha atual'), 'atual123');
-    await user.type(screen.getByLabelText('Nova senha'), 'novaSenha123');
-    await user.type(screen.getByLabelText('Confirmar nova senha'), 'divergente1');
-    await user.click(screen.getByRole('button', { name: 'Trocar senha' }));
+    await user.type(screen.getByLabelText('Current password'), 'atual123');
+    await user.type(screen.getByLabelText('New Password'), 'novaSenha123');
+    await user.type(screen.getByLabelText('Confirm new password'), 'divergente1');
+    await user.click(screen.getByRole('button', { name: 'Change password' }));
 
-    expect(await screen.findByText('As senhas não conferem.')).toBeInTheDocument();
+    expect(await screen.findByText('Passwords don\'t match.')).toBeInTheDocument();
     expect(accountApi.changePassword).not.toHaveBeenCalled();
   });
 
@@ -119,14 +119,14 @@ describe('AccountPage', () => {
     vi.mocked(accountApi.changePassword).mockResolvedValue(undefined);
     render();
     await screen.findByText('ana@teste.com');
-    await user.click(screen.getByRole('tab', { name: 'Configurações' }));
+    await user.click(screen.getByRole('tab', { name: 'Settings' }));
 
-    await user.type(screen.getByLabelText('Senha atual'), 'atual123');
-    await user.type(screen.getByLabelText('Nova senha'), 'novaSenha123');
-    await user.type(screen.getByLabelText('Confirmar nova senha'), 'novaSenha123');
-    await user.click(screen.getByRole('button', { name: 'Trocar senha' }));
+    await user.type(screen.getByLabelText('Current password'), 'atual123');
+    await user.type(screen.getByLabelText('New Password'), 'novaSenha123');
+    await user.type(screen.getByLabelText('Confirm new password'), 'novaSenha123');
+    await user.click(screen.getByRole('button', { name: 'Change password' }));
 
-    expect(await screen.findByText('Senha alterada.')).toBeInTheDocument();
+    expect(await screen.findByText('Password changed.')).toBeInTheDocument();
     expect(accountApi.changePassword).toHaveBeenCalledWith('atual123', 'novaSenha123');
   });
 
@@ -135,12 +135,12 @@ describe('AccountPage', () => {
     vi.mocked(accountApi.remove).mockResolvedValue(undefined);
     render();
     await screen.findByText('ana@teste.com');
-    await user.click(screen.getByRole('tab', { name: 'Configurações' }));
+    await user.click(screen.getByRole('tab', { name: 'Settings' }));
 
-    const botao = screen.getByRole('button', { name: 'Excluir minha conta' });
+    const botao = screen.getByRole('button', { name: 'Delete My Account' });
     expect(botao).toBeDisabled();
 
-    await user.click(screen.getByRole('checkbox', { name: /Entendo que não dá pra desfazer/i }));
+    await user.click(screen.getByRole('checkbox', { name: /I understand that this cannot be undone/i }));
     expect(botao).toBeEnabled();
 
     await user.click(botao);
@@ -151,23 +151,23 @@ describe('AccountPage', () => {
   });
 
   it('erro ao carregar a conta mostra a mensagem', async () => {
-    vi.mocked(accountApi.get).mockRejectedValue(new Error('Sessão expirada. Faça login novamente.'));
+    vi.mocked(accountApi.get).mockRejectedValue(new Error('Session expired. Log in again.'));
     render();
 
-    expect(await screen.findByText('Sessão expirada. Faça login novamente.')).toBeInTheDocument();
+    expect(await screen.findByText('Session expired. Log in again.')).toBeInTheDocument();
   });
 
   it('senha atual errada: avisa no campo, sem falar em email', async () => {
-    vi.mocked(accountApi.changePassword).mockRejectedValue(new ApiError('Email ou senha inválidos', 401, 'AUTH_INVALID_CREDENTIALS'));
+    vi.mocked(accountApi.changePassword).mockRejectedValue(new ApiError('Invalid email or password', 401, 'AUTH_INVALID_CREDENTIALS'));
     renderWithProviders(<AccountPage />, { route: '/conta?tab=config', auth: { token: 't', nome: 'Ana' } });
 
-    await userEvent.type(await screen.findByLabelText('Senha atual'), 'errada');
-    await userEvent.type(screen.getByLabelText('Nova senha'), 'segredo1');
-    await userEvent.type(screen.getByLabelText('Confirmar nova senha'), 'segredo1');
-    await userEvent.click(screen.getByRole('button', { name: 'Trocar senha' }));
+    await userEvent.type(await screen.findByLabelText('Current password'), 'errada');
+    await userEvent.type(screen.getByLabelText('New Password'), 'segredo1');
+    await userEvent.type(screen.getByLabelText('Confirm new password'), 'segredo1');
+    await userEvent.click(screen.getByRole('button', { name: 'Change password' }));
 
-    expect(await screen.findByText('Senha atual incorreta.')).toBeInTheDocument();
-    expect(screen.queryByText('Email ou senha inválidos')).not.toBeInTheDocument();
+    expect(await screen.findByText('Incorrect current password.')).toBeInTheDocument();
+    expect(screen.queryByText('Invalid email or password')).not.toBeInTheDocument();
   });
 
   describe('foto (só recrutador)', () => {
@@ -179,9 +179,9 @@ describe('AccountPage', () => {
       const user = userEvent.setup();
       render();
       await screen.findByText('ana@teste.com');
-      await user.click(screen.getByRole('tab', { name: 'Configurações' }));
+      await user.click(screen.getByRole('tab', { name: 'Settings' }));
 
-      expect(screen.queryByRole('heading', { name: 'Foto' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('heading', { name: 'Photo' })).not.toBeInTheDocument();
     });
 
     it('recrutador envia a foto reduzida, que entra no lugar da inicial, e pode removê-la', async () => {
@@ -193,18 +193,18 @@ describe('AccountPage', () => {
       vi.mocked(accountApi.removeFoto).mockResolvedValue(recrutador);
       const { container } = render();
       await screen.findByText('ana@teste.com');
-      await user.click(screen.getByRole('tab', { name: 'Configurações' }));
+      await user.click(screen.getByRole('tab', { name: 'Settings' }));
 
       await user.upload(screen.getByTestId('foto-arquivo'), new File(['x'], 'eu.png', { type: 'image/png' }));
 
       expect(accountApi.uploadFoto).toHaveBeenCalledWith(reduzida);
-      expect(await screen.findByText('Foto atualizada.')).toBeInTheDocument();
+      expect(await screen.findByText('Up-to-date photo.')).toBeInTheDocument();
       expect(container.querySelector('img.foto-usuario')?.getAttribute('src')).toMatch(/\/images\/img-9$/);
 
-      await user.click(screen.getByRole('button', { name: 'Remover foto' }));
-      expect(await screen.findByText('Foto removida.')).toBeInTheDocument();
+      await user.click(screen.getByRole('button', { name: 'Remove photo' }));
+      expect(await screen.findByText('Photo removed.')).toBeInTheDocument();
       expect(container.querySelector('img.foto-usuario')).toBeNull();
-      expect(screen.getByRole('button', { name: 'Enviar foto' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Upload photo' })).toBeInTheDocument();
     });
   });
 });

@@ -3,5 +3,5 @@
 const MINUTOS_POR_PERGUNTA = 3;
 
 export function duracaoEstimada(totalPerguntas: number) {
-  return `cerca de ${totalPerguntas * MINUTOS_POR_PERGUNTA} min`;
+  return `about ${totalPerguntas * MINUTOS_POR_PERGUNTA} min`;
 }

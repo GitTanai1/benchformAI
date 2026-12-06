@@ -21,18 +21,18 @@ public class EmailConfirmacaoEmailMailer implements ConfirmacaoEmailMailer {
     public void enviar(String destinatario, String nome, String linkConfirmacao) {
         if (!emailSender.configurado()) {
             log.warn("[EMAIL_CONFIRMATION_MAIL_DISABLED] Email não configurado (defina BREVO_API_KEY ou MAIL_HOST). "
-                + "Link de confirmação para {}: {}", destinatario, linkConfirmacao);
+                + "Confirmation link to {}: {}", destinatario, linkConfirmacao);
             return;
         }
-        emailSender.enviar("EMAIL_CONFIRMATION", destinatario, "Confirme seu email - Entrevix",
+        emailSender.enviar("EMAIL_CONFIRMATION", destinatario, "Confirm your email - BenchForm AI",
             texto(nome, linkConfirmacao));
     }
 
     static String texto(String nome, String link) {
-        return "Olá" + (nome != null && !nome.isBlank() ? " " + nome : "") + ",\n\n"
-            + "Falta só confirmar seu email para usar o Entrevix por completo. Abra o link abaixo:\n\n"
+        return "Hello" + (nome != null && !nome.isBlank() ? " " + nome : "") + ",\n\n"
+            + "Just confirm your email to use the full BenchForm AI. Open the link below:\n\n"
             + link + "\n\n"
-            + "Se o link vencer, entre na sua conta e use \"Reenviar email\" no aviso do topo.\n\n"
-            + "Se você não criou uma conta no Entrevix, é só ignorar este email.\n";
+            + "If the link expires, sign in and select \"Resend email\" in the banner.\n\n"
+            + "If you did not create an account in BenchForm AI, just ignore this email.\n";
     }
 }

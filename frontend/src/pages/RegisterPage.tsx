@@ -20,9 +20,9 @@ import type { TipoConta } from '../types/interview';
 type Caminho = 'CANDIDATO' | 'EMPRESA' | 'CONVITE';
 
 const OPCOES: { valor: Caminho; titulo: string; descricao: string }[] = [
-  { valor: 'CANDIDATO', titulo: 'Sou candidato', descricao: 'Treinar entrevistas e fazer testes de empresas' },
-  { valor: 'EMPRESA', titulo: 'Quero cadastrar minha empresa', descricao: 'Você cria a empresa e vira o administrador dela' },
-  { valor: 'CONVITE', titulo: 'Sou recrutador de uma empresa já cadastrada', descricao: 'Entre pelo convite que o administrador mandar' },
+  { valor: 'CANDIDATO', titulo: 'Candidate', descricao: 'Practice interviews and take employer assessments' },
+  { valor: 'EMPRESA', titulo: 'Register my company', descricao: 'Create a workspace and become its administrator' },
+  { valor: 'CONVITE', titulo: 'Join an existing company', descricao: 'Use an invitation from your company administrator' },
 ];
 
 export function RegisterPage() {
@@ -61,14 +61,14 @@ export function RegisterPage() {
     // e lib/cnpj) — barra o erro antes de gastar a chamada. O back revalida de
     // qualquer jeito. Candidato: CPF obrigatório. Recrutador: CNPJ opcional,
     // validado só se preenchido.
-    if (ehCandidato && !isValidCpf(cpf)) erros.cpf = 'CPF inválido. Confira os números.';
+    if (ehCandidato && !isValidCpf(cpf)) erros.cpf = 'Invalid number. Check the numbers.';
     if (!ehCandidato && cnpj !== '' && !isValidCnpj(cnpj)) {
-      erros.cnpj = 'CNPJ inválido. Confira os números ou deixe o campo em branco.';
+      erros.cnpj = 'Invalid CNPJ. Check the numbers or leave the field blank.';
     }
 
     // Confirmação de senha é só no cliente — o backend recebe um campo só
     // (ver RegisterRequest). Barra o erro de digitação antes de gastar a chamada.
-    if (senha !== confirmarSenha) erros.confirmarSenha = 'As senhas não conferem.';
+    if (senha !== confirmarSenha) erros.confirmarSenha = 'Passwords don\'t match.';
 
     setErrosCampo(erros);
     if (Object.keys(erros).length > 0) return;
@@ -95,7 +95,7 @@ export function RegisterPage() {
     } catch (err) {
       if (err instanceof ApiError && err.errorCode === 'AUTH_EMAIL_TAKEN') setErrosCampo({ email: err.message });
       else if (err instanceof ApiError && err.errorCode === 'AUTH_CPF_TAKEN') setErrosCampo({ cpf: err.message });
-      else setErro(err instanceof Error ? err.message : 'Erro ao cadastrar');
+      else setErro(err instanceof Error ? err.message : 'Error signing up');
     } finally {
       setCarregando(false);
     }
@@ -107,10 +107,10 @@ export function RegisterPage() {
   return (
     <div className="auth-page">
       <form className="auth-form" onSubmit={handleSubmit}>
-        <h1>Criar conta</h1>
+        <h1>Create account</h1>
         {erro && <p className="erro" role="alert">{erro}</p>}
         <fieldset className="tipo-conta">
-          <legend>Como você vai usar a plataforma?</legend>
+          <legend>How are you going to use the platform?</legend>
           {OPCOES.map(opcao => (
             <label key={opcao.valor} className="tipo-conta-opcao">
               <input
@@ -128,7 +128,7 @@ export function RegisterPage() {
         {caminho === 'CONVITE' ? <EntrarPorConvite /> : (
           <>
             <label>
-              Nome
+              Name
               <input type="text" value={nome} onChange={e => setNome(e.target.value)} required />
             </label>
             <label>
@@ -160,11 +160,11 @@ export function RegisterPage() {
             ) : (
               <>
                 <label>
-                  Nome da empresa
+                  Company name
                   <input type="text" value={nomeEmpresa} onChange={e => setNomeEmpresa(e.target.value)} required />
                 </label>
                 <label>
-                  CNPJ da empresa (opcional)
+                  Company CNPJ (optional)
                   <input
                     type="text"
                     inputMode="numeric"
@@ -179,7 +179,7 @@ export function RegisterPage() {
               </>
             )}
             <label>
-              Senha
+              Password
               <PasswordInput
                 value={senha}
                 onChange={e => setSenha(e.target.value)}
@@ -189,7 +189,7 @@ export function RegisterPage() {
               />
             </label>
             <label>
-              Confirmar senha
+              Confirm password
               <PasswordInput
                 value={confirmarSenha}
                 onChange={e => { setConfirmarSenha(e.target.value); setErrosCampo({ ...errosCampo, confirmarSenha: undefined }); }}
@@ -201,13 +201,13 @@ export function RegisterPage() {
               <CampoErro mensagem={errosCampo.confirmarSenha} />
             </label>
             <button type="submit" disabled={carregando}>
-              {carregando ? 'Cadastrando...' : 'Cadastrar'}
+              {carregando ? 'Creating account...' : 'Sign up'}
             </button>
             <HintServidor ativo={carregando} />
           </>
         )}
         <p className="auth-switch">
-          Já tem conta? <Link to={voltar ? `/login?voltar=${encodeURIComponent(voltar)}` : '/login'}>Entrar</Link>
+          Already have an account? <Link to={voltar ? `/login?voltar=${encodeURIComponent(voltar)}` : '/login'}>Sign in</Link>
         </p>
       </form>
     </div>
@@ -219,19 +219,17 @@ export function RegisterPage() {
 // empresa e com login próprio — nunca o login compartilhado da empresa.
 function EntrarPorConvite() {
   return (
-    <div className="convite-equipe-explicacao" role="region" aria-label="Como entrar na equipe da sua empresa">
+    <div className="convite-equipe-explicacao" role="region" aria-label="How to join your company’s team">
       <p>
-        Cada recrutador tem a <strong>própria conta</strong>, com e-mail e senha só dele.
-        Ninguém usa o login da empresa.
+        Each recruiter has their <strong>own account</strong>No one uses the company's login.
       </p>
       <ol>
-        <li>Peça ao administrador da sua empresa para te convidar em <strong>Equipe</strong>.</li>
-        <li>Abra o link do convite que ele te mandar (por e-mail ou mensagem).</li>
-        <li>Crie sua senha. Você já entra na equipe da empresa.</li>
+        <li>Ask your company administrator to invite you on <strong>Team</strong>.</li>
+        <li>Open the link to the invitation he sends you (by email or message).</li>
+        <li>Create your password. You're already on the company team.</li>
       </ol>
       <p className="hint-campo">
-        Não sabe quem é o administrador? Ele é quem cadastrou a empresa na plataforma.
-        Se a sua empresa ainda não está aqui, escolha "Quero cadastrar minha empresa".
+        You don't know who the manager is? He's the one who registered the company on the platform. If your company isn't here yet, choose "I want to register my company".
       </p>
     </div>
   );

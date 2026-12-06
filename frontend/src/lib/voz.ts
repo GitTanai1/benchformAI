@@ -29,9 +29,9 @@ export function chaveFalando(): string | null {
   return falandoAgora;
 }
 
-// Prefere uma voz pt-BR "natural"/online (Edge e Chrome têm), depois qualquer pt-BR.
+// Prefere uma voz en-US "natural"/online (Edge e Chrome têm), depois qualquer en-US.
 function escolherVoz(): SpeechSynthesisVoice | undefined {
-  const vozes = window.speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-').toLowerCase().startsWith('pt-br'));
+  const vozes = window.speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-').toLowerCase().startsWith('en'));
   return vozes.find(v => /natural|online/i.test(v.name))
     ?? vozes.find(v => /google/i.test(v.name))
     ?? vozes[0];
@@ -52,7 +52,7 @@ export function falar(chave: string, texto: string) {
   avisar(chave);
   frases.forEach((frase, i) => {
     const fala = new SpeechSynthesisUtterance(frase);
-    fala.lang = 'pt-BR';
+    fala.lang = 'en-US';
     if (voz) fala.voice = voz;
     const ultima = i === frases.length - 1;
     // `cancel()` também dispara onend/onerror: só limpa se ainda é esta leitura.

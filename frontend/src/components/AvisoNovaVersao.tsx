@@ -11,14 +11,14 @@ export function AvisoNovaVersao() {
 
   return (
     <div className="aviso-nova-versao" role="status">
-      <span>Nova versão disponível</span>
+      <span>New version available</span>
       <button type="button" className="aviso-nova-versao-recarregar" onClick={recarregarPagina}>
-        Recarregar
+        Reload
       </button>
       <button
         type="button"
         className="aviso-nova-versao-dispensar"
-        aria-label="Dispensar aviso de nova versão"
+        aria-label="Dismiss new version warning"
         onClick={() => setDispensado(true)}
       >
         ×

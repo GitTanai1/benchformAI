@@ -70,7 +70,7 @@ export function AnswerInput({
           setTexto(prev => (prev.trim() ? `${prev.trimEnd()} ${transcrito}` : transcrito));
         }
       } catch {
-        setErroAudio('Não foi possível transcrever o áudio. Tente de novo ou digite a resposta.');
+        setErroAudio('Unable to transcribe the audio. Try again or type your answer.');
       } finally {
         setTranscrevendo(false);
       }
@@ -112,7 +112,7 @@ export function AnswerInput({
 
   const microfoneOcupado = disabled || transcrevendo;
   const aviso = erroAudio ?? erroGravacao
-    ?? (avisoColar ? 'Colar texto está desativado neste teste. Digite ou grave sua resposta.' : null);
+    ?? (avisoColar ? 'Pasting is disabled in this assessment. Type or record your answer.' : null);
 
   return (
     <div className="answer-input">
@@ -124,10 +124,10 @@ export function AnswerInput({
           onKeyDown={handleKeyDown}
           onPaste={bloquearColagem}
           onDrop={bloquearColagem}
-          aria-label="Sua resposta"
+          aria-label="Your answer"
           disabled={disabled}
           placeholder={
-            transcrevendo ? 'Transcrevendo o áudio...' : disabled ? 'Aguarde...' : 'Digite ou grave sua resposta...'
+            transcrevendo ? 'Transscribing audio...' : disabled ? 'Aguarde...' : 'Enter or record your answer...'
           }
           rows={3}
         />
@@ -139,13 +139,13 @@ export function AnswerInput({
             onClick={() => { if (recording) stop(); else { pararFala(); start(); } }}
             disabled={microfoneOcupado}
             aria-pressed={recording}
-            aria-label={recording ? 'Parar e transcrever' : 'Gravar resposta por voz'}
+            aria-label={recording ? 'Stop and transcribe' : 'Record answer'}
             title={
               transcrevendo
                 ? 'Transcrevendo...'
                 : recording
-                  ? 'Gravando... clique para parar e transcrever'
-                  : 'Gravar por voz'
+                  ? 'Writing... click to stop and transcribe'
+                  : 'Record voice'
             }
           >
             {recording ? <StopIcon /> : <MicIcon />}
@@ -154,7 +154,7 @@ export function AnswerInput({
         <button
           onClick={submit}
           disabled={disabled || transcrevendo || !texto.trim()}
-          aria-label="Enviar resposta"
+          aria-label="Send reply"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
             <path d="M4 12l16-7-6 16-2.5-6.5L4 12z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" />

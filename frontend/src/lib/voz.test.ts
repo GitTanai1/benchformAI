@@ -13,13 +13,13 @@ describe('voz', () => {
       .toEqual(['O que é a JVM?', 'Explique o GC.', 'Dê um exemplo.']);
   });
 
-  it('lê frase por frase em pt-BR, com a voz natural, e avisa quando termina', () => {
+  it('lê frase por frase em en-US, com a voz natural, e avisa quando termina', () => {
     falar('q-1', 'Primeira frase. Segunda frase.');
 
     expect(voz.cancel).toHaveBeenCalled();
     expect(voz.faladas.map(f => f.text)).toEqual(['Primeira frase.', 'Segunda frase.']);
-    expect(voz.faladas[0].lang).toBe('pt-BR');
-    expect(voz.faladas[0].voice?.name).toBe('Microsoft Francisca Online (Natural)');
+    expect(voz.faladas[0].lang).toBe('en-US');
+    expect(voz.faladas[0].voice?.name).toBe('Microsoft Aria Online (Natural)');
     expect(chaveFalando()).toBe('q-1');
 
     voz.faladas[1].onend?.(new Event('end') as SpeechSynthesisEvent);

@@ -72,7 +72,7 @@ export function AssessmentFormPage() {
           apagarRascunho(chaveRascunho);
         }
       })
-      .catch(err => setErro(err instanceof Error ? err.message : 'Erro ao carregar o teste'))
+      .catch(err => setErro(err instanceof Error ? err.message : 'Error loading test'))
       .finally(() => setCarregando(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, tentativa]);
@@ -147,20 +147,20 @@ export function AssessmentFormPage() {
       apagarRascunho(chaveRascunho);
       navigate(`/empresa/testes/${teste.id}`, {
         replace: true,
-        state: { sucesso: id ? 'Teste atualizado.' : 'Teste criado.' },
+        state: { sucesso: id ? 'Test is up to date.' : 'Test created.' },
       });
     } catch (err) {
-      setErro(err instanceof Error ? err.message : 'Erro ao salvar o teste');
+      setErro(err instanceof Error ? err.message : 'Error saving test');
       setSalvando(false);
     }
   }
 
-  if (carregando) return <div className="equipe-page"><Carregando texto="Carregando teste..." /></div>;
+  if (carregando) return <div className="equipe-page"><Carregando texto="Loading assessment..." /></div>;
 
   if (!testeCarregado) {
     return (
       <div className="equipe-page">
-        <ErroCarga mensagem={erro ?? 'Erro ao carregar o teste'} onTentar={() => setTentativa(t => t + 1)} />
+        <ErroCarga mensagem={erro ?? 'Error loading test'} onTentar={() => setTentativa(t => t + 1)} />
       </div>
     );
   }
@@ -169,12 +169,11 @@ export function AssessmentFormPage() {
     return (
       <div className="equipe-page">
         <section className="painel-card">
-          <h1>Este teste não pode mais ser editado</h1>
+          <h1>This test can no longer be edited</h1>
           <p className="painel-texto">
-            Um candidato já começou, está arquivado ou venceu. Mudar as perguntas agora
-            deixaria os resultados incomparáveis. Crie um teste novo se precisar de outra versão.
+            This assessment cannot be edited after a candidate starts, or after it is archived or expires. Create a new assessment if you need another version.
           </p>
-          <Link to={`/empresa/testes/${id}`}>Voltar ao teste</Link>
+          <Link to={`/empresa/testes/${id}`}>Back to assessment</Link>
         </section>
       </div>
     );
@@ -183,31 +182,30 @@ export function AssessmentFormPage() {
   return (
     <div className="equipe-page">
       <header className="equipe-cabecalho">
-        <p className="painel-sobretitulo">Testes de entrevista</p>
-        <h1>{editando ? 'Editar teste' : 'Novo teste'}</h1>
+        <p className="painel-sobretitulo">Interview assessments</p>
+        <h1>{editando ? 'Edit assessment' : 'New assessment'}</h1>
         <p className="painel-texto">
-          O teste vale por 3 meses a partir da criação. Enquanto nenhum candidato começar,
-          você pode editá-lo.
+          The test is worth 3 months from creation. As long as no candidate starts, you can edit it.
         </p>
       </header>
 
       <form className="painel-card form-teste" onSubmit={handleSubmit}>
         {rascunhoRecuperado && (
           <div className="aviso aviso-rascunho" role="status">
-            <span>Recuperamos o que você tinha preenchido.</span>
+            <span>We recovered what you had filled out.</span>
             <button type="button" className="botao-secundario" onClick={descartarRascunho}>
-              Descartar rascunho
+              Discard draft
             </button>
           </div>
         )}
         {erro && <p className="erro" role="alert">{erro}</p>}
         <label>
-          Título
+          Title
           <input
             type="text"
             value={titulo}
             onChange={e => setTitulo(e.target.value)}
-            placeholder="Ex: Desenvolvedor back-end — processo de março"
+            placeholder="Ex: Back-end Developer — March Process"
             maxLength={255}
             required
           />
@@ -225,16 +223,16 @@ export function AssessmentFormPage() {
             />
           </label>
           <label>
-            Nível
+            Level
             <select value={nivel} onChange={e => setNivel(e.target.value)}>
-              <option value="junior">Júnior</option>
-              <option value="pleno">Pleno</option>
-              <option value="senior">Sênior</option>
+              <option value="junior">Junior</option>
+              <option value="pleno">Mid-level</option>
+              <option value="senior">Senior</option>
             </select>
           </label>
         </div>
         <label>
-          Quantidade de perguntas ({totalPerguntas})
+          Number of questions ({totalPerguntas})
           <input
             type="range"
             min={5}
@@ -244,36 +242,35 @@ export function AssessmentFormPage() {
           />
         </label>
         <label>
-          Descrição da vaga (opcional)
-          <span className="curriculo-hint">Guia as perguntas que a IA faz.</span>
+          Vacancy description (optional)
+          <span className="curriculo-hint">Guide the questions the AI asks.</span>
           <textarea
             value={descricaoVaga}
             onChange={e => setDescricaoVaga(e.target.value)}
-            placeholder="Cole aqui os requisitos da vaga..."
+            placeholder="Here are the requirements of the vacancy..."
             rows={5}
             maxLength={20000}
           />
         </label>
 
         <fieldset className="perguntas-fixas">
-          <legend>Perguntas fixas (opcional)</legend>
+          <legend>Fixed questions (optional)</legend>
           <p className="curriculo-hint">
-            Todo candidato responde estas primeiro, nesta ordem. As que faltarem para
-            completar {totalPerguntas}, a IA gera.
+            Every candidate answers these first, in this order {totalPerguntas}, generated by AI.
           </p>
           {perguntasFixas.map((pergunta, indice) => (
             <div key={indice} className="pergunta-fixa">
               <span className="pergunta-fixa-numero" aria-hidden="true">{indice + 1}</span>
               <textarea
                 ref={el => { camposPergunta.current[indice] = el; }}
-                aria-label={`Pergunta fixa ${indice + 1}`}
+                aria-label={`Fixed question ${indice + 1}`}
                 value={pergunta}
                 onChange={e => alterarPergunta(indice, e.target.value)}
                 rows={2}
                 maxLength={2000}
               />
               <button type="button" className="botao-secundario" onClick={() => removerPergunta(indice)}>
-                Remover
+                Remove
               </button>
             </div>
           ))}
@@ -283,16 +280,16 @@ export function AssessmentFormPage() {
             onClick={adicionarPergunta}
             disabled={perguntasFixas.length >= totalPerguntas}
           >
-            + Adicionar pergunta
+            + Add question
           </button>
         </fieldset>
 
         <div className="form-teste-acoes">
           <button type="submit" disabled={salvando}>
-            {salvando ? 'Salvando...' : editando ? 'Salvar alterações' : 'Criar teste'}
+            {salvando ? 'Saving...' : editando ? 'Save changes' : 'Create assessment'}
           </button>
           <Link to={id ? `/empresa/testes/${id}` : '/empresa/testes'} onClick={() => apagarRascunho(chaveRascunho)}>
-            Cancelar
+            Cancel
           </Link>
         </div>
       </form>

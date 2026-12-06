@@ -12,8 +12,8 @@ describe('App: rota "/"', () => {
   it('visitante vê a página inicial pública, não o login', () => {
     renderWithProviders(<App />, { route: '/' });
 
-    expect(screen.getByRole('heading', { level: 1, name: /Treine entrevistas técnicas com IA/ })).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: 'Entrar' })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /Measure skills\. Review evidence/ })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Sign in' })).not.toBeInTheDocument();
   });
 
   it('sessão vencida: vai para o login, que avisa que ela expirou', () => {
@@ -23,7 +23,7 @@ describe('App: rota "/"', () => {
 
     renderWithProviders(<App />, { route: '/' });
 
-    expect(screen.getByRole('heading', { name: 'Entrar' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Sign in' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { level: 1, name: /Treine entrevistas/ })).not.toBeInTheDocument();
   });
 });

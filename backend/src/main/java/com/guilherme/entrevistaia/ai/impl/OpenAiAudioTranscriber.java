@@ -62,7 +62,7 @@ public class OpenAiAudioTranscriber implements AiAudioTranscriber {
         }
 
         throw new AudioTranscriptionException(
-            "Não foi possível transcrever o áudio após " + MAX_TENTATIVAS + " tentativas.", ultimoErro);
+            "Could not transcribe audio after " + MAX_TENTATIVAS + " tentativas.", ultimoErro);
     }
 
     @SuppressWarnings("unchecked")
@@ -81,7 +81,7 @@ public class OpenAiAudioTranscriber implements AiAudioTranscriber {
         body.add("model", model);
         // Fixa o idioma: as entrevistas são em português, e passar isso reduz
         // erro de transcrição (a API não fica "adivinhando" a língua).
-        body.add("language", "pt");
+        body.add("language", "en");
 
         Map<String, Object> response = restClient.post()
             .uri("/audio/transcriptions")

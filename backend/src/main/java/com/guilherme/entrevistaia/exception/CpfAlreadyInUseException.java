@@ -4,6 +4,6 @@ package com.guilherme.entrevistaia.exception;
 // igual ao EmailAlreadyInUseException.
 public class CpfAlreadyInUseException extends AppException {
     public CpfAlreadyInUseException() {
-        super("AUTH_CPF_TAKEN", "CPF já cadastrado.", null);
+        super("AUTH_CPF_TAKEN", "This CPF is already registered.", null);
     }
 }

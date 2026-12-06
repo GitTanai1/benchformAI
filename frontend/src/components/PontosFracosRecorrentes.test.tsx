@@ -50,12 +50,12 @@ describe('PontosFracosRecorrentes', () => {
     vi.mocked(interviewApi.pontosFracos).mockResolvedValue(comTemas);
     render(<PontosFracosRecorrentes treinos={dois} onComecar={vi.fn()} />);
 
-    expect(screen.getByText('Analisando seus últimos treinos...')).toBeInTheDocument();
+    expect(screen.getByText('Reviewing your recent practice interviews...')).toBeInTheDocument();
     expect(await screen.findByText('Transações no Spring')).toBeInTheDocument();
-    expect(screen.getByText('em 3 de 4 treinos')).toBeInTheDocument();
+    expect(screen.getByText('in 3 of 4 practice interviews')).toBeInTheDocument();
     expect(screen.getByText('Revise propagação e rollback.')).toBeInTheDocument();
-    expect(screen.getByText('em 2 de 4 treinos')).toBeInTheDocument();
-    expect(screen.getByText('Java · pleno')).toBeInTheDocument();
+    expect(screen.getByText('in 2 of 4 practice interviews')).toBeInTheDocument();
+    expect(screen.getByText('Java · Mid-level')).toBeInTheDocument();
   });
 
   it('"Treinar esses pontos" cria o treino com o foco e avisa quem chamou', async () => {
@@ -65,7 +65,7 @@ describe('PontosFracosRecorrentes', () => {
     vi.mocked(interviewApi.start).mockResolvedValue(treino({ id: 'novo', status: 'EM_ANDAMENTO' }));
     render(<PontosFracosRecorrentes treinos={dois} onComecar={onComecar} />);
 
-    await user.click(await screen.findByRole('button', { name: 'Treinar esses pontos' }));
+    await user.click(await screen.findByRole('button', { name: 'Practice these topics' }));
 
     expect(interviewApi.start).toHaveBeenCalledWith('Java', 'pleno', 8, null, comTemas.proximoTreino!.focoPratica);
     expect(onComecar).toHaveBeenCalledWith('novo');
@@ -77,17 +77,17 @@ describe('PontosFracosRecorrentes', () => {
     vi.mocked(interviewApi.start).mockRejectedValue(new Error('Falhou'));
     render(<PontosFracosRecorrentes treinos={dois} onComecar={vi.fn()} />);
 
-    await user.click(await screen.findByRole('button', { name: 'Treinar esses pontos' }));
+    await user.click(await screen.findByRole('button', { name: 'Practice these topics' }));
 
     expect(await screen.findByText('Falhou')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Treinar esses pontos' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Practice these topics' })).toBeEnabled();
   });
 
   it('sem tema repetido, diz que é bom sinal', async () => {
     vi.mocked(interviewApi.pontosFracos).mockResolvedValue({ treinosAnalisados: 3, temas: [], proximoTreino: null });
     render(<PontosFracosRecorrentes treinos={dois} onComecar={vi.fn()} />);
 
-    expect(await screen.findByText('Nenhum ponto fraco se repetiu nos seus últimos 3 treinos. Bom sinal.')).toBeInTheDocument();
+    expect(await screen.findByText('No recurring weaknesses in your last 3 practice interviews.')).toBeInTheDocument();
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
 
@@ -95,8 +95,8 @@ describe('PontosFracosRecorrentes', () => {
     vi.mocked(interviewApi.pontosFracos).mockResolvedValue({ treinosAnalisados: 1, temas: [], proximoTreino: null });
     render(<PontosFracosRecorrentes treinos={dois} onComecar={vi.fn()} />);
 
-    await vi.waitFor(() => expect(screen.queryByText('Analisando seus últimos treinos...')).not.toBeInTheDocument());
-    expect(screen.queryByRole('heading', { name: 'Pontos fracos que se repetem' })).not.toBeInTheDocument();
+    await vi.waitFor(() => expect(screen.queryByText('Reviewing your recent practice interviews...')).not.toBeInTheDocument());
+    expect(screen.queryByRole('heading', { name: 'Recurring weaknesses' })).not.toBeInTheDocument();
   });
 
   it('falha da análise mostra o erro e deixa tentar de novo', async () => {
@@ -106,7 +106,7 @@ describe('PontosFracosRecorrentes', () => {
       .mockResolvedValueOnce(comTemas);
     render(<PontosFracosRecorrentes treinos={dois} onComecar={vi.fn()} />);
 
-    await user.click(await screen.findByRole('button', { name: 'Tentar de novo' }));
+    await user.click(await screen.findByRole('button', { name: 'Try again' }));
 
     expect(await screen.findByText('Transações no Spring')).toBeInTheDocument();
     expect(interviewApi.pontosFracos).toHaveBeenCalledTimes(2);

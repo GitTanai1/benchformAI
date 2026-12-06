@@ -3,6 +3,6 @@ import { duracaoEstimada } from './duracao';
 
 describe('duracaoEstimada', () => {
   it('estima 3 minutos por pergunta', () => {
-    expect(duracaoEstimada(8)).toBe('cerca de 24 min');
+    expect(duracaoEstimada(8)).toBe('about 24 min');
   });
 });

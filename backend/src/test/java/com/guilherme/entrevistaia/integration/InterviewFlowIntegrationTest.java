@@ -257,7 +257,7 @@ class InterviewFlowIntegrationTest {
             objectMapper.readTree(startResult.getResponse().getContentAsString()).get("id").asText());
 
         when(questionGenerator.generate(any(), anyInt())).thenAnswer(invocation ->
-            new AiQuestionResult("Pergunta " + invocation.getArgument(1), "Geral", Dificuldade.BASICO, "motivo"));
+            new AiQuestionResult("Question " + invocation.getArgument(1), "Geral", Dificuldade.BASICO, "motivo"));
         when(answerEvaluator.evaluate(any(), any())).thenReturn(
             new AiEvaluationResult(10, "perfeito", List.of(), List.of(), NivelDominio.AVANCADO, "resposta modelo"));
 

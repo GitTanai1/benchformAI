@@ -29,7 +29,7 @@ public final class SecureTokens {
             return HexFormat.of().formatHex(md.digest(value.getBytes(StandardCharsets.UTF_8)));
         } catch (Exception e) {
             // SHA-256 é garantido pela plataforma; se faltar, é erro de ambiente.
-            throw new IllegalStateException("SHA-256 indisponível", e);
+            throw new IllegalStateException("SHA-256 not available", e);
         }
     }
 }

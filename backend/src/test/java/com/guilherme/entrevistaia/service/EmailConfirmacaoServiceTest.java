@@ -88,7 +88,7 @@ class EmailConfirmacaoServiceTest {
 
         assertThatThrownBy(() -> service.reenviar(user))
             .isInstanceOf(ConfirmacaoEmailException.class)
-            .hasMessageContaining("40 segundos");
+            .hasMessageContaining("40 seconds");
         verify(mailer, never()).enviar(anyString(), anyString(), anyString());
     }
 

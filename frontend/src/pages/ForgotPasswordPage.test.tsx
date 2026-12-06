@@ -25,9 +25,9 @@ describe('ForgotPasswordPage', () => {
     renderWithProviders(<ForgotPasswordPage />, { route: '/esqueci-senha' });
 
     await user.type(screen.getByLabelText('Email'), 'ana@teste.com');
-    await user.click(screen.getByRole('button', { name: 'Enviar link de recuperação' }));
+    await user.click(screen.getByRole('button', { name: 'Send Recovery Link' }));
 
-    expect(await screen.findByText(/enviamos um link para redefinir a senha/i)).toBeInTheDocument();
+    expect(await screen.findByText(/sent a link/i)).toBeInTheDocument();
     expect(authApi.forgotPassword).toHaveBeenCalledWith('ana@teste.com');
   });
 
@@ -37,7 +37,7 @@ describe('ForgotPasswordPage', () => {
     renderWithProviders(<ForgotPasswordPage />, { route: '/esqueci-senha' });
 
     await user.type(screen.getByLabelText('Email'), 'ana@teste.com');
-    await user.click(screen.getByRole('button', { name: 'Enviar link de recuperação' }));
+    await user.click(screen.getByRole('button', { name: 'Send Recovery Link' }));
 
     expect(await screen.findByText('Falha no servidor')).toBeInTheDocument();
   });

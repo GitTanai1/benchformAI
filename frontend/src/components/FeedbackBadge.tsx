@@ -49,7 +49,7 @@ export function FeedbackBadge({ feedback }: { feedback: AnswerFeedback }) {
       {feedback.respostaModelo && (
         <div className="resposta-modelo">
           <button type="button" className="resposta-modelo-toggle" onClick={() => setMostrarModelo(v => !v)}>
-            {mostrarModelo ? 'Ocultar resposta modelo' : 'Ver resposta modelo'}
+            {mostrarModelo ? 'Hide example answer' : 'See model response'}
           </button>
           {mostrarModelo && <p className="resposta-modelo-texto">{feedback.respostaModelo}</p>}
         </div>

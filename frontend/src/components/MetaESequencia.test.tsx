@@ -45,9 +45,9 @@ describe('MetaESequencia', () => {
   it('mostra a sequência de dias e o convite para criar uma meta', async () => {
     render(<MetaESequencia treinos={[treino(0), treino(1), treino(4)]} />);
 
-    expect(screen.getByText('dias seguidos', { exact: false })).toHaveTextContent('2 dias seguidos');
-    expect(screen.getByText('Treino de hoje feito. Volte amanhã para continuar.')).toBeInTheDocument();
-    expect(await screen.findByRole('button', { name: 'Definir uma meta' })).toBeInTheDocument();
+    expect(screen.getByText('days in a row', { exact: false })).toHaveTextContent('2 days in a row');
+    expect(screen.getByText('Today\'s practice done, come back tomorrow to continue.')).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Set a goal' })).toBeInTheDocument();
   });
 
   it('cria uma meta pelo formulário', async () => {
@@ -56,31 +56,31 @@ describe('MetaESequencia', () => {
     vi.mocked(interviewApi.salvarMeta).mockResolvedValue(salva);
     render(<MetaESequencia treinos={[]} />);
 
-    await user.click(await screen.findByRole('button', { name: 'Definir uma meta' }));
-    await user.type(screen.getByLabelText('Objetivo'), 'Entrevista na Acme');
-    await user.type(screen.getByLabelText('Data'), salva.dataAlvo);
-    await user.clear(screen.getByLabelText('Treinos até lá'));
-    await user.type(screen.getByLabelText('Treinos até lá'), '4');
+    await user.click(await screen.findByRole('button', { name: 'Set a goal' }));
+    await user.type(screen.getByLabelText('Objective'), 'Entrevista na Acme');
+    await user.type(screen.getByLabelText('Date'), salva.dataAlvo);
+    await user.clear(screen.getByLabelText('Practice sessions by then'));
+    await user.type(screen.getByLabelText('Practice sessions by then'), '4');
 
-    expect(screen.getByLabelText(/Receber lembretes por email/)).toBeChecked();
-    await user.click(screen.getByLabelText(/Receber lembretes por email/));
-    await user.click(screen.getByRole('button', { name: 'Salvar meta' }));
+    expect(screen.getByLabelText(/Receive email reminders/)).toBeChecked();
+    await user.click(screen.getByLabelText(/Receive email reminders/));
+    await user.click(screen.getByRole('button', { name: 'Save goal' }));
 
     expect(interviewApi.salvarMeta).toHaveBeenCalledWith({ titulo: 'Entrevista na Acme', dataAlvo: salva.dataAlvo, treinosAlvo: 4, lembretes: false });
     // Sem sequência ainda: a meta salva aparece na linha compacta.
-    expect(await screen.findByText(/Entrevista na Acme em 5 dias · 0 de 4 treinos/)).toBeInTheDocument();
+    expect(await screen.findByText(/Entrevista na Acme in 5 days · 0 of 4 practice sessions/)).toBeInTheDocument();
   });
 
   it('sem sequência nem recorde, mostra a versão compacta de uma linha', async () => {
     vi.mocked(interviewApi.meta).mockResolvedValue(meta({ treinosAlvo: 3 }));
     render(<MetaESequencia treinos={[]} />);
 
-    const linha = await screen.findByText(/0 dias seguidos/);
-    expect(linha.closest('p')).toHaveTextContent('0 dias seguidos · Entrevista na Acme em 5 dias · 0 de 3 treinos');
-    expect(screen.getByRole('button', { name: 'Editar' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Remover' })).toBeInTheDocument();
+    const linha = await screen.findByText(/0-day streak/);
+    expect(linha.closest('p')).toHaveTextContent('0-day streak · Entrevista na Acme in 5 days · 0 of 3 practice sessions');
+    expect(screen.getByRole('button', { name: 'Edit' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Remove' })).toBeInTheDocument();
     // Sem os 7 dias nem a barra do cartão completo.
-    expect(screen.queryByRole('list', { name: 'Últimos 7 dias' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('list', { name: 'Last 7 days' })).not.toBeInTheDocument();
     expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
   });
 
@@ -88,14 +88,14 @@ describe('MetaESequencia', () => {
     const user = userEvent.setup();
     vi.mocked(interviewApi.meta).mockResolvedValueOnce(null).mockResolvedValueOnce(meta());
     const { unmount } = render(<MetaESequencia treinos={[]} />);
-    expect((await screen.findByText(/0 dias seguidos/)).closest('p'))
-      .toHaveTextContent('0 dias seguidos · Conclua um treino para começar uma sequência.');
-    expect(screen.getByRole('button', { name: 'Definir uma meta' })).toBeInTheDocument();
+    expect((await screen.findByText(/0-day streak/)).closest('p'))
+      .toHaveTextContent('0-day streak · Complete a practice session to start a streak.');
+    expect(screen.getByRole('button', { name: 'Set a goal' })).toBeInTheDocument();
     unmount();
 
     render(<MetaESequencia treinos={[]} />);
-    await user.click(await screen.findByRole('button', { name: 'Editar' }));
-    expect(screen.getByLabelText('Objetivo')).toHaveValue('Entrevista na Acme');
+    await user.click(await screen.findByRole('button', { name: 'Edit' }));
+    expect(screen.getByLabelText('Objective')).toHaveValue('Entrevista na Acme');
   });
 
   it('mostra o progresso da meta com os treinos feitos depois de criá-la', async () => {
@@ -103,9 +103,9 @@ describe('MetaESequencia', () => {
     render(<MetaESequencia treinos={[treino(0), treino(1), treino(10)]} />);
 
     expect(await screen.findByText('Entrevista na Acme')).toBeInTheDocument();
-    expect(screen.getByText(/faltam 5 dias/)).toBeInTheDocument();
-    expect(screen.getByRole('progressbar', { name: 'Progresso da meta' })).toHaveAttribute('aria-valuenow', '2');
-    expect(screen.getByText(/Faltam 2 treinos/)).toBeInTheDocument();
+    expect(screen.getByText(/5 days/)).toBeInTheDocument();
+    expect(screen.getByRole('progressbar', { name: 'Progress of the goal' })).toHaveAttribute('aria-valuenow', '2');
+    expect(screen.getByText(/2 practice sessions left/)).toBeInTheDocument();
   });
 
   it('remove a meta', async () => {
@@ -113,9 +113,9 @@ describe('MetaESequencia', () => {
     vi.mocked(interviewApi.meta).mockResolvedValue(meta());
     render(<MetaESequencia treinos={[]} />);
 
-    await user.click(await screen.findByRole('button', { name: 'Remover' }));
+    await user.click(await screen.findByRole('button', { name: 'Remove' }));
 
     expect(interviewApi.removerMeta).toHaveBeenCalled();
-    expect(await screen.findByRole('button', { name: 'Definir uma meta' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Set a goal' })).toBeInTheDocument();
   });
 });

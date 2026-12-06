@@ -24,7 +24,7 @@ describe('FeedbackBadge', () => {
     render(<FeedbackBadge feedback={makeFeedback()} />);
 
     expect(screen.getByText('8/10')).toBeInTheDocument();
-    expect(screen.getByText('Intermediário')).toBeInTheDocument();
+    expect(screen.getByText('Intermediate')).toBeInTheDocument();
     expect(screen.getByText('Boa resposta, cobriu os pontos principais.')).toBeInTheDocument();
     expect(screen.getByText('Explicou o ciclo de vida da transação')).toBeInTheDocument();
     expect(screen.getByText('Não mencionou isolation levels')).toBeInTheDocument();
@@ -32,7 +32,7 @@ describe('FeedbackBadge', () => {
 
   it('sem STAR (treino técnico), não mostra o bloco do método', () => {
     render(<FeedbackBadge feedback={makeFeedback()} />);
-    expect(screen.queryByText('Método STAR')).not.toBeInTheDocument();
+    expect(screen.queryByText('STAR Method')).not.toBeInTheDocument();
   });
 
   it('no treino comportamental, mostra as 4 etapas STAR com status e comentário', () => {
@@ -45,12 +45,12 @@ describe('FeedbackBadge', () => {
       ],
     })} />);
 
-    expect(screen.getByText('Método STAR')).toBeInTheDocument();
+    expect(screen.getByText('STAR Method')).toBeInTheDocument();
     const etapas = screen.getAllByRole('listitem').filter(li => li.classList.contains('star-etapa'));
     expect(etapas.map(li => li.querySelector('.star-etapa-nome')?.textContent))
-      .toEqual(['Situação', 'Tarefa', 'Ação', 'Resultado']);
+      .toEqual(['Situation', 'Tarefa', 'Action', 'Result']);
     expect(etapas[2]).toHaveClass('star-fraca');
-    expect(etapas[3]).toHaveTextContent('Faltou');
+    expect(etapas[3]).toHaveTextContent('Missing');
     expect(screen.getByText('Falou só em "nós".')).toBeInTheDocument();
   });
 
@@ -71,10 +71,10 @@ describe('FeedbackBadge', () => {
 
     expect(screen.queryByText('A resposta modelo detalhada aqui.')).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Ver resposta modelo' }));
+    await user.click(screen.getByRole('button', { name: 'See model response' }));
     expect(screen.getByText('A resposta modelo detalhada aqui.')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Ocultar resposta modelo' }));
+    await user.click(screen.getByRole('button', { name: 'Hide example answer' }));
     expect(screen.queryByText('A resposta modelo detalhada aqui.')).not.toBeInTheDocument();
   });
 

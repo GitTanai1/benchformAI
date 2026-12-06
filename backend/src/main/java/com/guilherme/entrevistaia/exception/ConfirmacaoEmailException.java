@@ -14,12 +14,12 @@ public class ConfirmacaoEmailException extends AppException {
 
     public static ConfirmacaoEmailException linkInvalido() {
         return new ConfirmacaoEmailException("EMAIL_CONFIRM_TOKEN_INVALID",
-            "Este link de confirmação não vale mais. Entre na sua conta e peça um novo em \"Reenviar email\".", false);
+            "This confirmation link is no longer valid. Sign in to your account and ask for a new one in \"Resend email\".", false);
     }
 
     public static ConfirmacaoEmailException cedoDemais(long segundos) {
         return new ConfirmacaoEmailException("EMAIL_CONFIRM_TOO_SOON",
-            "Acabamos de enviar um email. Aguarde " + segundos + " segundos para pedir outro.", true);
+            "We just sent an email. Wait " + segundos + " seconds before requesting another.", true);
     }
 
     public boolean isCedoDemais() { return cedoDemais; }

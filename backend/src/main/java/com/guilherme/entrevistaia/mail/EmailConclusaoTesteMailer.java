@@ -6,8 +6,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class EmailConclusaoTesteMailer implements ConclusaoTesteMailer {
 
-    private static final String RODAPE = "Você recebe este aviso porque criou este teste. Para parar, abra o teste no "
-        + "Entrevix e desmarque \"Avisar por email quando um candidato terminar ou desistir\".\n";
+    private static final String RODAPE = "You are receiving this email because you created the assessment. Open it in "
+        + "BenchForm AI and turn off \"Email me when a candidate finishes or withdraws\".\n";
 
     private final EmailSender emailSender;
 
@@ -32,37 +32,37 @@ public class EmailConclusaoTesteMailer implements ConclusaoTesteMailer {
     }
 
     static String assunto(String nomeCandidato, String tituloTeste) {
-        return nomeCandidato + " terminou o teste \"" + tituloTeste + "\"";
+        return nomeCandidato + " completed the assessment \"" + tituloTeste + "\"";
     }
 
     static String texto(String nomeRecrutador, String nomeCandidato, String tituloTeste,
                         Integer notaGeral, String recomendacao, String link) {
         String resultado = notaGeral != null
-            ? "Nota geral: " + notaGeral + "/10" + (recomendacao != null ? " · Recomendação da IA: " + recomendacao : "") + ".\n"
-            : "O relatório ainda está sendo preparado e aparece quando você abrir o resultado.\n";
+            ? "Overall score: " + notaGeral + "/10" + (recomendacao != null ? " · AI recommendation: " + recomendacao : "") + ".\n"
+            : "The report is being prepared. Check the results page for updates.\n";
         return saudacao(nomeRecrutador)
-            + nomeCandidato + " terminou o teste \"" + tituloTeste + "\".\n"
+            + nomeCandidato + " completed the assessment \"" + tituloTeste + "\".\n"
             + resultado + "\n"
-            + "Ver o resultado completo:\n" + link + "\n\n"
-            + "A recomendação é uma sugestão da IA para apoiar a decisão, não uma decisão automática.\n\n"
+            + "See full result:\n" + link + "\n\n"
+            + "The recommendation is an AI suggestion to support the decision, not an automatic decision.\n\n"
             + RODAPE;
     }
 
     static String assuntoDesistencia(String nomeCandidato, String tituloTeste) {
-        return nomeCandidato + " desistiu do teste \"" + tituloTeste + "\"";
+        return nomeCandidato + " withdrew from the assessment \"" + tituloTeste + "\"";
     }
 
     static String textoDesistencia(String nomeRecrutador, String nomeCandidato, String tituloTeste,
                                    int respondidas, int total, String link) {
         return saudacao(nomeRecrutador)
-            + nomeCandidato + " saiu do teste \"" + tituloTeste + "\" antes de terminar, com "
-            + respondidas + " de " + total + " perguntas respondidas. Testes de empresa não podem ser "
-            + "retomados, então não há relatório; as respostas enviadas estão no resultado:\n"
+            + nomeCandidato + " left the assessment \"" + tituloTeste + "\" before finishing, with "
+            + respondidas + " of " + total + " questions answered. Assessments cannot be "
+            + "resumed after withdrawal. You can review the submitted answers here:\n"
             + link + "\n\n"
             + RODAPE;
     }
 
     private static String saudacao(String nomeRecrutador) {
-        return "Olá" + (nomeRecrutador != null && !nomeRecrutador.isBlank() ? " " + nomeRecrutador : "") + ",\n\n";
+        return "Hello" + (nomeRecrutador != null && !nomeRecrutador.isBlank() ? " " + nomeRecrutador : "") + ",\n\n";
     }
 }

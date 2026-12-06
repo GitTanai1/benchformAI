@@ -5,8 +5,8 @@ import type { ResumoIntegridade } from '../lib/integridade';
 // Linha embaixo de cada resposta, no resultado do candidato (só o recrutador vê).
 export function IntegridadeResposta({ sinais }: { sinais: SinaisIntegridade }) {
   const alertas = descreverAlertas(sinais);
-  const tempo = sinais.segundosResposta != null ? `Respondeu em ${formatarSegundos(sinais.segundosResposta)}` : null;
-  const partes = alertas.length > 0 ? alertas : ['Sem colar e sem sair da aba'];
+  const tempo = sinais.segundosResposta != null ? `Responded in ${formatarSegundos(sinais.segundosResposta)}` : null;
+  const partes = alertas.length > 0 ? alertas : ['No paste attempts or tab switches'];
   return (
     <p className={`integridade-resposta${alertas.length > 0 ? ' integridade-alerta' : ''}`}>
       {alertas.length > 0 && <span aria-hidden="true">⚠ </span>}
@@ -19,22 +19,21 @@ export function IntegridadeResposta({ sinais }: { sinais: SinaisIntegridade }) {
 export function IntegridadeResumo({ resumo }: { resumo: ResumoIntegridade }) {
   const alerta = resumo.comAlerta > 0;
   return (
-    <section className={`integridade-resumo${alerta ? ' integridade-alerta' : ''}`} aria-label="Integridade">
-      <strong>{alerta ? '⚠ Sinais de integridade' : 'Integridade'}</strong>
+    <section className={`integridade-resumo${alerta ? ' integridade-alerta' : ''}`} aria-label="Assessment integrity">
+      <strong>{alerta ? 'Integrity alerts' : 'Assessment integrity'}</strong>
       <p>
         {alerta
-          ? `${resumo.comAlerta} de ${resumo.medidas} respostas com alerta: ` +
+          ? `${resumo.comAlerta} of ${resumo.medidas} answers flagged: ` +
             [
-              resumo.colagens > 0 ? `${resumo.colagens} tentativa${resumo.colagens === 1 ? '' : 's'} de colar (bloqueadas)` : null,
+              resumo.colagens > 0 ? `${resumo.colagens} blocked paste attempt${resumo.colagens === 1 ? '' : 's'}` : null,
               resumo.saidas > 0
-                ? `${resumo.saidas} saída${resumo.saidas === 1 ? '' : 's'} da aba (${formatarSegundos(resumo.segundosFora)} fora)`
+                ? `${resumo.saidas} tab switch${resumo.saidas === 1 ? '' : 's'} (${formatarSegundos(resumo.segundosFora)} out)`
                 : null,
-            ].filter(Boolean).join(' e ') + '.'
-          : 'O candidato não tentou colar nem saiu da aba durante as respostas.'}
+            ].filter(Boolean).join(' and ') + '.'
+          : 'The candidate did not try to paste or leave the tab during the answers.'}
       </p>
       <p className="integridade-nota">
-        São indícios medidos no navegador do candidato, não prova: trocar de aba pode ter outro motivo. Use
-        junto das respostas e da conversa com o candidato.
+        These browser signals are not proof of misconduct. Review them alongside the candidate’s answers and follow up if needed.
       </p>
     </section>
   );

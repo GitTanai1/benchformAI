@@ -41,7 +41,7 @@ export function PerfilEmpresaForm({ inicial, somenteLeitura = false, onSalvar }:
       setSucesso(true);
     } catch (err) {
       if (err instanceof ApiError && err.errorCode === 'COMPANY_SITE_INVALID') setErroSite(err.message);
-      else setErro(err instanceof Error ? err.message : 'Erro ao salvar o perfil');
+      else setErro(err instanceof Error ? err.message : 'Error saving profile');
     } finally {
       setSalvando(false);
     }
@@ -50,9 +50,9 @@ export function PerfilEmpresaForm({ inicial, somenteLeitura = false, onSalvar }:
   return (
     <form className="form-empresa" onSubmit={handleSubmit}>
       {erro && <p className="erro" role="alert">{erro}</p>}
-      {sucesso && <p className="aviso-sucesso" role="status">Perfil público atualizado.</p>}
+      {sucesso && <p className="aviso-sucesso" role="status">Public profile updated.</p>}
       <label>
-        Site (opcional)
+        Website (optional)
         <input
           type="text"
           inputMode="url"
@@ -66,43 +66,43 @@ export function PerfilEmpresaForm({ inicial, somenteLeitura = false, onSalvar }:
         <CampoErro mensagem={erroSite} />
       </label>
       <label>
-        Setor (opcional)
+        Sector (optional)
         <input
           type="text"
           value={setor}
           onChange={e => setSetor(e.target.value)}
-          placeholder="Ex.: Pagamentos, Saúde, Varejo"
+          placeholder="E.g. Payments, Health, Retail"
           maxLength={80}
           readOnly={somenteLeitura}
         />
       </label>
       <label>
-        Tamanho (opcional)
+        Company size (optional)
         <select
           value={tamanho}
           onChange={e => setTamanho(e.target.value as TamanhoEmpresa | '')}
           disabled={somenteLeitura}
         >
-          <option value="">Não informar</option>
+          <option value="">Do not inform</option>
           {(Object.keys(tamanhoEmpresaLabel) as TamanhoEmpresa[]).map(t => (
             <option key={t} value={t}>{tamanhoEmpresaLabel[t]}</option>
           ))}
         </select>
       </label>
       <label>
-        Cidade (opcional)
+        City (optional)
         <input
           type="text"
           value={cidade}
           onChange={e => setCidade(e.target.value)}
-          placeholder="Ex.: São Paulo, SP ou Remoto"
+          placeholder="E.g.: São Paulo, SP or Remote"
           maxLength={120}
           readOnly={somenteLeitura}
         />
       </label>
       {!somenteLeitura && (
         <button type="submit" disabled={salvando}>
-          {salvando ? 'Salvando...' : 'Salvar perfil'}
+          {salvando ? 'Saving...' : 'Save Profile'}
         </button>
       )}
     </form>

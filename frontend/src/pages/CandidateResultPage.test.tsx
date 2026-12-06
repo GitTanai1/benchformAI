@@ -63,7 +63,7 @@ describe('CandidateResultPage', () => {
     // A transcrição já vem aberta para o recrutador.
     expect(screen.getByText('O que é a JVM?')).toBeInTheDocument();
     expect(screen.getByText('Uma máquina virtual.')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Voltar ao teste' })).toHaveAttribute('href', '/empresa/testes/as-1');
+    expect(screen.getByRole('link', { name: 'Back to assessment' })).toHaveAttribute('href', '/empresa/testes/as-1');
   });
 
   it('quem não terminou aparece sem relatório, com o que já respondeu', async () => {
@@ -75,11 +75,11 @@ describe('CandidateResultPage', () => {
     }));
     render();
 
-    expect(await screen.findByText(/1 de 5 perguntas/)).toBeInTheDocument();
-    expect(screen.getByText(/não foi concluído/)).toBeInTheDocument();
+    expect(await screen.findByText(/1 of 5 questions/)).toBeInTheDocument();
+    expect(screen.getByText(/has not been completed/)).toBeInTheDocument();
     expect(screen.getByText('Uma máquina virtual.')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: /Ocultar perguntas/ }));
+    await user.click(screen.getByRole('button', { name: /Hide questions/ }));
     expect(screen.queryByText('Uma máquina virtual.')).not.toBeInTheDocument();
   });
 
@@ -93,11 +93,11 @@ describe('CandidateResultPage', () => {
     }));
     render();
 
-    const quadro = await screen.findByRole('region', { name: 'Integridade' });
-    expect(quadro).toHaveTextContent('1 de 2 respostas com alerta');
-    expect(quadro).toHaveTextContent('2 tentativas de colar (bloqueadas) e 1 saída da aba (40 s fora)');
-    expect(screen.getByText(/Tentou colar 2 vezes · Saiu da aba 1 vez \(40 s fora\) · Respondeu em 2 min 5 s/)).toBeInTheDocument();
-    expect(screen.getByText('Sem colar e sem sair da aba · Respondeu em 1 min')).toBeInTheDocument();
+    const quadro = await screen.findByRole('region', { name: 'Assessment integrity' });
+    expect(quadro).toHaveTextContent('1 of 2 answers flagged');
+    expect(quadro).toHaveTextContent('2 blocked paste attempts and 1 tab switch (40 s out)');
+    expect(screen.getByText(/Tried to paste 2 times · Left the tab once \(40 s out\) · Responded in 2 min 5 s/)).toBeInTheDocument();
+    expect(screen.getByText('No paste attempts or tab switches · Responded in 1 min')).toBeInTheDocument();
   });
 
   it('sem sinais medidos (teste antigo), não mostra o quadro de integridade', async () => {
@@ -105,13 +105,13 @@ describe('CandidateResultPage', () => {
     render();
 
     await screen.findByRole('heading', { name: 'Ana Souza' });
-    expect(screen.queryByRole('region', { name: 'Integridade' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Assessment integrity' })).not.toBeInTheDocument();
   });
 
   it('mostra o erro da API', async () => {
-    vi.mocked(assessmentApi.result).mockRejectedValue(new Error('Resultado não encontrado neste teste.'));
+    vi.mocked(assessmentApi.result).mockRejectedValue(new Error('Result not found in this test.'));
     render();
 
-    expect(await screen.findByText('Resultado não encontrado neste teste.')).toBeInTheDocument();
+    expect(await screen.findByText('Result not found in this test.')).toBeInTheDocument();
   });
 });

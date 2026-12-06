@@ -55,14 +55,14 @@ describe('InterviewReportPage', () => {
   it('mostra "Gerando relatório..." enquanto carrega', () => {
     vi.mocked(interviewApi.getReport).mockReturnValue(new Promise(() => {}));
     renderPage();
-    expect(screen.getByText('Gerando relatório...')).toBeInTheDocument();
+    expect(screen.getByText('Generating report...')).toBeInTheDocument();
   });
 
   it('renderiza o relatório (recomendação, nota, resumo, listas) e busca pelo id da URL', async () => {
     vi.mocked(interviewApi.getReport).mockResolvedValue(report);
     renderPage();
 
-    expect(await screen.findByText('Não aprovado')).toBeInTheDocument();
+    expect(await screen.findByText('Not recommended')).toBeInTheDocument();
     expect(screen.getByText('6')).toBeInTheDocument();
     expect(screen.getByText('Base ok, faltou profundidade em alguns tópicos.')).toBeInTheDocument();
     expect(screen.getByText('Comunicação clara')).toBeInTheDocument();
@@ -81,9 +81,9 @@ describe('InterviewReportPage', () => {
     vi.mocked(interviewApi.getResume).mockResolvedValue(resume);
     renderPage();
 
-    expect(await screen.findByText('Currículo x desempenho na entrevista')).toBeInTheDocument();
+    expect(await screen.findByText('Recurriculum x performance in the interview')).toBeInTheDocument();
     // currículo dizia SENIOR, entrevista mostrou PLENO -> abaixo
-    expect(screen.getByText('Desempenho abaixo do que o currículo sugeria')).toBeInTheDocument();
+    expect(screen.getByText('Performance below what the curriculum suggested')).toBeInTheDocument();
   });
 
   it('"Compartilhar relatório" gera o link e passa a exibi-lo', async () => {
@@ -92,12 +92,12 @@ describe('InterviewReportPage', () => {
     vi.mocked(interviewApi.share).mockResolvedValue({ shareToken: 'abc123' });
     renderPage();
 
-    await user.click(await screen.findByRole('button', { name: 'Compartilhar relatório' }));
+    await user.click(await screen.findByRole('button', { name: 'Share report' }));
 
     await waitFor(() => {
       expect(screen.getByDisplayValue(/\/relatorio-publico\/abc123$/)).toBeInTheDocument();
     });
-    expect(screen.getByRole('button', { name: 'Parar de compartilhar' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Stop sharing' })).toBeInTheDocument();
   });
 
   it('erro ao carregar o relatório mostra a mensagem e um link de volta', async () => {
@@ -105,6 +105,6 @@ describe('InterviewReportPage', () => {
     renderPage();
 
     expect(await screen.findByText('Falha ao gerar relatório')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Voltar' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Back' })).toBeInTheDocument();
   });
 });

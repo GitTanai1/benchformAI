@@ -18,7 +18,7 @@ export function CompanySettingsPage() {
   const { company, carregando, semEmpresa, erro, recarregar, setCompany } = useCompany();
   const [salvo, setSalvo] = useState(false);
 
-  if (carregando) return <div className="conta-page"><Carregando texto="Carregando..." /></div>;
+  if (carregando) return <div className="conta-page"><Carregando texto="Loading..." /></div>;
   if (semEmpresa) return <Navigate to="/" replace />;
   if (erro) return <div className="conta-page"><ErroCarga mensagem={erro} onTentar={recarregar} /></div>;
   if (!company) return null;
@@ -28,7 +28,7 @@ export function CompanySettingsPage() {
   return (
     <div className="conta-page">
       <div>
-        <p className="painel-sobretitulo">Configurações da empresa</p>
+        <p className="painel-sobretitulo">Company Settings</p>
         <h1>{company.nome}</h1>
       </div>
 
@@ -39,14 +39,14 @@ export function CompanySettingsPage() {
         ) : (
           <div className="logo-upload">
             <LogoEmpresa logoId={company.logoId} nome={company.nome} tamanho="grande" />
-            <p className="painel-texto">Só administradores trocam a logo.</p>
+            <p className="painel-texto">Only administrators change the logo.</p>
           </div>
         )}
       </section>
 
       <section className="conta-secao">
-        <h2>Cor da marca</h2>
-        {!ehAdmin && <p className="painel-texto">Só administradores trocam a cor da marca.</p>}
+        <h2>Brand color</h2>
+        {!ehAdmin && <p className="painel-texto">Only administrators change the color of the brand.</p>}
         <CorMarcaForm
           company={company}
           somenteLeitura={!ehAdmin}
@@ -55,17 +55,17 @@ export function CompanySettingsPage() {
       </section>
 
       <section className="conta-secao">
-        <h2>Dados da empresa</h2>
+        <h2>Company details</h2>
         {!ehAdmin && (
-          <p className="painel-texto">Só administradores editam os dados da empresa.</p>
+          <p className="painel-texto">Only administrators edit the company's data.</p>
         )}
-        {salvo && <p className="aviso-sucesso" role="status">Dados da empresa atualizados.</p>}
+        {salvo && <p className="aviso-sucesso" role="status">Company data updated.</p>}
         <CompanyForm
           nomeInicial={company.nome}
           cnpjInicial={company.cnpj}
           descricaoInicial={company.descricao}
           comDescricao
-          rotuloBotao="Salvar alterações"
+          rotuloBotao="Save changes"
           somenteLeitura={!ehAdmin}
           onSalvar={async (nome, cnpj, descricao) => {
             setSalvo(false);
@@ -76,11 +76,11 @@ export function CompanySettingsPage() {
       </section>
 
       <section className="conta-secao">
-        <h2>Perfil público</h2>
+        <h2>Public profile</h2>
         <p className="painel-texto">
           {ehAdmin
-            ? 'Os candidatos veem estes dados no convite do teste, junto com o texto "Sobre a empresa".'
-            : 'Só administradores editam o perfil público.'}
+            ? 'The candidates see this data in the invitation of the test, along with the text "About the company".'
+            : 'Only administrators edit the public profile.'}
         </p>
         <PerfilEmpresaForm
           inicial={company.perfil}
@@ -90,10 +90,10 @@ export function CompanySettingsPage() {
       </section>
 
       <section className="conta-secao">
-        <h2>Resumo</h2>
+        <h2>Summary</h2>
         <dl className="conta-detalhes">
-          <div><dt>Membros na equipe</dt><dd>{company.totalMembros}</dd></div>
-          <div><dt>Criada em</dt><dd>{formatarData(company.criadoEm)}</dd></div>
+          <div><dt>Members of the team</dt><dd>{company.totalMembros}</dd></div>
+          <div><dt>Created on</dt><dd>{formatarData(company.criadoEm)}</dd></div>
         </dl>
       </section>
     </div>

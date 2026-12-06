@@ -17,7 +17,7 @@ describe('ErrorBoundary', () => {
 
   it('mostra o fallback quando um filho lança na renderização', () => {
     render(<ErrorBoundary><Explode /></ErrorBoundary>);
-    expect(screen.getByRole('heading', { name: 'Algo deu errado' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Recarregar' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Something went wrong' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Reload' })).toBeInTheDocument();
   });
 });

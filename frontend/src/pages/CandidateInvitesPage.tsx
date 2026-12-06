@@ -33,10 +33,10 @@ function ordemEmAberto(a: CandidateAssessmentInvite, b: CandidateAssessmentInvit
 
 function motivoVencido(c: CandidateAssessmentInvite) {
   if (c.status === 'CANCELADO') {
-    return c.canceladoEm ? `Cancelado pela empresa em ${formatarData(c.canceladoEm)}` : 'Cancelado pela empresa';
+    return c.canceladoEm ? `Canceled by the company on ${formatarData(c.canceladoEm)}` : 'Cancelled by the company';
   }
-  if (new Date(c.expiraEm).getTime() <= Date.now()) return `Venceu em ${formatarData(c.expiraEm)}`;
-  return 'A empresa encerrou este teste';
+  if (new Date(c.expiraEm).getTime() <= Date.now()) return `Expired on ${formatarData(c.expiraEm)}`;
+  return 'The company closed this test';
 }
 
 function Progresso({ convite }: { convite: CandidateAssessmentInvite }) {
@@ -48,9 +48,9 @@ function Progresso({ convite }: { convite: CandidateAssessmentInvite }) {
         <span className="historico-progress-fill" style={{ width: `${Math.min(100, (respondidas / total) * 100)}%` }} />
       </span>
       <span className="historico-progresso">
-        {respondidas} de {total} respondidas
-        {convite.iniciadoEm && ` · começado em ${formatarData(convite.iniciadoEm)}`}
-        {' · '}sem prazo para terminar
+        {respondidas} of {total} answered
+        {convite.iniciadoEm && ` · started on ${formatarData(convite.iniciadoEm)}`}
+        {' · '}no deadline to finish
       </span>
     </div>
   );
@@ -71,7 +71,7 @@ export function CandidateInvitesPage() {
     setErro(null);
     interviewApi.assessmentInvites()
       .then(setConvites)
-      .catch(err => setErro(err instanceof Error ? err.message : 'Erro ao carregar os convites'));
+      .catch(err => setErro(err instanceof Error ? err.message : 'Error loading invitations'));
   }, [tentativa]);
 
   async function comecar(convite: CandidateAssessmentInvite) {
@@ -81,7 +81,7 @@ export function CandidateInvitesPage() {
       const interview = await interviewApi.acceptAssessmentInvite(convite.inviteId);
       navigate(`/interview/${interview.id}`);
     } catch (err) {
-      setErro(err instanceof Error ? err.message : 'Não foi possível começar o teste');
+      setErro(err instanceof Error ? err.message : 'Unable to start test');
       setComecandoId(null);
     }
   }
@@ -92,25 +92,25 @@ export function CandidateInvitesPage() {
 
   function acao(convite: CandidateAssessmentInvite) {
     if (conviteVencido(convite)) {
-      return <span className="historico-status status-abandonada">{convite.status === 'CANCELADO' ? 'Cancelado' : 'Vencido'}</span>;
+      return <span className="historico-status status-abandonada">{convite.status === 'CANCELADO' ? 'Canceled' : 'Expired'}</span>;
     }
     if (!convite.interviewId) {
       return (
         <button type="button" onClick={() => comecar(convite)} disabled={comecandoId !== null}>
-          {comecandoId === convite.inviteId ? 'Preparando...' : 'Começar teste'}
+          {comecandoId === convite.inviteId ? 'Preparando...' : 'Start assessment'}
         </button>
       );
     }
     if (convite.interviewStatus === 'EM_ANDAMENTO') {
       return (
         <button type="button" onClick={() => navigate(`/interview/${convite.interviewId}`)}>
-          Continuar teste
+          Resume assessment
         </button>
       );
     }
     return (
       <span className={`historico-status status-${(convite.interviewStatus ?? 'finalizada').toLowerCase()}`}>
-        {convite.interviewStatus === 'ABANDONADA' ? 'Encerrado' : 'Enviado à empresa'}
+        {convite.interviewStatus === 'ABANDONADA' ? 'Ended' : 'Submitted to the company'}
       </span>
     );
   }
@@ -120,7 +120,7 @@ export function CandidateInvitesPage() {
     if (conviteVencido(convite)) {
       return (
         <p className="convite-situacao">
-          {motivoVencido(convite)}. Se ainda quiser fazer o teste, peça um novo convite para a empresa.
+          {motivoVencido(convite)}If you still want to take the test, ask for a new invitation to the company.
         </p>
       );
     }
@@ -128,18 +128,18 @@ export function CandidateInvitesPage() {
       const curto = prazoCurto(convite.expiraEm);
       return (
         <p className={curto ? 'convite-situacao convite-prazo-curto' : 'convite-situacao'}>
-          Prazo para começar: <strong>{prazoLabel(convite.expiraEm)}</strong>
+          Start by: <strong>{prazoLabel(convite.expiraEm)}</strong>
         </p>
       );
     }
     if (convite.interviewStatus === 'EM_ANDAMENTO') return <Progresso convite={convite} />;
     const respondidas = convite.perguntasRespondidas;
-    const quando = convite.enviadoEm ? ` em ${formatarData(convite.enviadoEm)}` : '';
+    const quando = convite.enviadoEm ? ` on ${formatarData(convite.enviadoEm)}` : '';
     return (
       <p className="convite-situacao">
         {convite.interviewStatus === 'ABANDONADA'
-          ? `Você encerrou o teste${quando}${respondidas != null ? `, com ${respondidas} de ${convite.totalPerguntas} respondidas` : ''}. A empresa recebeu o que foi respondido.`
-          : `Enviado à empresa${quando}. A avaliação fica com ela; se houver próximos passos, é ela quem entra em contato.`}
+          ? `You ended the assessment${quando}${respondidas != null ? `, with ${respondidas} of ${convite.totalPerguntas} answered` : ''}. The company received your submitted answers.`
+          : `Submitted to the company${quando}. The company will review your answers and contact you if there are next steps.`}
       </p>
     );
   }
@@ -153,7 +153,7 @@ export function CandidateInvitesPage() {
             <span className="teste-empresa-nome">{convite.nomeEmpresa}</span>
             <span className="convite-card-titulo">{convite.titulo}</span>
             <span className="historico-progresso">
-              {convite.stack} · {nivelLabel[convite.nivel] ?? convite.nivel} · {convite.totalPerguntas} perguntas · {duracaoEstimada(convite.totalPerguntas)}
+              {convite.stack} · {nivelLabel[convite.nivel] ?? convite.nivel} · {convite.totalPerguntas} questions · {duracaoEstimada(convite.totalPerguntas)}
             </span>
           </div>
           {acao(convite)}
@@ -167,46 +167,44 @@ export function CandidateInvitesPage() {
   return (
     <div className="equipe-page">
       <header className="equipe-cabecalho">
-        <p className="painel-sobretitulo">Testes de empresas</p>
-        <h1>Convites</h1>
+        <p className="painel-sobretitulo">Company assessments</p>
+        <h1>Invitations</h1>
         <p className="painel-texto">
-          Entrevistas com a IA que empresas pediram para você fazer. As respostas vão para a
-          empresa, que vê a avaliação, e cada teste só pode ser feito uma vez.
+          Interviews with the AI that companies have asked you to do. The answers go to the company, which sees the evaluation, and each test can only be done once.
         </p>
         {convites !== null && convites.length > 0 && <ComoFuncionaTeste />}
       </header>
 
       {erro && convites !== null && <p className="erro" role="alert">{erro}</p>}
       {erro && convites === null && <ErroCarga mensagem={erro} onTentar={() => setTentativa(t => t + 1)} />}
-      {convites === null && !erro && <Carregando texto="Carregando convites..." />}
+      {convites === null && !erro && <Carregando texto="Loading invitations..." />}
 
       {convites?.length === 0 && (
         <section className="painel-card painel-em-breve">
-          <h2>Nenhum convite ainda</h2>
+          <h2>No invitations yet</h2>
           <p className="painel-texto">
-            Quando uma empresa convidar você para um teste, ele aparece aqui. O convite também
-            chega como link, por email ou pela própria empresa.
+            When a company invites you for a test, it appears here. The invitation also arrives as a link, by email or by the company itself.
           </p>
         </section>
       )}
 
       {emAberto.length > 0 && (
         <section className="convites-secao">
-          <h2>Para fazer ({emAberto.length})</h2>
+          <h2>To do ({emAberto.length})</h2>
           <ul className="lista-convites">{emAberto.map(cartao)}</ul>
         </section>
       )}
 
       {feitos.length > 0 && (
         <section className="convites-secao">
-          <h2>Já feitos ({feitos.length})</h2>
+          <h2>Already done ({feitos.length})</h2>
           <ul className="lista-convites">{feitos.map(cartao)}</ul>
         </section>
       )}
 
       {vencidos.length > 0 && (
         <details className="convites-secao convites-vencidos">
-          <summary><h2>Vencidos ({vencidos.length})</h2></summary>
+          <summary><h2>Expired ({vencidos.length})</h2></summary>
           <ul className="lista-convites">{vencidos.map(cartao)}</ul>
         </details>
       )}

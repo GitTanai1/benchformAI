@@ -32,7 +32,7 @@ export function CorMarcaForm({ company, somenteLeitura, onSalvar }: {
       setSucesso(ok);
       if (nova === null) setCor(COR_PADRAO);
     } catch (err) {
-      setErro(err instanceof Error ? err.message : 'Não foi possível salvar a cor.');
+      setErro(err instanceof Error ? err.message : 'Could not save color.');
     } finally {
       setSalvando(false);
     }
@@ -44,7 +44,7 @@ export function CorMarcaForm({ company, somenteLeitura, onSalvar }: {
         <span className="cor-marca-amostra" style={{ background: salva }} aria-hidden="true" /> {salva}
       </p>
     ) : (
-      <p className="painel-texto">Nenhuma cor definida.</p>
+      <p className="painel-texto">No color defined.</p>
     );
   }
 
@@ -54,11 +54,11 @@ export function CorMarcaForm({ company, somenteLeitura, onSalvar }: {
     <div className="cor-marca-form">
       <div className="cor-marca-campos">
         <label className="cor-marca-seletor">
-          Escolher cor
+          Choose Color
           <input type="color" value={valida ? normalizada : COR_PADRAO} onChange={e => setCor(e.target.value)} />
         </label>
         <label>
-          Código da cor
+          Colour code
           <input
             type="text"
             value={cor}
@@ -72,34 +72,34 @@ export function CorMarcaForm({ company, somenteLeitura, onSalvar }: {
       </div>
       <p id="cor-marca-dica" className="hint-campo">
         {!valida
-          ? 'Use o formato #RRGGBB, como #0f766e.'
+          ? 'Use the #RRGGBB format, as #0f766e.'
           : ajustada
-            ? `Esta cor é clara demais para texto (contraste de ${contraste(normalizada, '#ffffff').toFixed(1)}:1). Nos textos ela aparece escurecida, como na prévia.`
-            : 'Ela vira a cor do modo empresa para toda a equipe e aparece para o candidato no convite, na lista de convites e durante o teste.'}
+            ? `This color is too light for text (contrast of ${contraste(normalizada, '#ffffff').toFixed(1)}:1). The preview shows the darker shade used for text.`
+            : 'It turns the color of the company mode for the entire team and appears for the candidate in the invitation, the list of invitations and during the test.'}
       </p>
 
-      <div className="cor-marca-previa" aria-label="Prévia do banner do teste">
+      <div className="cor-marca-previa" aria-label="Test banner preview">
         <div className={previa.className} style={previa.style}>
           <span className="teste-empresa-banner-rotulo">
             <LogoEmpresa logoId={company.logoId} nome={company.nome} tamanho="pequena" />
-            Teste de {company.nome}
+            Assessment {company.nome}
           </span>
-          <strong>Prévia do banner</strong>
-          <p>É assim que o candidato vê o teste da sua empresa.</p>
+          <strong>Banner preview</strong>
+          <p>That's how the candidate sees his company's test.</p>
         </div>
       </div>
 
       <div className="logo-upload-botoes">
         <button
           type="button"
-          onClick={() => void salvar(normalizada, 'Cor da marca salva.')}
+          onClick={() => void salvar(normalizada, 'Brand color saved.')}
           disabled={salvando || !valida || normalizada === salva}
         >
-          {salvando ? 'Salvando...' : 'Salvar cor'}
+          {salvando ? 'Saving...' : 'Save Color'}
         </button>
         {salva && (
-          <button type="button" className="botao-secundario" onClick={() => void salvar(null, 'Cor da marca removida.')} disabled={salvando}>
-            Remover cor
+          <button type="button" className="botao-secundario" onClick={() => void salvar(null, 'Brand color removed.')} disabled={salvando}>
+            Remove color
           </button>
         )}
       </div>

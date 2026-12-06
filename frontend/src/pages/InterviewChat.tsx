@@ -113,15 +113,15 @@ export function InterviewChat({
           {vozSuportada() && !confirmandoSaida && (
             <label className="ler-em-voz">
               <input type="checkbox" checked={lerEmVoz} onChange={e => alternarLeitura(e.target.checked)} />
-              Ler as perguntas em voz alta
+              Read the questions aloud
             </label>
           )}
           {confirmandoSaida ? (
             <div className="confirmar-saida">
               <span>
                 {testeEmpresa
-                  ? 'Sair agora encerra o teste: a empresa recebe só o que você já respondeu, e testes de empresa não podem ser retomados nem refeitos.'
-                  : 'Sair agora abandona a entrevista: seu progresso não entra em nenhum relatório e não dá pra retomar depois. Se começar de novo, as perguntas serão outras.'}
+                  ? 'Leaving now ends the test: the company receives only what you have already answered, and assessments cannot be resumed or retaken.'
+                  : 'Leaving now leaves the interview: your progress does not enter into any reports and you cannot resume it later. If you start again, the questions will be others.'}
               </span>
               <div className="confirmar-saida-botoes">
                 <button
@@ -130,16 +130,16 @@ export function InterviewChat({
                   onClick={() => setConfirmandoSaida(false)}
                   disabled={saindo}
                 >
-                  Cancelar
+                  Cancel
                 </button>
                 <button type="button" className="botao-perigo" onClick={confirmarSaida} disabled={saindo}>
-                  {saindo ? 'Saindo...' : testeEmpresa ? 'Sim, encerrar o teste' : 'Sim, sair da entrevista'}
+                  {saindo ? 'Saindo...' : testeEmpresa ? 'Yeah, end the test' : 'Yeah, quit the interview'}
                 </button>
               </div>
             </div>
           ) : (
             <button type="button" className="botao-secundario sair-entrevista" onClick={() => setConfirmandoSaida(true)}>
-              {testeEmpresa ? 'Sair do teste' : 'Sair da entrevista'}
+              {testeEmpresa ? 'Leave assessment' : 'Leave interview'}
             </button>
           )}
         </div>
@@ -148,14 +148,12 @@ export function InterviewChat({
       {testeEmpresa && (
         <div {...propsMarca(interview?.corMarcaEmpresa, 'teste-empresa-banner')}>
           <span className="teste-empresa-banner-rotulo">
-            <LogoEmpresa logoId={interview?.logoEmpresaId} nome={interview?.nomeEmpresa ?? 'empresa'} tamanho="pequena" />
-            Teste de {interview?.nomeEmpresa ?? 'empresa'}
+            <LogoEmpresa logoId={interview?.logoEmpresaId} nome={interview?.nomeEmpresa ?? 'company'} tamanho="pequena" />
+            Assessment by {interview?.nomeEmpresa ?? 'company'}
           </span>
           {interview?.tituloTeste && <strong>{interview.tituloTeste}</strong>}
           <p>
-            Suas respostas vão direto para a empresa. Neste teste você não vê nota nem
-            avaliação, e ele não pode ser refeito. Colar texto está desativado, e a empresa
-            vê quantas vezes você saiu desta aba durante cada resposta.
+            Your answers go to the company. You will not see scores or feedback and cannot retake the assessment. Pasting is disabled. The company can see how often you leave this tab while answering.
           </p>
         </div>
       )}
@@ -163,7 +161,7 @@ export function InterviewChat({
       {resumeAnalysis && (
         <div className="resume-banner">
           <div className="resume-banner-header">
-            <span>Leitura do currículo</span>
+            <span>Résumé reading</span>
             <span className="nivel-percebido-curriculo">
               {nivelPercebidoLabel[resumeAnalysis.nivelPercebidoCurriculo]}
             </span>
@@ -171,7 +169,7 @@ export function InterviewChat({
           <p>{resumeAnalysis.resumo}</p>
           {resumeAnalysis.aderenciaVagaPercentual !== null && (
             <p className="resume-banner-aderencia">
-              Aderência à vaga: <strong>{resumeAnalysis.aderenciaVagaPercentual}%</strong>
+              Job fit: <strong>{resumeAnalysis.aderenciaVagaPercentual}%</strong>
             </p>
           )}
         </div>
@@ -199,7 +197,7 @@ export function InterviewChat({
         )}
         {status === 'error' && (
           <div className="error-banner" role="alert">
-            {errorMessage} — <button onClick={retry}>Tentar novamente</button>
+            {errorMessage} — <button onClick={retry}>Try again</button>
           </div>
         )}
         <div ref={fimDaConversa} aria-hidden="true" />
@@ -208,14 +206,13 @@ export function InterviewChat({
       {status === 'finished' && testeEmpresa ? (
         <div className="teste-concluido" role="status">
           <p>
-            <strong>Teste concluído.</strong> Suas respostas foram enviadas
-            para {interview?.nomeEmpresa ?? 'a empresa'}, que vai entrar em contato com o resultado.
+            <strong>Assessment complete.</strong> Your answers were sent to {interview?.nomeEmpresa ?? 'the company'}, which will contact you if there are next steps.
           </p>
-          <button className="ver-relatorio" onClick={onExit}>Voltar ao início</button>
+          <button className="ver-relatorio" onClick={onExit}>Back to home</button>
         </div>
       ) : status === 'finished' ? (
         <button className="ver-relatorio" onClick={onFinished}>
-          Ver relatório completo
+          See full report
         </button>
       ) : (
         <AnswerInput

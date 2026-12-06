@@ -43,10 +43,10 @@ public class MetaTreinoService {
     public MetaTreino salvar(User user, MetaTreinoRequest request) {
         LocalDate hoje = LocalDate.now(clock.withZone(FUSO));
         if (request.dataAlvo().isBefore(hoje)) {
-            throw new MetaRuleException("dataAlvo: escolha hoje ou uma data futura");
+            throw new MetaRuleException("target date: choose today or a future date");
         }
         if (request.dataAlvo().isAfter(hoje.plusYears(1))) {
-            throw new MetaRuleException("dataAlvo: no máximo 1 ano a partir de hoje");
+            throw new MetaRuleException("target date: not more than 1 year from today");
         }
         MetaTreino meta = repository.findById(user.getId()).orElseGet(() -> {
             MetaTreino nova = new MetaTreino();

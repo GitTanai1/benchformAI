@@ -41,35 +41,35 @@ describe('PublicReportPage', () => {
     );
     renderPage();
 
-    expect(screen.getByText('Carregando relatório...')).toBeInTheDocument();
+    expect(screen.getByText('Loading report...')).toBeInTheDocument();
 
     resolver(report);
-    await screen.findByText('Aprovado com ressalvas');
+    await screen.findByText('Recommended with reservations');
   });
 
   it('renderiza o relatório: recomendação traduzida, nota, resumo, pontos fortes e fracos', async () => {
     renderPage();
 
-    expect(await screen.findByText('Aprovado com ressalvas')).toBeInTheDocument();
+    expect(await screen.findByText('Recommended with reservations')).toBeInTheDocument();
     expect(screen.getByText('7')).toBeInTheDocument();
     expect(screen.getByText('Desempenho sólido em fundamentos.')).toBeInTheDocument();
     expect(screen.getByText('Boa base de OO')).toBeInTheDocument();
     expect(screen.getByText('Pouca prática com concorrência')).toBeInTheDocument();
-    expect(screen.getByText(/Nível percebido: Pleno/)).toBeInTheDocument();
+    expect(screen.getByText(/Perceived level: Mid-level/)).toBeInTheDocument();
   });
 
   it('busca o relatório pelo token da URL', async () => {
     renderPage();
 
-    await screen.findByText('Aprovado com ressalvas');
+    await screen.findByText('Recommended with reservations');
     expect(interviewApi.getPublicReport).toHaveBeenCalledWith('tok123');
   });
 
   it('em caso de erro mostra a mensagem e um link pra home', async () => {
-    vi.mocked(interviewApi.getPublicReport).mockRejectedValue(new Error('Link inválido ou expirado'));
+    vi.mocked(interviewApi.getPublicReport).mockRejectedValue(new Error('Link invalid or expired'));
     renderPage();
 
-    expect(await screen.findByText('Link inválido ou expirado')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Ir para o Entrevix' })).toBeInTheDocument();
+    expect(await screen.findByText('Link invalid or expired')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Go to BenchForm AI' })).toBeInTheDocument();
   });
 });

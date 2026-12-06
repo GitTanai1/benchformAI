@@ -5,6 +5,6 @@ package com.guilherme.entrevistaia.exception;
 // depende do tipo da conta: o recrutador não informa CPF. Vira HTTP 400.
 public class CpfRequiredException extends AppException {
     public CpfRequiredException() {
-        super("VALIDATION_ERROR", "cpf: obrigatório para conta de candidato", null);
+        super("VALIDATION_ERROR", "cpf: Compulsory for candidate account", null);
     }
 }

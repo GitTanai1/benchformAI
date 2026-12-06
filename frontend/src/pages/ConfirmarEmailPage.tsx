@@ -14,7 +14,7 @@ export function ConfirmarEmailPage() {
   const token = searchParams.get('token') ?? '';
   const { isAuthenticated, setEmailConfirmado } = useAuth();
   const [estado, setEstado] = useState<Estado>(token ? 'confirmando' : 'erro');
-  const [erro, setErro] = useState<string | null>(token ? null : 'Link inválido: falta o código de confirmação.');
+  const [erro, setErro] = useState<string | null>(token ? null : 'Invalid link: missing confirmation code.');
   // O StrictMode roda o efeito duas vezes; a segunda chamada daria "link já
   // usado" logo depois de confirmar.
   const enviado = useRef(false);
@@ -25,7 +25,7 @@ export function ConfirmarEmailPage() {
     authApi.confirmEmail(token)
       .then(() => setEstado('confirmado'))
       .catch(err => {
-        setErro(err instanceof Error ? err.message : 'Não foi possível confirmar o email.');
+        setErro(err instanceof Error ? err.message : 'Unable to confirm email.');
         setEstado('erro');
       });
   }, [token]);
@@ -42,13 +42,13 @@ export function ConfirmarEmailPage() {
   return (
     <div className="auth-page">
       <div className="auth-form">
-        <h1>Confirmação de email</h1>
-        {estado === 'confirmando' && <Carregando texto="Confirmando seu email..." />}
+        <h1>Email verification</h1>
+        {estado === 'confirmando' && <Carregando texto="Confirming your email..." />}
         {estado === 'confirmado' && (
           <>
-            <p className="aviso-sucesso" role="status">Email confirmado. Agora você pode usar o Entrevix por completo.</p>
+            <p className="aviso-sucesso" role="status">Email verified. You can now use all BenchForm AI features.</p>
             <p className="auth-switch">
-              {isAuthenticated ? <Link to="/">Ir para o início</Link> : <Link to="/login">Entrar</Link>}
+              {isAuthenticated ? <Link to="/">Go to home</Link> : <Link to="/login">Sign in</Link>}
             </p>
           </>
         )}
@@ -57,11 +57,11 @@ export function ConfirmarEmailPage() {
             <p className="erro" role="alert">{erro}</p>
             <p className="auth-intro">
               {isAuthenticated
-                ? 'Use "Reenviar email" no aviso do topo para receber um link novo.'
-                : 'Entre na sua conta e use "Reenviar email" no aviso do topo para receber um link novo.'}
+                ? 'Use "Resend email" in the top warning to receive a new link.'
+                : 'Sign in to your account and use "Resend email" in the top warning to receive a new link.'}
             </p>
             <p className="auth-switch">
-              {isAuthenticated ? <Link to="/">Ir para o início</Link> : <Link to="/login">Entrar</Link>}
+              {isAuthenticated ? <Link to="/">Go to home</Link> : <Link to="/login">Sign in</Link>}
             </p>
           </>
         )}

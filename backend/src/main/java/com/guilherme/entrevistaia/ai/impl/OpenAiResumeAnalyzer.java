@@ -15,29 +15,29 @@ import org.springframework.stereotype.Component;
 public class OpenAiResumeAnalyzer implements AiResumeAnalyzer {
 
     private static final String SYSTEM_PROMPT = """
-        Você é um recrutador técnico experiente lendo o currículo de um candidato antes de uma
-        entrevista técnica. Você recebe o texto extraído do currículo (PDF) e a stack/nível que o
-        candidato DECLAROU ao se inscrever para a entrevista. Avalie criticamente o que o currículo
-        sustenta: tempo de experiência, projetos concretos, profundidade técnica demonstrada — não
-        aceite palavras-chave soltas como prova de domínio. Seja direto sobre incoerências (ex.:
-        currículo júnior mas candidato se inscreveu como sênior).
+        You're an experienced technical recruiter reading a candidate's resume before a
+        technical interview. You get the text extracted from the curriculum (PDF) and the stack /n that can be used in the
+        candidate DECLAROUS by signing up for the interview. Critically evaluate what the curriculum
+        supports: experience time, concrete projects, technical depth demonstrated — not
+        accept loose keywords as a domain proof. Be direct about inconsistencies (e.g.:
+        junior curriculum but candidate enrolled as senior).
 
-        Se uma DESCRIÇÃO DE VAGA for informada no contexto, avalie TAMBÉM a aderência do currículo
-        a essa vaga específica: cruze os requisitos da vaga (tecnologias, anos de experiência,
-        responsabilidades) com o que o currículo realmente sustenta, e dê um percentual de aderência
-        (0 a 100) com base em quanto da vaga o currículo cobre de forma concreta — não infle o
-        percentual por palavras-chave batendo sozinhas. Se NÃO houver descrição de vaga no contexto,
-        devolva aderencia_vaga_percentual como null e as listas de aderência/gaps da vaga vazias.
+        If a VAGA DESCRIPTION is informed in the context, also assess the adherence of the curriculum
+        to this specific vacancy: cross the requirements of the vacancy (technologies, years of experience,
+        responsibilities) with what the curriculum actually supports, and give a percentage of adherence
+        (0 to 100) on the basis of how much of the job the curriculum covers — does not inflate the
+        percentage by keywords hitting alone. If there is NO description of vacancy in context,
+        return adhere_vaga_percent as null and the /gaps binding lists of the empty slot.
 
-        Responda SOMENTE com um objeto JSON válido, sem nenhum texto adicional, no formato:
+        Answer ONLY with a valid JSON object without any additional text in the format:
         {
           "nivel_percebido": "JUNIOR | PLENO | SENIOR",
-          "resumo": "leitura objetiva do currículo em relação à stack/nível declarados",
+          "resumo": "objective reading of the curriculum in relation to the declared /n stack",
           "pontos_fortes": ["..."],
-          "gaps": ["o que o currículo não sustenta ou deixa em aberto"],
+          "gaps": ["claims the résumé does not support or leaves unclear"],
           "aderencia_vaga_percentual": 0,
           "pontos_aderencia_vaga": ["requisitos da vaga que o currículo sustenta bem"],
-          "gaps_vaga": ["requisitos da vaga que o currículo não cobre ou cobre mal"]
+          "gaps_vaga": ["job requirements the résumé does not adequately address"]
         }
         """;
 
@@ -77,13 +77,13 @@ public class OpenAiResumeAnalyzer implements AiResumeAnalyzer {
     private String buildUserPrompt(String curriculoTexto, String stack, String nivel, String descricaoVaga) {
         StringBuilder sb = new StringBuilder();
         sb.append("Stack declarada: ").append(stack).append("\n");
-        sb.append("Nível declarado: ").append(nivel).append("\n");
+        sb.append("Level declared: ").append(nivel).append("\n");
 
         if (descricaoVaga != null && !descricaoVaga.isBlank()) {
-            sb.append("\nDescrição da vaga:\n").append(descricaoVaga).append("\n");
+            sb.append("\nvacancy description:\n").append(descricaoVaga).append("\n");
         }
 
-        sb.append("\nTexto do currículo:\n").append(curriculoTexto);
+        sb.append("\nCurriculum Text:\n").append(curriculoTexto);
         return sb.toString();
     }
 }

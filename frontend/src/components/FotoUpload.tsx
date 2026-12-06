@@ -34,26 +34,26 @@ export function FotoUpload({ conta, onAtualizada }: {
     e.target.value = '';
     if (!arquivo) return;
     void executar(async () => accountApi.uploadFoto(await prepararImagem(arquivo)),
-      'Foto atualizada.', 'Não foi possível enviar a foto.');
+      'Up-to-date photo.', 'Unable to upload photo.');
   }
 
   return (
     <div className="logo-upload">
       <FotoUsuario fotoId={conta.fotoId} nome={conta.nome} tamanho="grande" />
       <div className="logo-upload-acoes">
-        <p className="hint-campo">PNG, JPEG ou WebP. Ela aparece para a sua equipe, na tela Equipe.</p>
+        <p className="hint-campo">PNG, JPEG or WebP. It appears to your team on the Team screen.</p>
         <div className="logo-upload-botoes">
           <button type="button" onClick={() => inputRef.current?.click()} disabled={enviando}>
-            {enviando ? 'Enviando...' : conta.fotoId ? 'Trocar foto' : 'Enviar foto'}
+            {enviando ? 'Enviando...' : conta.fotoId ? 'Switch photo' : 'Upload photo'}
           </button>
           {conta.fotoId && (
             <button
               type="button"
               className="botao-secundario"
               disabled={enviando}
-              onClick={() => void executar(accountApi.removeFoto, 'Foto removida.', 'Não foi possível remover a foto.')}
+              onClick={() => void executar(accountApi.removeFoto, 'Photo removed.', 'Unable to remove photo.')}
             >
-              Remover foto
+              Remove photo
             </button>
           )}
         </div>
@@ -63,7 +63,7 @@ export function FotoUpload({ conta, onAtualizada }: {
           accept={TIPOS_ACEITOS.join(',')}
           onChange={aoEscolher}
           hidden
-          aria-label="Arquivo da foto"
+          aria-label="Photo file"
           data-testid="foto-arquivo"
         />
         {erro && <p className="erro" role="alert">{erro}</p>}

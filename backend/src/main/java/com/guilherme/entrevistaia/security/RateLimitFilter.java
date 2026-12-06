@@ -75,7 +75,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
                 response.setCharacterEncoding("UTF-8");
                 response.setHeader("Retry-After", "60");
                 response.getWriter().write(
-                    "{\"errorCode\":\"RATE_LIMITED\",\"message\":\"Muitas requisições. Tente de novo em um minuto.\"}");
+                    "{\"errorCode\":\"RATE_LIMITED\",\"message\":\"Too many requests. Try again in a minute.\"}");
                 return;
             }
         }

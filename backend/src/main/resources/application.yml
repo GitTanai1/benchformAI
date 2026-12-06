@@ -107,7 +107,7 @@ app:
     # verificado na conta; no SMTP, alguns provedores exigem que bata com o
     # usuário autenticado.
     from: ${MAIL_FROM:no-reply@entrevista-ia.local}
-    from-name: ${MAIL_FROM_NAME:Entrevix}
+    from-name: ${MAIL_FROM_NAME:BenchForm AI}
   password-reset:
     # Validade do token de recuperação, em minutos.
     ttl-minutes: ${PASSWORD_RESET_TTL_MINUTES:30}

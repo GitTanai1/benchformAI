@@ -25,12 +25,12 @@ export function ConviteDescricoes({ convite, abertos = false }: { convite: Candi
     <div className="convite-descricoes">
       {sobreEmpresa && (
         <details open={abertos}>
-          <summary>Sobre a {convite.nomeEmpresa}</summary>
+          <summary>About {convite.nomeEmpresa}</summary>
           {comPerfil && (
             <dl className="perfil-empresa">
-              {perfil.setor && <div><dt>Setor</dt><dd>{perfil.setor}</dd></div>}
-              {perfil.tamanho && <div><dt>Tamanho</dt><dd>{tamanhoEmpresaLabel[perfil.tamanho]}</dd></div>}
-              {perfil.cidade && <div><dt>Cidade</dt><dd>{perfil.cidade}</dd></div>}
+              {perfil.setor && <div><dt>Industry</dt><dd>{perfil.setor}</dd></div>}
+              {perfil.tamanho && <div><dt>Company size</dt><dd>{tamanhoEmpresaLabel[perfil.tamanho]}</dd></div>}
+              {perfil.cidade && <div><dt>City</dt><dd>{perfil.cidade}</dd></div>}
               {perfil.site && (
                 <div>
                   <dt>Site</dt>
@@ -48,7 +48,7 @@ export function ConviteDescricoes({ convite, abertos = false }: { convite: Candi
       )}
       {convite.descricaoVaga && (
         <details open={abertos}>
-          <summary>Descrição da vaga</summary>
+          <summary>Job description</summary>
           <p>{convite.descricaoVaga}</p>
         </details>
       )}

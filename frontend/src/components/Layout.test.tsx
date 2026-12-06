@@ -29,59 +29,59 @@ describe('Layout', () => {
 
   it('mostra o botão "Voltar" fora da home/login', () => {
     renderWithProviders(<Layout><p>página</p></Layout>, { route: '/conta', auth });
-    expect(screen.getByRole('button', { name: 'Voltar' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Back' })).toBeInTheDocument();
   });
 
   it('não mostra "Voltar" na home nem no login', () => {
     const { unmount } = renderWithProviders(<Layout><p>x</p></Layout>, { route: '/' });
-    expect(screen.queryByRole('button', { name: 'Voltar' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Back' })).not.toBeInTheDocument();
     unmount();
     renderWithProviders(<Layout><p>x</p></Layout>, { route: '/login' });
-    expect(screen.queryByRole('button', { name: 'Voltar' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Back' })).not.toBeInTheDocument();
   });
 
   it('deslogado: "Entrar" e "Criar conta" no topo, e a página inicial mais larga', () => {
     const { container } = renderWithProviders(<Layout><p>x</p></Layout>, { route: '/' });
 
-    const acesso = screen.getByRole('navigation', { name: 'Acesso' });
-    expect(acesso).toContainElement(screen.getByRole('link', { name: 'Entrar' }));
-    expect(screen.getByRole('link', { name: 'Criar conta' })).toHaveAttribute('href', '/register');
+    const acesso = screen.getByRole('navigation', { name: 'Access' });
+    expect(acesso).toContainElement(screen.getByRole('link', { name: 'Sign in' }));
+    expect(screen.getByRole('link', { name: 'Create account' })).toHaveAttribute('href', '/register');
     expect(container.querySelector('.app-shell')).toHaveClass('pagina-inicial');
   });
 
   it('deslogado no login ou no cadastro: link para a página inicial no lugar do "Voltar"', () => {
     for (const route of ['/login', '/register']) {
       const { unmount } = renderWithProviders(<Layout><p>x</p></Layout>, { route });
-      expect(screen.getByRole('link', { name: 'Página inicial' })).toHaveAttribute('href', '/');
-      expect(screen.queryByRole('button', { name: 'Voltar' })).not.toBeInTheDocument();
+      expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
+      expect(screen.queryByRole('button', { name: 'Back' })).not.toBeInTheDocument();
       unmount();
     }
   });
 
   it('fora do login e do cadastro, não mostra o link "Página inicial"', () => {
     renderWithProviders(<Layout><p>x</p></Layout>, { route: '/conta', auth });
-    expect(screen.queryByRole('link', { name: 'Página inicial' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Home' })).not.toBeInTheDocument();
   });
 
   it('deslogado no login ou no cadastro: sem os atalhos de acesso no topo', () => {
     const { unmount } = renderWithProviders(<Layout><p>x</p></Layout>, { route: '/login' });
-    expect(screen.queryByRole('navigation', { name: 'Acesso' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: 'Access' })).not.toBeInTheDocument();
     unmount();
     renderWithProviders(<Layout><p>x</p></Layout>, { route: '/register' });
-    expect(screen.queryByRole('navigation', { name: 'Acesso' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: 'Access' })).not.toBeInTheDocument();
   });
 
   it('logado: sem os atalhos de acesso nem o layout largo da página inicial', () => {
     const { container } = renderWithProviders(<Layout><p>x</p></Layout>, { route: '/', auth });
 
-    expect(screen.queryByRole('navigation', { name: 'Acesso' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: 'Access' })).not.toBeInTheDocument();
     expect(container.querySelector('.app-shell')).not.toHaveClass('pagina-inicial');
   });
 
   it('deslogado: não mostra o menu de conta nem o link de currículo', () => {
     renderWithProviders(<Layout><p>página</p></Layout>);
     expect(screen.queryByRole('button', { name: 'Guilherme' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'Analisar currículo' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Review résumé' })).not.toBeInTheDocument();
   });
 
   it('logado: mostra o nome, a inicial no avatar e o link "Analisar currículo"', () => {
@@ -89,7 +89,7 @@ describe('Layout', () => {
 
     expect(screen.getByText('Guilherme')).toBeInTheDocument();
     expect(screen.getByText('G')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Analisar currículo' })).toHaveAttribute('href', '/curriculo');
+    expect(screen.getByRole('link', { name: 'Review résumé' })).toHaveAttribute('href', '/curriculo');
   });
 
   it('recrutador: modo empresa com selo, nome da empresa e menu próprio, sem "Analisar currículo"', async () => {
@@ -98,10 +98,10 @@ describe('Layout', () => {
     expect(container.querySelector('.app-shell')).toHaveClass('modo-empresa');
     expect(screen.getByText('Organization workspace')).toBeInTheDocument();
     expect(await screen.findByText('Acme')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Painel' })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('href', '/');
     expect(screen.getByRole('link', { name: 'Reviewers' })).toHaveAttribute('href', '/empresa/equipe');
     expect(screen.getByRole('link', { name: 'Organization' })).toHaveAttribute('href', '/empresa/configuracoes');
-    expect(screen.queryByRole('link', { name: 'Analisar currículo' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Review résumé' })).not.toBeInTheDocument();
   });
 
   it('recrutador: sem cor da marca, fica o verde-petróleo do CSS (nada inline)', async () => {
@@ -127,7 +127,7 @@ describe('Layout', () => {
     const { container } = renderWithProviders(<Layout><p>página</p></Layout>, { auth });
 
     expect(container.querySelector('.app-shell')).not.toHaveClass('modo-empresa');
-    expect(screen.queryByText('Modo empresa')).not.toBeInTheDocument();
+    expect(screen.queryByText('Business mode')).not.toBeInTheDocument();
   });
 
   it('recrutador: o menu de conta separa as configurações pessoais das da empresa', async () => {
@@ -136,9 +136,9 @@ describe('Layout', () => {
 
     await user.click(screen.getByRole('button', { name: /Guilherme/ }));
 
-    expect(screen.getByRole('menuitem', { name: 'Minha conta' })).toHaveAttribute('href', '/conta');
-    expect(screen.getByRole('menuitem', { name: 'Configurações pessoais' })).toBeInTheDocument();
-    expect(screen.getByRole('menuitem', { name: 'Configurações da empresa' }))
+    expect(screen.getByRole('menuitem', { name: 'My account' })).toHaveAttribute('href', '/conta');
+    expect(screen.getByRole('menuitem', { name: 'Personal Settings' })).toBeInTheDocument();
+    expect(screen.getByRole('menuitem', { name: 'Company Settings' }))
       .toHaveAttribute('href', '/empresa/configuracoes');
   });
 
@@ -147,13 +147,13 @@ describe('Layout', () => {
     renderWithProviders(<Layout><p>página</p></Layout>, { auth });
 
     // Fechado por padrão.
-    expect(screen.queryByRole('menuitem', { name: 'Sair' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('menuitem', { name: 'Sign out' })).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Guilherme/ }));
 
-    expect(screen.getByRole('menuitem', { name: 'Detalhes da conta' })).toHaveAttribute('href', '/conta');
-    expect(screen.getByRole('menuitem', { name: 'Configurações' })).toHaveAttribute('href', '/conta?tab=config');
-    expect(screen.getByRole('menuitem', { name: 'Sair' })).toBeInTheDocument();
+    expect(screen.getByRole('menuitem', { name: 'Account details' })).toHaveAttribute('href', '/conta');
+    expect(screen.getByRole('menuitem', { name: 'Settings' })).toHaveAttribute('href', '/conta?tab=config');
+    expect(screen.getByRole('menuitem', { name: 'Sign out' })).toBeInTheDocument();
   });
 
   it('clicar em "Sair" desloga (limpa o localStorage e fecha o menu)', async () => {
@@ -161,7 +161,7 @@ describe('Layout', () => {
     renderWithProviders(<Layout><p>página</p></Layout>, { auth });
 
     await user.click(screen.getByRole('button', { name: /Guilherme/ }));
-    await user.click(screen.getByRole('menuitem', { name: 'Sair' }));
+    await user.click(screen.getByRole('menuitem', { name: 'Sign out' }));
 
     expect(localStorage.getItem('token')).toBeNull();
     expect(screen.queryByRole('button', { name: /Guilherme/ })).not.toBeInTheDocument();
@@ -184,7 +184,7 @@ describe('Layout', () => {
     );
 
     await userEvent.click(screen.getByRole('button', { name: /Guilherme/ }));
-    await userEvent.click(screen.getByRole('menuitem', { name: 'Sair' }));
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Sign out' }));
 
     expect(await screen.findByText('em /login')).toBeInTheDocument();
     expect(lerRascunho('teste:novo')).toBeNull();
@@ -193,20 +193,20 @@ describe('Layout', () => {
   describe('botão de ajuda', () => {
     it('aparece para quem está logado', () => {
       renderWithProviders(<Layout><p>x</p></Layout>, { route: '/', auth });
-      expect(screen.getByRole('button', { name: 'Ajuda' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Help' })).toBeInTheDocument();
     });
 
     it('não aparece sem login', () => {
       renderWithProviders(<Layout><p>x</p></Layout>, { route: '/login' });
-      expect(screen.queryByRole('button', { name: 'Ajuda' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Help' })).not.toBeInTheDocument();
     });
 
     it('some durante a entrevista, mas volta no relatório', () => {
       const { unmount } = renderWithProviders(<Layout><p>x</p></Layout>, { route: '/interview/abc', auth });
-      expect(screen.queryByRole('button', { name: 'Ajuda' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Help' })).not.toBeInTheDocument();
       unmount();
       renderWithProviders(<Layout><p>x</p></Layout>, { route: '/interview/abc/report', auth });
-      expect(screen.getByRole('button', { name: 'Ajuda' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Help' })).toBeInTheDocument();
     });
 
     it('a conversa é apagada ao sair da conta', async () => {
@@ -215,7 +215,7 @@ describe('Layout', () => {
       renderWithProviders(<Layout><p>x</p></Layout>, { route: '/', auth });
 
       await user.click(screen.getByRole('button', { name: 'Guilherme' }));
-      await user.click(screen.getByRole('menuitem', { name: 'Sair' }));
+      await user.click(screen.getByRole('menuitem', { name: 'Sign out' }));
 
       expect(lerRascunho('ajuda-chat')).toBeNull();
     });

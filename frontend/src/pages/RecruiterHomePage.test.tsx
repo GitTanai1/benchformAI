@@ -40,8 +40,8 @@ describe('RecruiterHomePage', () => {
     ]);
     render();
 
-    expect(await screen.findByText('1 teste aberto · 3 candidatos concluíram')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Novo teste' })).toHaveAttribute('href', '/empresa/testes/novo');
+    expect(await screen.findByText('1 open test · 3 candidates have concluded')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'New assessment' })).toHaveAttribute('href', '/empresa/testes/novo');
   });
   afterEach(() => localStorage.clear());
 
@@ -49,30 +49,30 @@ describe('RecruiterHomePage', () => {
     render();
 
     expect(await screen.findByRole('heading', { name: 'Acme' })).toBeInTheDocument();
-    expect(screen.getByText(/Olá, Rita/)).toBeInTheDocument();
-    expect(screen.getByText('administrador')).toBeInTheDocument();
-    expect(screen.getByText('membros na equipe')).toBeInTheDocument();
-    expect(await screen.findByText('convites pendentes')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Gerenciar equipe/ })).toHaveAttribute('href', '/empresa/equipe');
+    expect(screen.getByText(/Hello, Rita/)).toBeInTheDocument();
+    expect(screen.getByText('administrator')).toBeInTheDocument();
+    expect(screen.getByText('members of the team')).toBeInTheDocument();
+    expect(await screen.findByText('pending invitations')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Manage team/ })).toHaveAttribute('href', '/empresa/equipe');
   });
 
   it('recrutador comum: os atalhos são de consulta, não de gestão', async () => {
     vi.mocked(companyApi.get).mockResolvedValue({ ...acme, meuPapel: 'RECRUTADOR' });
     render();
 
-    expect(await screen.findByRole('link', { name: /Ver equipe/ })).toBeInTheDocument();
-    expect(screen.queryByText(/Gerenciar equipe/)).not.toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: /See team/ })).toBeInTheDocument();
+    expect(screen.queryByText(/Manage team/)).not.toBeInTheDocument();
   });
 
   it('sem empresa (removido da equipe): oferece criar uma nova', async () => {
     const user = userEvent.setup();
     vi.mocked(companyApi.get).mockRejectedValue(
-      new ApiError('Você não faz parte de nenhuma empresa.', 404, 'COMPANY_NOT_FOUND'));
+      new ApiError('You\'re not part of any company.', 404, 'COMPANY_NOT_FOUND'));
     vi.mocked(companyApi.create).mockResolvedValue({ ...acme, nome: 'Nova Ltda', totalMembros: 1 });
     render();
 
-    expect(await screen.findByText('Você não faz parte de nenhuma empresa')).toBeInTheDocument();
-    await user.type(screen.getByLabelText('Nome da empresa'), 'Nova Ltda');
+    expect(await screen.findByText('You\'re not part of any company')).toBeInTheDocument();
+    await user.type(screen.getByLabelText('Company name'), 'Nova Ltda');
     await user.click(screen.getByRole('button', { name: 'Criar empresa' }));
 
     expect(companyApi.create).toHaveBeenCalledWith('Nova Ltda', undefined);

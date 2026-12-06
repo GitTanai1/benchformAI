@@ -1,3 +1,4 @@
+import { nivelLabel } from '../labels';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { formatarData } from '../lib/datas';
 import type { Interview } from '../types/interview';
@@ -17,7 +18,7 @@ export interface PontoEvolucao {
 const MAX_PONTOS = 20;
 const TODAS = '';
 
-const fmt1 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
+const fmt1 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
 
 function chaveStack(stack: string) {
   return stack.trim().toLowerCase();
@@ -41,9 +42,9 @@ function textoTendencia(pontos: PontoEvolucao[]): string {
   const ultima = pontos[pontos.length - 1].nota;
   const anterior = media(pontos.slice(0, -1).map(p => p.nota));
   const delta = Math.round((ultima - anterior) * 10) / 10;
-  if (delta > 0) return `↑ ${fmt1.format(delta)} acima da sua média anterior`;
-  if (delta < 0) return `↓ ${fmt1.format(-delta)} abaixo da sua média anterior`;
-  return 'Igual à sua média anterior';
+  if (delta > 0) return `↑ ${fmt1.format(delta)} above your previous average`;
+  if (delta < 0) return `↓ ${fmt1.format(-delta)} below your previous average`;
+  return 'Same as your previous average';
 }
 
 interface Props {
@@ -62,7 +63,7 @@ export function EvolucaoNotas({ treinos, onAbrir }: Props) {
   const stacks = useMemo(() => {
     const m = new Map<string, string>();
     todos.forEach(p => m.set(chaveStack(p.stack), p.stack));
-    return [...m.entries()].sort((a, b) => a[1].localeCompare(b[1], 'pt-BR'));
+    return [...m.entries()].sort((a, b) => a[1].localeCompare(b[1], 'en-US'));
   }, [todos]);
 
   if (todos.length === 0 && semNota === 0) return null;
@@ -74,11 +75,11 @@ export function EvolucaoNotas({ treinos, onAbrir }: Props) {
   return (
     <section className="evolucao" aria-labelledby="evolucao-titulo">
       <div className="evolucao-cabecalho">
-        <h3 id="evolucao-titulo">Sua evolução</h3>
+        <h3 id="evolucao-titulo">Your progress</h3>
         {stacks.length > 1 && (
           <select className="evolucao-filtro" value={stack} onChange={e => setStack(e.target.value)}
             aria-label="Filtrar por stack">
-            <option value={TODAS}>Todas as stacks</option>
+            <option value={TODAS}>All stacks</option>
             {stacks.map(([k, nome]) => <option key={k} value={k}>{nome}</option>)}
           </select>
         )}
@@ -86,9 +87,9 @@ export function EvolucaoNotas({ treinos, onAbrir }: Props) {
 
       {filtrados.length > 0 && (
         <dl className="evolucao-numeros">
-          <div><dt>Última</dt><dd>{notas[notas.length - 1]}<small>/10</small></dd></div>
-          <div><dt>Média</dt><dd>{fmt1.format(media(notas))}<small>/10</small></dd></div>
-          <div><dt>Melhor</dt><dd>{Math.max(...notas)}<small>/10</small></dd></div>
+          <div><dt>Last</dt><dd>{notas[notas.length - 1]}<small>/10</small></dd></div>
+          <div><dt>Average</dt><dd>{fmt1.format(media(notas))}<small>/10</small></dd></div>
+          <div><dt>Best</dt><dd>{Math.max(...notas)}<small>/10</small></dd></div>
         </dl>
       )}
 
@@ -98,28 +99,28 @@ export function EvolucaoNotas({ treinos, onAbrir }: Props) {
 
       {filtrados.length === 1 && (
         <p className="evolucao-dica">
-          Faça mais um treino{nomeStack ? ` de ${nomeStack}` : ''} para ver a linha da sua evolução.
+          Start another practice interview{nomeStack ? ` in ${nomeStack}` : ''} to see your progress.
         </p>
       )}
 
       {semNota > 0 && (
         <p className="evolucao-dica">
           {semNota === 1
-            ? '1 treino finalizado ainda não tem nota: abra o relatório dele para ela entrar aqui.'
-            : `${semNota} treinos finalizados ainda não têm nota: abra o relatório deles para elas entrarem aqui.`}
+            ? 'One completed practice interview does not have a score yet. Open its report to add it here.'
+            : `${semNota} completed practice interviews do not have a score yet. Open their reports to add them here.`}
         </p>
       )}
 
       {filtrados.length >= 2 && (
         <details className="evolucao-tabela">
-          <summary>Ver como tabela</summary>
+          <summary>View as table</summary>
           <table>
-            <thead><tr><th scope="col">Data</th><th scope="col">Treino</th><th scope="col">Nota</th></tr></thead>
+            <thead><tr><th scope="col">Date</th><th scope="col">Practice</th><th scope="col">Score</th></tr></thead>
             <tbody>
               {[...filtrados].reverse().map(p => (
                 <tr key={p.id}>
                   <td>{formatarData(p.data)}</td>
-                  <td>{p.stack} · {p.nivel}</td>
+                  <td>{p.stack} · {nivelLabel[p.nivel] ?? p.nivel}</td>
                   <td>{p.nota}/10</td>
                 </tr>
               ))}
@@ -164,7 +165,7 @@ function GraficoNotas({ pontos, onAbrir }: { pontos: PontoEvolucao[]; onAbrir: (
   return (
     <div className="evolucao-grafico" ref={ref} onMouseLeave={() => setAtivo(null)}>
       <svg width={largura} height={ALTURA} role="img"
-        aria-label={`Notas dos últimos ${pontos.length} treinos, de ${pontos[0].nota} a ${pontos[pontos.length - 1].nota}`}>
+        aria-label={`Scores from the latest ${pontos.length} practice interviews, from ${pontos[0].nota} to ${pontos[pontos.length - 1].nota}`}>
         {[0, 5, 10].map(t => (
           <g key={t}>
             <line className="evolucao-grade" x1={M.left} x2={M.left + w} y1={y(t)} y2={y(t)} />
@@ -193,7 +194,7 @@ function GraficoNotas({ pontos, onAbrir }: { pontos: PontoEvolucao[]; onAbrir: (
             height={h}
             tabIndex={0}
             role="button"
-            aria-label={`${formatarData(pt.data)}, ${pt.stack} · ${pt.nivel}: nota ${pt.nota} de 10. Abrir relatório`}
+            aria-label={`${formatarData(pt.data)} , ${pt.stack} · ${nivelLabel[pt.nivel] ?? pt.nivel}: score ${pt.nota} out of 10. Open report`}
             onMouseEnter={() => setAtivo(i)}
             onFocus={() => setAtivo(i)}
             onBlur={() => setAtivo(null)}
@@ -213,7 +214,7 @@ function GraficoNotas({ pontos, onAbrir }: { pontos: PontoEvolucao[]; onAbrir: (
           }}
         >
           <strong>{p.nota}/10</strong>
-          <span>{p.stack} · {p.nivel}</span>
+          <span>{p.stack} · {nivelLabel[p.nivel] ?? p.nivel}</span>
           <span>{formatarData(p.data)}</span>
         </div>
       )}

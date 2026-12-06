@@ -40,16 +40,16 @@ describe('RegisterPage', () => {
     user: ReturnType<typeof userEvent.setup>,
     { senha = 'segredo123', confirmar = 'segredo123', cpf = CPF_VALIDO } = {},
   ) {
-    await user.type(screen.getByLabelText('Nome'), 'Bruno');
+    await user.type(screen.getByLabelText('Name'), 'Bruno');
     await user.type(screen.getByLabelText('Email'), 'bruno@teste.com');
     await user.type(screen.getByLabelText('CPF'), cpf);
-    await user.type(screen.getByLabelText('Senha'), senha);
-    await user.type(screen.getByLabelText('Confirmar senha'), confirmar);
+    await user.type(screen.getByLabelText('Password'), senha);
+    await user.type(screen.getByLabelText('Confirm password'), confirmar);
   }
 
   async function preencherEEnviar(user: ReturnType<typeof userEvent.setup>) {
     await preencher(user);
-    await user.click(screen.getByRole('button', { name: 'Cadastrar' }));
+    await user.click(screen.getByRole('button', { name: 'Sign up' }));
   }
 
   it('formata o CPF enquanto digita', async () => {
@@ -91,14 +91,14 @@ describe('RegisterPage', () => {
   // Recrutador que funda a empresa: sem campo de CPF (nome da empresa
   // obrigatório, CNPJ opcional).
   async function preencherRecrutador(user: ReturnType<typeof userEvent.setup>, cnpj?: string) {
-    await user.click(screen.getByRole('radio', { name: /Quero cadastrar minha empresa/ }));
-    await user.type(screen.getByLabelText('Nome'), 'Bruno');
-    await user.type(screen.getByLabelText('Nome da empresa'), 'Acme');
+    await user.click(screen.getByRole('radio', { name: /Register my company/ }));
+    await user.type(screen.getByLabelText('Name'), 'Bruno');
+    await user.type(screen.getByLabelText('Company name'), 'Acme');
     await user.type(screen.getByLabelText('Email'), 'bruno@teste.com');
-    if (cnpj) await user.type(screen.getByLabelText('CNPJ da empresa (opcional)'), cnpj);
-    await user.type(screen.getByLabelText('Senha'), 'segredo123');
-    await user.type(screen.getByLabelText('Confirmar senha'), 'segredo123');
-    await user.click(screen.getByRole('button', { name: 'Cadastrar' }));
+    if (cnpj) await user.type(screen.getByLabelText('Company CNPJ (optional)'), cnpj);
+    await user.type(screen.getByLabelText('Password'), 'segredo123');
+    await user.type(screen.getByLabelText('Confirm password'), 'segredo123');
+    await user.click(screen.getByRole('button', { name: 'Sign up' }));
   }
 
   it('recrutador sem CNPJ: não pede CPF, cadastra como RECRUTADOR e guarda o tipo da sessão', async () => {
@@ -106,7 +106,7 @@ describe('RegisterPage', () => {
     vi.mocked(authApi.register).mockResolvedValue({ token: 'tok-rh', nome: 'Bruno', tipo: 'RECRUTADOR', emailConfirmado: false });
     renderWithProviders(<RegisterPage />, { route: '/register' });
 
-    expect(screen.getByRole('radio', { name: /Sou candidato/ })).toBeChecked();
+    expect(screen.getByRole('radio', { name: /Candidate/ })).toBeChecked();
     await preencherRecrutador(user);
 
     expect(screen.queryByLabelText('CPF')).not.toBeInTheDocument();
@@ -120,18 +120,18 @@ describe('RegisterPage', () => {
   it('?perfil=empresa (vindo da página inicial): já abre no caminho de cadastrar a empresa', () => {
     renderWithProviders(<RegisterPage />, { route: '/register?perfil=empresa' });
 
-    expect(screen.getByRole('radio', { name: /Quero cadastrar minha empresa/ })).toBeChecked();
-    expect(screen.getByLabelText('Nome da empresa')).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: /Register my company/ })).toBeChecked();
+    expect(screen.getByLabelText('Company name')).toBeInTheDocument();
   });
 
   it('recrutador com CNPJ: formata enquanto digita', async () => {
     const user = userEvent.setup();
     renderWithProviders(<RegisterPage />, { route: '/register' });
 
-    await user.click(screen.getByRole('radio', { name: /Quero cadastrar minha empresa/ }));
-    await user.type(screen.getByLabelText('CNPJ da empresa (opcional)'), '11222333000181');
+    await user.click(screen.getByRole('radio', { name: /Register my company/ }));
+    await user.type(screen.getByLabelText('Company CNPJ (optional)'), '11222333000181');
 
-    expect(screen.getByLabelText('CNPJ da empresa (opcional)')).toHaveValue('11.222.333/0001-81');
+    expect(screen.getByLabelText('Company CNPJ (optional)')).toHaveValue('11.222.333/0001-81');
   });
 
   it('recrutador com CNPJ: envia só os dígitos', async () => {
@@ -146,35 +146,35 @@ describe('RegisterPage', () => {
     }));
   });
 
-  it('recrutador de empresa já cadastrada: explica o convite de equipe e não oferece cadastro', async () => {
+  it('recrutador de existing company: explica o convite de equipe e não oferece cadastro', async () => {
     const user = userEvent.setup();
     renderWithProviders(<RegisterPage />, { route: '/register' });
 
-    await user.click(screen.getByRole('radio', { name: /empresa já cadastrada/ }));
+    await user.click(screen.getByRole('radio', { name: /existing company/ }));
 
-    const explicacao = screen.getByRole('region', { name: 'Como entrar na equipe da sua empresa' });
-    expect(explicacao).toHaveTextContent('própria conta');
-    expect(explicacao).toHaveTextContent('Equipe');
-    expect(screen.queryByRole('button', { name: 'Cadastrar' })).not.toBeInTheDocument();
+    const explicacao = screen.getByRole('region', { name: 'How to join your company’s team' });
+    expect(explicacao).toHaveTextContent('own account');
+    expect(explicacao).toHaveTextContent('Team');
+    expect(screen.queryByRole('button', { name: 'Sign up' })).not.toBeInTheDocument();
     expect(screen.queryByLabelText('Email')).not.toBeInTheDocument();
     // Dá pra voltar e cadastrar normalmente.
-    await user.click(screen.getByRole('radio', { name: /Sou candidato/ }));
-    expect(screen.getByRole('button', { name: 'Cadastrar' })).toBeInTheDocument();
+    await user.click(screen.getByRole('radio', { name: /Candidate/ }));
+    expect(screen.getByRole('button', { name: 'Sign up' })).toBeInTheDocument();
   });
 
   it('já logado: não mostra o formulário de cadastro', () => {
     renderWithProviders(<RegisterPage />, { route: '/register', auth: { token: 'tok', nome: 'Bruno' } });
 
-    expect(screen.queryByRole('heading', { name: 'Criar conta' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Create account' })).not.toBeInTheDocument();
   });
 
-  it('recrutador com CNPJ inválido: mostra erro e nem chama a API', async () => {
+  it('recrutador com Invalid CNPJ: mostra erro e nem chama a API', async () => {
     const user = userEvent.setup();
     renderWithProviders(<RegisterPage />, { route: '/register' });
 
     await preencherRecrutador(user, '11222333000182');
 
-    expect(await screen.findByText(/CNPJ inválido/)).toBeInTheDocument();
+    expect(await screen.findByText(/Invalid CNPJ/)).toBeInTheDocument();
     expect(authApi.register).not.toHaveBeenCalled();
   });
 
@@ -183,9 +183,9 @@ describe('RegisterPage', () => {
     renderWithProviders(<RegisterPage />, { route: '/register' });
 
     await preencher(user, { cpf: '111.111.111-11' });
-    await user.click(screen.getByRole('button', { name: 'Cadastrar' }));
+    await user.click(screen.getByRole('button', { name: 'Sign up' }));
 
-    expect(await screen.findByText('CPF inválido. Confira os números.')).toBeInTheDocument();
+    expect(await screen.findByText('Invalid number. Check the numbers.')).toBeInTheDocument();
     expect(authApi.register).not.toHaveBeenCalled();
     expect(navigateSpy).not.toHaveBeenCalled();
   });
@@ -206,9 +206,9 @@ describe('RegisterPage', () => {
     renderWithProviders(<RegisterPage />, { route: '/register' });
 
     await preencher(user, { senha: 'segredo123', confirmar: 'outra-coisa' });
-    await user.click(screen.getByRole('button', { name: 'Cadastrar' }));
+    await user.click(screen.getByRole('button', { name: 'Sign up' }));
 
-    expect(await screen.findByText('As senhas não conferem.')).toBeInTheDocument();
+    expect(await screen.findByText('Passwords don\'t match.')).toBeInTheDocument();
     expect(authApi.register).not.toHaveBeenCalled();
     expect(navigateSpy).not.toHaveBeenCalled();
   });
@@ -217,19 +217,19 @@ describe('RegisterPage', () => {
     vi.mocked(useSlowRequestHint).mockReturnValue(true);
     renderWithProviders(<RegisterPage />, { route: '/register' });
 
-    expect(screen.getByText(/servidor está acordando/i)).toBeInTheDocument();
+    expect(screen.getByText(/server is waking up/i)).toBeInTheDocument();
   });
 
   it('email já cadastrado: o erro aparece no campo de email', async () => {
     vi.mocked(authApi.register).mockRejectedValue(new ApiError('Email já cadastrado: ana@x.com', 409, 'AUTH_EMAIL_TAKEN'));
     renderWithProviders(<RegisterPage />);
 
-    await userEvent.type(screen.getByLabelText('Nome'), 'Ana');
+    await userEvent.type(screen.getByLabelText('Name'), 'Ana');
     await userEvent.type(screen.getByLabelText('Email'), 'ana@x.com');
     await userEvent.type(screen.getByLabelText('CPF'), '52998224725');
-    await userEvent.type(screen.getByLabelText('Senha'), 'segredo1');
-    await userEvent.type(screen.getByLabelText('Confirmar senha'), 'segredo1');
-    await userEvent.click(screen.getByRole('button', { name: 'Cadastrar' }));
+    await userEvent.type(screen.getByLabelText('Password'), 'segredo1');
+    await userEvent.type(screen.getByLabelText('Confirm password'), 'segredo1');
+    await userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
 
     const campo = await screen.findByLabelText(/^Email/);
     expect(campo).toHaveAttribute('aria-invalid', 'true');

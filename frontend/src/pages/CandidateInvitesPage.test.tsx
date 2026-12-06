@@ -35,7 +35,7 @@ describe('CandidateInvitesPage', () => {
 
   it('sem convites, explica que eles aparecem aqui', async () => {
     renderWithProviders(<CandidateInvitesPage />);
-    expect(await screen.findByText('Nenhum convite ainda')).toBeInTheDocument();
+    expect(await screen.findByText('No invitations yet')).toBeInTheDocument();
   });
 
   it('mostra a empresa, o teste, a descrição da empresa e a da vaga', async () => {
@@ -43,9 +43,9 @@ describe('CandidateInvitesPage', () => {
     renderWithProviders(<CandidateInvitesPage />);
 
     expect(await screen.findByText('Back-end Java')).toBeInTheDocument();
-    expect(screen.getByText('Sobre a Acme')).toBeInTheDocument();
+    expect(screen.getByText('About Acme')).toBeInTheDocument();
     expect(screen.getByText('Fintech de pagamentos.')).toBeInTheDocument();
-    expect(screen.getByText('Descrição da vaga')).toBeInTheDocument();
+    expect(screen.getByText('Job description')).toBeInTheDocument();
     expect(screen.getByText('API de pagamentos em Java.')).toBeInTheDocument();
   });
 
@@ -56,8 +56,8 @@ describe('CandidateInvitesPage', () => {
     renderWithProviders(<CandidateInvitesPage />);
 
     await screen.findByText('Back-end Java');
-    expect(screen.queryByText('Sobre a Acme')).not.toBeInTheDocument();
-    expect(screen.queryByText('Descrição da vaga')).not.toBeInTheDocument();
+    expect(screen.queryByText('About Acme')).not.toBeInTheDocument();
+    expect(screen.queryByText('Job description')).not.toBeInTheDocument();
   });
 
   it('convite pendente: "Começar teste" aceita e vai pro chat', async () => {
@@ -69,7 +69,7 @@ describe('CandidateInvitesPage', () => {
     });
     renderWithProviders(<CandidateInvitesPage />);
 
-    await user.click(await screen.findByRole('button', { name: 'Começar teste' }));
+    await user.click(await screen.findByRole('button', { name: 'Start assessment' }));
 
     expect(interviewApi.acceptAssessmentInvite).toHaveBeenCalledWith('inv-1');
     await waitFor(() => expect(navigateSpy).toHaveBeenCalledWith('/interview/int-teste'));
@@ -83,10 +83,10 @@ describe('CandidateInvitesPage', () => {
     ]);
     renderWithProviders(<CandidateInvitesPage />);
 
-    expect(await screen.findByText('Para fazer (1)')).toBeInTheDocument();
-    expect(screen.getByText('Já feitos (1)')).toBeInTheDocument();
-    expect(screen.getByText('Enviado à empresa')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Continuar teste' }));
+    expect(await screen.findByText('To do (1)')).toBeInTheDocument();
+    expect(screen.getByText('Already done (1)')).toBeInTheDocument();
+    expect(screen.getByText('Submitted to the company')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Resume assessment' }));
     expect(navigateSpy).toHaveBeenCalledWith('/interview/int-a');
   });
 
@@ -94,8 +94,8 @@ describe('CandidateInvitesPage', () => {
     vi.mocked(interviewApi.assessmentInvites).mockResolvedValue([makeInvite()]);
     renderWithProviders(<CandidateInvitesPage />);
 
-    expect(await screen.findByText('Como funciona o teste')).toBeInTheDocument();
-    expect(screen.getByText(/depois de começado, o teste não vence/)).toBeInTheDocument();
+    expect(await screen.findByText('How the assessment works')).toBeInTheDocument();
+    expect(screen.getByText(/deadline is for starting the assessment/)).toBeInTheDocument();
   });
 
   describe('prazos', () => {
@@ -116,9 +116,9 @@ describe('CandidateInvitesPage', () => {
       const titulos = screen.getAllByText(/^Teste (perto|longe)$/).map(e => e.textContent);
       expect(titulos).toEqual(['Teste perto', 'Teste longe']);
 
-      const amanha = screen.getByText('vence amanhã');
+      const amanha = screen.getByText('expires tomorrow');
       expect(amanha.closest('p')).toHaveClass('convite-prazo-curto');
-      expect(screen.getByText('vale até 20/12/2026').closest('p')).not.toHaveClass('convite-prazo-curto');
+      expect(screen.getByText('valid until 12/20/2026').closest('p')).not.toHaveClass('convite-prazo-curto');
     });
 
     it('teste começado mostra o andamento e que não vence mais', async () => {
@@ -130,7 +130,7 @@ describe('CandidateInvitesPage', () => {
       ]);
       renderWithProviders(<CandidateInvitesPage />);
 
-      expect(await screen.findByText(/3 de 8 respondidas · começado em 05\/11\/2026 · sem prazo para terminar/)).toBeInTheDocument();
+      expect(await screen.findByText(/3 of 8 answered · started on 11\/5\/2026 · no deadline to finish/)).toBeInTheDocument();
       expect(screen.queryByText(/Prazo para começar/)).not.toBeInTheDocument();
     });
 
@@ -141,8 +141,8 @@ describe('CandidateInvitesPage', () => {
       ]);
       renderWithProviders(<CandidateInvitesPage />);
 
-      expect(await screen.findByText(/^Enviado à empresa em 06\/11\/2026\./)).toBeInTheDocument();
-      expect(screen.getByText(/Você encerrou o teste em 07\/11\/2026, com 3 de 8 respondidas/)).toBeInTheDocument();
+      expect(await screen.findByText(/^Submitted to the company on 11\/6\/2026\./)).toBeInTheDocument();
+      expect(screen.getByText(/You ended the assessment on 11\/7\/2026, with 3 of 8 answered/)).toBeInTheDocument();
     });
 
     it('vencidos e cancelados ficam numa seção à parte, sem botão de começar', async () => {
@@ -152,11 +152,11 @@ describe('CandidateInvitesPage', () => {
       ]);
       renderWithProviders(<CandidateInvitesPage />);
 
-      expect(await screen.findByText('Vencidos (2)')).toBeInTheDocument();
+      expect(await screen.findByText('Expired (2)')).toBeInTheDocument();
       expect(screen.queryByText(/Para fazer/)).not.toBeInTheDocument();
-      expect(screen.queryByRole('button', { name: 'Começar teste' })).not.toBeInTheDocument();
-      expect(screen.getByText(/Venceu em 10\/11\/2026\. Se ainda quiser/)).toBeInTheDocument();
-      expect(screen.getByText(/Cancelado pela empresa em 08\/11\/2026/)).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Start assessment' })).not.toBeInTheDocument();
+      expect(screen.getByText(/Expired on 11\/10\/2026/)).toBeInTheDocument();
+      expect(screen.getByText(/Canceled by the company on 11\/8\/2026/)).toBeInTheDocument();
     });
   });
 });

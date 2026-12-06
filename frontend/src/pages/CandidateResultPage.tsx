@@ -24,10 +24,10 @@ export function CandidateResultPage() {
     setErro(null);
     assessmentApi.result(id, interviewId)
       .then(setDados)
-      .catch(err => setErro(err instanceof Error ? err.message : 'Erro ao carregar o resultado'));
+      .catch(err => setErro(err instanceof Error ? err.message : 'Error loading output'));
   }, [id, interviewId, tentativa]);
 
-  const voltar = <Link to={`/empresa/testes/${id}`}>Voltar ao teste</Link>;
+  const voltar = <Link to={`/empresa/testes/${id}`}>Back to assessment</Link>;
 
   if (erro) {
     return (
@@ -38,7 +38,7 @@ export function CandidateResultPage() {
     );
   }
   // A primeira abertura de quem terminou pode gerar o relatório (alguns segundos).
-  if (!dados) return <div className="report-page"><p>Carregando resultado...</p></div>;
+  if (!dados) return <div className="report-page"><p>Loading result...</p></div>;
 
   const { resumo, relatorio } = dados;
   const integridade = resumirIntegridade(dados.transcricao);
@@ -48,8 +48,8 @@ export function CandidateResultPage() {
       <p className="painel-sobretitulo">{dados.tituloTeste} · {dados.stack} · {nivelLabel[dados.nivel] ?? dados.nivel}</p>
       <h1>{resumo.nome}</h1>
       <p className="painel-texto resultado-candidato-meta">
-        {resumo.email} · começou em {formatarDataHora(resumo.iniciadoEm)}
-        {resumo.finalizadoEm && ` · ${resumo.status === 'FINALIZADA' ? 'concluiu' : 'saiu'} em ${formatarDataHora(resumo.finalizadoEm)}`}
+        {resumo.email} · started on {formatarDataHora(resumo.iniciadoEm)}
+        {resumo.finalizadoEm && ` · ${resumo.status === 'FINALIZADA' ? 'completed' : 'withdrew'} on ${formatarDataHora(resumo.finalizadoEm)}`}
       </p>
 
       {integridade && <IntegridadeResumo resumo={integridade} />}
@@ -64,10 +64,9 @@ export function CandidateResultPage() {
       ) : (
         <>
           <p className="aviso">
-            {andamentoTesteLabel[resumo.status]}: {resumo.perguntasRespondidas} de {resumo.totalPerguntas} perguntas
-            respondidas. {resumo.status === 'EM_ANDAMENTO'
-              ? 'O relatório sai quando o candidato terminar.'
-              : 'Sem relatório, porque o teste não foi concluído.'}
+            {andamentoTesteLabel[resumo.status]}: {resumo.perguntasRespondidas} of {resumo.totalPerguntas} questions answered. {resumo.status === 'EM_ANDAMENTO'
+              ? 'The report will be available when the candidate completes the assessment.'
+              : 'No report, because the test has not been completed.'}
           </p>
           {dados.transcricao.length > 0 && (
             <TranscricaoAlternavel
@@ -81,7 +80,7 @@ export function CandidateResultPage() {
 
       <div className="report-acoes nao-imprimir">
         <button type="button" className="botao-secundario" onClick={() => window.print()}>
-          Imprimir / salvar PDF
+          Print / Save PDF
         </button>
         {voltar}
       </div>

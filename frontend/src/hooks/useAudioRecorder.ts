@@ -68,8 +68,8 @@ export function useAudioRecorder({ onRecordingComplete }: Options): AudioRecorde
     } catch (err) {
       setError(
         err instanceof DOMException && (err.name === 'NotAllowedError' || err.name === 'SecurityError')
-          ? 'Permissão de microfone negada.'
-          : 'Não foi possível acessar o microfone.',
+          ? 'Mike permission denied.'
+          : 'Unable to access microphone.',
       );
       return;
     }
@@ -88,7 +88,7 @@ export function useAudioRecorder({ onRecordingComplete }: Options): AudioRecorde
       if (blob.size > 0) onCompleteRef.current(blob);
     };
     recorder.onerror = () => {
-      setError('Erro ao gravar o áudio.');
+      setError('Error saving audio.');
       setRecording(false);
       encerrarStream();
     };

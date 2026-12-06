@@ -26,7 +26,7 @@ function ArrowUpIcon() {
 
 function formatarData(iso: string) {
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('pt-BR');
+  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-US');
 }
 
 // Cartão de resultado — reaproveitado tanto pela análise recém-feita quanto por
@@ -42,7 +42,7 @@ function ResultadoCurriculo({ review }: { review: ResumeReview }) {
         >
           <span className="nota-ring-inner">
             <span className="nota-geral">{review.nota}</span>
-            <span className="nota-geral-max">de 10</span>
+            <span className="nota-geral-max">out of 10</span>
           </span>
         </span>
         <span className={`veredito-badge veredito-badge-${veredito}`}>
@@ -54,7 +54,7 @@ function ResultadoCurriculo({ review }: { review: ResumeReview }) {
 
       {review.pontosFortes.length > 0 && (
         <section>
-          <h2>Pontos fortes</h2>
+          <h2>Strengths</h2>
           <ul className="feedback-lista pontos-fortes">
             {review.pontosFortes.map((ponto, idx) => (
               <li key={idx}><CheckIcon />{ponto}</li>
@@ -65,7 +65,7 @@ function ResultadoCurriculo({ review }: { review: ResumeReview }) {
 
       {review.melhorias.length > 0 && (
         <section>
-          <h2>Melhorias sugeridas</h2>
+          <h2>Suggested improvements</h2>
           <ul className="feedback-lista gaps">
             {review.melhorias.map((item, idx) => (
               <li key={idx}><ArrowUpIcon />{item}</li>
@@ -95,7 +95,7 @@ export function ResumeReviewPage() {
     interviewApi.resumeReviewHistory()
       .then(setHistorico)
       // Falha aqui não bloqueia a análise, mas não pode parecer lista vazia.
-      .catch(err => setErroHistorico(err instanceof Error ? err.message : 'Erro ao carregar as análises'))
+      .catch(err => setErroHistorico(err instanceof Error ? err.message : 'Error loading parses'))
       .finally(() => setCarregandoHistorico(false));
   }
 
@@ -111,7 +111,7 @@ export function ResumeReviewPage() {
       setResultado(review);
       setHistorico(prev => [review, ...prev]);
     } catch (err) {
-      setErro(err instanceof Error ? err.message : 'Erro ao analisar o currículo');
+      setErro(err instanceof Error ? err.message : 'Error parsing resume');
     } finally {
       setAnalisando(false);
     }
@@ -120,20 +120,19 @@ export function ResumeReviewPage() {
   return (
     <div className="resume-review-page">
       <section className="resume-review-form">
-        <h1>Análise de currículo</h1>
+        <h1>Résumé review</h1>
         <p className="resume-review-intro">
-          Envie seu currículo em PDF e a IA devolve uma nota, um veredito e uma lista de
-          melhorias concretas — sem precisar iniciar uma entrevista.
+          Send your resume in PDF and the AI returns a note, a verdict and a list of concrete improvements — without having to start an interview.
         </p>
         <form onSubmit={handleSubmit}>
           {erro && <p className="erro" role="alert">{erro}</p>}
           {demorando && (
             <p className="aviso">
-              O servidor pode estar retomando de hibernação — a primeira análise leva alguns segundos.
+              The server may be resuming hibernation — the first analysis takes a few seconds.
             </p>
           )}
           <label>
-            Currículo (PDF)
+            Résumé (PDF)
             <input
               type="file"
               accept="application/pdf"
@@ -141,7 +140,7 @@ export function ResumeReviewPage() {
             />
           </label>
           <button type="submit" disabled={analisando || !curriculo}>
-            {analisando ? 'Analisando...' : 'Analisar currículo'}
+            {analisando ? 'Analisando...' : 'Review résumé'}
           </button>
         </form>
       </section>
@@ -149,10 +148,10 @@ export function ResumeReviewPage() {
       {resultado && <ResultadoCurriculo review={resultado} />}
 
       <section className="historico">
-        <h2>Análises anteriores</h2>
-        {carregandoHistorico && <Carregando texto="Carregando..." />}
+        <h2>Previous analyses</h2>
+        {carregandoHistorico && <Carregando texto="Loading..." />}
         {erroHistorico && <ErroCarga mensagem={erroHistorico} onTentar={carregarHistorico} />}
-        {!carregandoHistorico && !erroHistorico && historico.length === 0 && <p>Nenhuma análise ainda. Envie seu currículo em PDF nesta página para ver a primeira.</p>}
+        {!carregandoHistorico && !erroHistorico && historico.length === 0 && <p>No analysis yet. Send your resume in PDF on this page to see the first one.</p>}
         <ul className="historico-lista">
           {historico.map(review => (
             <li key={review.id}>
@@ -162,7 +161,7 @@ export function ResumeReviewPage() {
               >
                 <span className="historico-item-row">
                   <span className="historico-stack">
-                    {veredictoCurriculoLabel[review.veredito]} · nota {review.nota}/10
+                    {veredictoCurriculoLabel[review.veredito]} · score {review.nota}/10
                   </span>
                   <span className="historico-status">{formatarData(review.criadoEm)}</span>
                 </span>
@@ -172,7 +171,7 @@ export function ResumeReviewPage() {
         </ul>
       </section>
 
-      <Link to="/" className="nova-entrevista">Voltar para o início</Link>
+      <Link to="/" className="nova-entrevista">Back to home</Link>
     </div>
   );
 }

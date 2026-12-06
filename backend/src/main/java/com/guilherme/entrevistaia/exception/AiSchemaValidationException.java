@@ -6,6 +6,6 @@ package com.guilherme.entrevistaia.exception;
 // no GlobalExceptionHandler.
 public class AiSchemaValidationException extends AppException {
     public AiSchemaValidationException(String campo, String valorInvalido) {
-        super("AI_SCHEMA_INVALID", String.format("Campo '%s' com valor inválido: '%s'", campo, valorInvalido), null);
+        super("AI_SCHEMA_INVALID", String.format("Invalid value '%s' field: '%s'", campo, valorInvalido), null);
     }
 }

@@ -60,9 +60,9 @@ describe('HomePage', () => {
     ]);
     renderWithProviders(<HomePage />);
 
-    expect(await screen.findByText('React · junior')).toBeInTheDocument();
-    expect(screen.getByText('Go · senior')).toBeInTheDocument();
-    expect(screen.getByText('3/10 perguntas')).toBeInTheDocument();
+    expect(await screen.findByText('React · Junior')).toBeInTheDocument();
+    expect(screen.getByText('Go · Senior')).toBeInTheDocument();
+    expect(screen.getByText('3/10 questions')).toBeInTheDocument();
   });
 
   it('mostra a nota de cada treino e a evolução; sem relatório, pede para abri-lo', async () => {
@@ -72,44 +72,44 @@ describe('HomePage', () => {
     ]);
     renderWithProviders(<HomePage />);
 
-    expect(await screen.findByText('Nota 7/10')).toBeInTheDocument();
-    expect(screen.getByText('Abra o relatório para ver a nota')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Sua evolução' })).toBeInTheDocument();
+    expect(await screen.findByText('Score 7/10')).toBeInTheDocument();
+    expect(screen.getByText('Open the report to see the note')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Your progress' })).toBeInTheDocument();
   });
 
   it('sem treinos, mostra "Como funciona" com os 3 passos', async () => {
     renderWithProviders(<HomePage />);
-    const titulo = await screen.findByText('Como funciona');
+    const titulo = await screen.findByText('How it works');
     const passos = within(titulo.parentElement!).getAllByRole('listitem').map(li => li.textContent);
     expect(passos).toEqual([
-      'Escolha o tipo e a stack em Nova entrevista.',
-      'Responda as perguntas por texto ou por voz.',
-      'Receba feedback e acompanhe sua evolução aqui.',
+      'Choose the type and stack in New interview.',
+      'Answer the questions by typing or speaking.',
+      'Get feedback and track your progress here.',
     ]);
   });
 
   it('com treinos, não mostra "Como funciona"', async () => {
     vi.mocked(interviewApi.history).mockResolvedValue([makeInterview()]);
     renderWithProviders(<HomePage />);
-    await screen.findByText(/Java · pleno/);
-    expect(screen.queryByText('Como funciona')).not.toBeInTheDocument();
+    await screen.findByText(/Java · Mid-level/);
+    expect(screen.queryByText('How it works')).not.toBeInTheDocument();
   });
 
   it('não quebra a tela se o histórico falhar (é secundário)', async () => {
     vi.mocked(interviewApi.history).mockRejectedValue(new Error('falha'));
     renderWithProviders(<HomePage />);
 
-    expect(await screen.findByRole('heading', { name: 'Nova entrevista' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'New interview' })).toBeInTheDocument();
   });
 
   it('submeter cria a entrevista com os valores (stack com trim) e navega pro chat', async () => {
     const user = userEvent.setup();
     vi.mocked(interviewApi.start).mockResolvedValue(makeInterview({ id: 'nova-1', status: 'EM_ANDAMENTO' }));
     renderWithProviders(<HomePage />);
-    await screen.findByText('Como funciona');
+    await screen.findByText('How it works');
 
     await user.type(screen.getByLabelText('Stack'), '  Java + Spring  ');
-    await user.click(screen.getByRole('button', { name: 'Começar entrevista' }));
+    await user.click(screen.getByRole('button', { name: 'Start interview' }));
 
     await waitFor(() => expect(navigateSpy).toHaveBeenCalledWith('/interview/nova-1'));
     expect(interviewApi.start).toHaveBeenCalledWith('Java + Spring', 'junior', 8, null, null, 'TECNICA');
@@ -120,12 +120,12 @@ describe('HomePage', () => {
     const user = userEvent.setup();
     vi.mocked(interviewApi.start).mockResolvedValue(makeInterview({ id: 'nova-3', status: 'EM_ANDAMENTO' }));
     renderWithProviders(<HomePage />);
-    await screen.findByText('Como funciona');
+    await screen.findByText('How it works');
 
-    await user.click(screen.getByRole('radio', { name: /Comportamental/ }));
+    await user.click(screen.getByRole('radio', { name: /Behavioral/ }));
     expect(screen.queryByLabelText('Stack')).not.toBeInTheDocument();
-    await user.type(screen.getByLabelText(/^Cargo ou área/), 'Analista de dados');
-    await user.click(screen.getByRole('button', { name: 'Começar entrevista' }));
+    await user.type(screen.getByLabelText(/^Position or area/), 'Analista de dados');
+    await user.click(screen.getByRole('button', { name: 'Start interview' }));
 
     await waitFor(() => expect(navigateSpy).toHaveBeenCalledWith('/interview/nova-3'));
     expect(interviewApi.start).toHaveBeenCalledWith('Analista de dados', 'junior', 8, null, null, 'COMPORTAMENTAL');
@@ -139,19 +139,19 @@ describe('HomePage', () => {
     renderWithProviders(<HomePage />);
 
     expect(await screen.findByText('Analista de dados', { exact: false })).toBeInTheDocument();
-    expect(screen.getAllByText('Comportamental', { selector: '.historico-tipo' })).toHaveLength(1);
+    expect(screen.getAllByText('Behavioral', { selector: '.historico-tipo' })).toHaveLength(1);
   });
 
   it('quando um PDF é anexado, faz upload do currículo antes de navegar', async () => {
     const user = userEvent.setup();
     vi.mocked(interviewApi.start).mockResolvedValue(makeInterview({ id: 'nova-2', status: 'EM_ANDAMENTO' }));
     renderWithProviders(<HomePage />);
-    await screen.findByText('Como funciona');
+    await screen.findByText('How it works');
 
     await user.type(screen.getByLabelText('Stack'), 'Python');
     const pdf = new File(['%PDF-1.4'], 'cv.pdf', { type: 'application/pdf' });
-    await user.upload(screen.getByLabelText(/Currículo/), pdf);
-    await user.click(screen.getByRole('button', { name: 'Começar entrevista' }));
+    await user.upload(screen.getByLabelText(/Résumé/), pdf);
+    await user.click(screen.getByRole('button', { name: 'Start interview' }));
 
     await waitFor(() => expect(interviewApi.uploadResume).toHaveBeenCalledWith('nova-2', pdf));
     expect(navigateSpy).toHaveBeenCalledWith('/interview/nova-2');
@@ -161,10 +161,10 @@ describe('HomePage', () => {
     const user = userEvent.setup();
     vi.mocked(interviewApi.start).mockRejectedValue(new Error('Falha ao iniciar'));
     renderWithProviders(<HomePage />);
-    await screen.findByText('Como funciona');
+    await screen.findByText('How it works');
 
     await user.type(screen.getByLabelText('Stack'), 'Rust');
-    await user.click(screen.getByRole('button', { name: 'Começar entrevista' }));
+    await user.click(screen.getByRole('button', { name: 'Start interview' }));
 
     expect(await screen.findByText('Falha ao iniciar')).toBeInTheDocument();
     expect(navigateSpy).not.toHaveBeenCalled();
@@ -186,8 +186,8 @@ describe('HomePage: convites de empresas', () => {
       makeInvite({ status: 'ACEITO', interviewId: 'int-b', interviewStatus: 'FINALIZADA' }),
     ]);
     renderWithProviders(<HomePage />);
-    await screen.findByText('Como funciona');
-    expect(screen.queryByRole('link', { name: /Ver convites/ })).not.toBeInTheDocument();
+    await screen.findByText('How it works');
+    expect(screen.queryByRole('link', { name: /View invitations/ })).not.toBeInTheDocument();
   });
 
   it('com convites em aberto, mostra o aviso que leva à aba Convites', async () => {
@@ -197,8 +197,8 @@ describe('HomePage: convites de empresas', () => {
     ]);
     renderWithProviders(<HomePage />);
 
-    expect(await screen.findByText('Você tem 2 convites')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Ver convites/ })).toHaveAttribute('href', '/convites');
+    expect(await screen.findByText('You have 2 invitations')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /View invitations/ })).toHaveAttribute('href', '/convites');
   });
 
   it('o histórico de treinos não mostra as entrevistas de teste de empresa', async () => {
@@ -208,8 +208,8 @@ describe('HomePage: convites de empresas', () => {
     ]);
     renderWithProviders(<HomePage />);
 
-    expect(await screen.findByText('React · junior')).toBeInTheDocument();
-    expect(screen.queryByText('Go · senior')).not.toBeInTheDocument();
+    expect(await screen.findByText('React · Junior')).toBeInTheDocument();
+    expect(screen.queryByText('Go · Senior')).not.toBeInTheDocument();
   });
 
   it('falha ao carregar os treinos não parece lista vazia e deixa tentar de novo', async () => {
@@ -217,11 +217,11 @@ describe('HomePage: convites de empresas', () => {
     renderWithProviders(<HomePage />);
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Sem conexão');
-    expect(screen.queryByText('Como funciona')).not.toBeInTheDocument();
+    expect(screen.queryByText('How it works')).not.toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
 
-    expect(await screen.findByText('Como funciona')).toBeInTheDocument();
+    expect(await screen.findByText('How it works')).toBeInTheDocument();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 });

@@ -5,6 +5,6 @@ package com.guilherme.entrevistaia.exception;
 // (GET /interviews/public/{shareToken}/report), que não exige autenticação.
 public class ShareLinkNotFoundException extends AppException {
     public ShareLinkNotFoundException() {
-        super("SHARE_LINK_NOT_FOUND", "Link de relatório inválido ou expirado.", null);
+        super("SHARE_LINK_NOT_FOUND", "Invalid or expired report link.", null);
     }
 }

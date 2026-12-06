@@ -12,11 +12,11 @@ describe('prazos', () => {
   });
 
   it('descreve o prazo', () => {
-    expect(prazoLabel('2026-11-11T18:00:00', agora)).toBe('vence hoje');
-    expect(prazoLabel('2026-11-12T18:00:00', agora)).toBe('vence amanhã');
-    expect(prazoLabel('2026-11-16T18:00:00', agora)).toBe('vence em 5 dias');
-    expect(prazoLabel('2026-11-18T18:00:00', agora)).toBe('vence em 7 dias');
-    expect(prazoLabel('2026-12-20T18:00:00', agora)).toBe('vale até 20/12/2026');
+    expect(prazoLabel('2026-11-11T18:00:00', agora)).toBe('expires today');
+    expect(prazoLabel('2026-11-12T18:00:00', agora)).toBe('expires tomorrow');
+    expect(prazoLabel('2026-11-16T18:00:00', agora)).toBe('expires in 5 days');
+    expect(prazoLabel('2026-11-18T18:00:00', agora)).toBe('expires in 7 days');
+    expect(prazoLabel('2026-12-20T18:00:00', agora)).toBe('valid until 12/20/2026');
   });
 
   it('destaca a partir de 3 dias', () => {

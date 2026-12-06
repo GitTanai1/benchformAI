@@ -67,7 +67,7 @@ class OpenAiWeaknessGrouperTest {
         ArgumentCaptor<String> prompt = ArgumentCaptor.forClass(String.class);
         verify(client).requestJson(any(), prompt.capture(), eq("agrupamento_pontos_fracos treinos=2"));
         assertThat(prompt.getValue())
-            .contains("Treino 1 (Java · pleno):\n- não explicou transações")
-            .contains("Treino 2 (React · junior):\n- hooks confusos\n- pouco teste");
+            .contains("Practice interview 1 (Java · pleno):\n- não explicou transações")
+            .contains("Practice interview 2 (React · junior):\n- hooks confusos\n- pouco teste");
     }
 }

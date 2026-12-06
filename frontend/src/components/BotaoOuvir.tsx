@@ -32,8 +32,8 @@ export function BotaoOuvir({ chave, texto }: { chave: string; texto: string }) {
       type="button"
       className={`botao-ouvir${falando ? ' botao-ouvir-ativo' : ''}`}
       onClick={() => (falando ? pararFala() : falar(chave, texto))}
-      aria-label={falando ? 'Parar leitura' : 'Ouvir a pergunta'}
-      title={falando ? 'Parar leitura' : 'Ouvir a pergunta'}
+      aria-label={falando ? 'Stop Reading' : 'Listen to the question'}
+      title={falando ? 'Stop Reading' : 'Listen to the question'}
     >
       {falando ? <Parar /> : <AltoFalante />}
     </button>

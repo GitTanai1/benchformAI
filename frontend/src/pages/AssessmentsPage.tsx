@@ -11,7 +11,7 @@ import type { Assessment } from '../types/interview';
 // Rótulo da situação do teste: arquivado, vencido (passou de expiraEm) ou aberto.
 export function situacaoTeste(teste: Assessment): { texto: string; classe: string } {
   if (teste.status === 'ARQUIVADO') return { texto: 'Arquivado', classe: 'tag-papel' };
-  if (!teste.aberto) return { texto: 'Vencido', classe: 'tag-papel' };
+  if (!teste.aberto) return { texto: 'Expired', classe: 'tag-papel' };
   return { texto: 'Aberto', classe: 'tag-papel tag-admin' };
 }
 
@@ -28,10 +28,10 @@ export function AssessmentsPage() {
     setErro(null);
     assessmentApi.list()
       .then(setTestes)
-      .catch(err => setErro(err instanceof Error ? err.message : 'Erro ao carregar os testes'));
+      .catch(err => setErro(err instanceof Error ? err.message : 'Error loading tests'));
   }, [company, tentativa]);
 
-  if (carregando) return <div className="equipe-page"><Carregando texto="Carregando..." /></div>;
+  if (carregando) return <div className="equipe-page"><Carregando texto="Loading..." /></div>;
   if (semEmpresa) return <Navigate to="/" replace />;
   if (erroEmpresa) return <div className="equipe-page"><ErroCarga mensagem={erroEmpresa} onTentar={recarregar} /></div>;
   if (!company) return null;
@@ -41,24 +41,23 @@ export function AssessmentsPage() {
       <header className="equipe-cabecalho testes-cabecalho">
         <div>
           <p className="painel-sobretitulo">{company.nome}</p>
-          <h1>Testes de entrevista</h1>
+          <h1>Interview assessments</h1>
           <p className="painel-texto">
-            A IA conduz a entrevista a partir da stack, do nível e da vaga, e usa as suas
-            perguntas fixas primeiro, se houver. Cada candidato recebe um link pessoal.
+            The AI conducts the interview from the stack, the level and the vacancy, and uses its fixed questions first, if any. Each candidate receives a personal link.
           </p>
         </div>
-        <Link to="/empresa/testes/novo" className="botao-link">Novo teste</Link>
+        <Link to="/empresa/testes/novo" className="botao-link">New assessment</Link>
       </header>
 
       {erro && <ErroCarga mensagem={erro} onTentar={() => setTentativa(t => t + 1)} />}
 
-      {testes === null && !erro && <Carregando texto="Carregando testes..." />}
+      {testes === null && !erro && <Carregando texto="Loading assessments..." />}
 
       {testes?.length === 0 && (
         <section className="painel-card painel-em-breve">
-          <h2>Nenhum teste ainda</h2>
+          <h2>No assessments yet</h2>
           <p className="painel-texto">
-            Crie o primeiro teste e convide candidatos por email ou mandando o link.
+            Create the first test and invite candidates by email or by sending the link.
           </p>
         </section>
       )}
@@ -75,17 +74,17 @@ export function AssessmentsPage() {
                     <span className={situacao.classe}>{situacao.texto}</span>
                   </span>
                   <span className="painel-rotulo">
-                    {teste.stack} · {nivelLabel[teste.nivel] ?? teste.nivel} · {teste.totalPerguntas} perguntas
-                    {teste.perguntasFixas.length > 0 && ` (${teste.perguntasFixas.length} fixas)`}
+                    {teste.stack} · {nivelLabel[teste.nivel] ?? teste.nivel} · {teste.totalPerguntas} questions
+                    {teste.perguntasFixas.length > 0 && ` (${teste.perguntasFixas.length} fixed)`}
                   </span>
                   <span className="teste-card-numeros">
-                    <span><strong>{teste.convitesPendentes}</strong> aguardando</span>
-                    <span><strong>{teste.iniciados}</strong> começaram</span>
-                    <span><strong>{teste.finalizados}</strong> concluíram</span>
+                    <span><strong>{teste.convitesPendentes}</strong> awaiting a response</span>
+                    <span><strong>{teste.iniciados}</strong> they've started</span>
+                    <span><strong>{teste.finalizados}</strong> they've concluded</span>
                   </span>
                   <span className="item-equipe-detalhe">
-                    Criado em {formatarData(teste.criadoEm)}
-                    {teste.criadoPor && ` por ${teste.criadoPor}`} · {teste.aberto ? 'vale' : 'valia'} até {formatarData(teste.expiraEm)}
+                    Created on {formatarData(teste.criadoEm)}
+                    {teste.criadoPor && ` by ${teste.criadoPor}`} · {teste.aberto ? 'vale' : 'valia'} up to {formatarData(teste.expiraEm)}
                   </span>
                 </Link>
               </li>

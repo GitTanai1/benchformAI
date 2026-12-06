@@ -8,6 +8,6 @@ import java.util.UUID;
 public class InvalidInterviewStateException extends AppException {
     public InvalidInterviewStateException(UUID id, String estadoAtual, String acaoTentada) {
         super("INVALID_INTERVIEW_STATE",
-              String.format("Entrevista %s está em '%s', não pode '%s'", id, estadoAtual, acaoTentada), null);
+              String.format("Interview %s is in '%s', cannot '%s'", id, estadoAtual, acaoTentada), null);
     }
 }

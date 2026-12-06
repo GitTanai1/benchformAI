@@ -15,7 +15,7 @@ function makeReview(o: Partial<ResumeReview> = {}): ResumeReview {
     id: 'rev-1',
     nota: 8,
     veredito: 'BOM',
-    resumo: 'Currículo sólido, dá pra quantificar mais os resultados.',
+    resumo: 'Résumé sólido, dá pra quantificar mais os resultados.',
     pontosFortes: ['Experiência relevante'],
     melhorias: ['Adicionar métricas de impacto'],
     criadoEm: '2026-09-01T10:00:00Z',
@@ -25,7 +25,7 @@ function makeReview(o: Partial<ResumeReview> = {}): ResumeReview {
 
 async function anexarPdf(user: ReturnType<typeof userEvent.setup>) {
   const pdf = new File(['%PDF-1.4'], 'cv.pdf', { type: 'application/pdf' });
-  await user.upload(screen.getByLabelText('Currículo (PDF)'), pdf);
+  await user.upload(screen.getByLabelText('Résumé (PDF)'), pdf);
   return pdf;
 }
 
@@ -36,36 +36,36 @@ describe('ResumeReviewPage', () => {
   });
   afterEach(() => localStorage.clear());
 
-  it('mostra o formulário e "Nenhuma análise ainda." quando o histórico volta vazio', async () => {
+  it('mostra o formulário e "No analysis yet." quando o histórico volta vazio', async () => {
     renderWithProviders(<ResumeReviewPage />, { auth: { token: 'tok', nome: 'Ana' } });
 
-    expect(screen.getByRole('heading', { name: 'Análise de currículo' })).toBeInTheDocument();
-    expect(await screen.findByText(/^Nenhuma análise ainda\./)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Résumé review' })).toBeInTheDocument();
+    expect(await screen.findByText(/^No analysis yet\./)).toBeInTheDocument();
   });
 
   it('o botão fica desabilitado até anexar um PDF', async () => {
     const user = userEvent.setup();
     renderWithProviders(<ResumeReviewPage />, { auth: { token: 'tok', nome: 'Ana' } });
-    await screen.findByText(/^Nenhuma análise ainda\./);
+    await screen.findByText(/^No analysis yet\./);
 
-    expect(screen.getByRole('button', { name: 'Analisar currículo' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Review résumé' })).toBeDisabled();
     await anexarPdf(user);
-    expect(screen.getByRole('button', { name: 'Analisar currículo' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Review résumé' })).toBeEnabled();
   });
 
   it('envia o PDF e mostra nota, veredito e melhorias', async () => {
     const user = userEvent.setup();
     vi.mocked(interviewApi.reviewResume).mockResolvedValue(makeReview());
     renderWithProviders(<ResumeReviewPage />, { auth: { token: 'tok', nome: 'Ana' } });
-    await screen.findByText(/^Nenhuma análise ainda\./);
+    await screen.findByText(/^No analysis yet\./);
 
     const pdf = await anexarPdf(user);
-    await user.click(screen.getByRole('button', { name: 'Analisar currículo' }));
+    await user.click(screen.getByRole('button', { name: 'Review résumé' }));
 
     expect(await screen.findByText('8')).toBeInTheDocument();
-    expect(screen.getByText('Bom')).toBeInTheDocument();
+    expect(screen.getByText('Good')).toBeInTheDocument();
     expect(screen.getByText('Adicionar métricas de impacto')).toBeInTheDocument();
-    expect(screen.getByText('Currículo sólido, dá pra quantificar mais os resultados.')).toBeInTheDocument();
+    expect(screen.getByText('Résumé sólido, dá pra quantificar mais os resultados.')).toBeInTheDocument();
     expect(interviewApi.reviewResume).toHaveBeenCalledWith(pdf);
   });
 
@@ -73,10 +73,10 @@ describe('ResumeReviewPage', () => {
     const user = userEvent.setup();
     vi.mocked(interviewApi.reviewResume).mockRejectedValue(new Error('PDF ilegível'));
     renderWithProviders(<ResumeReviewPage />, { auth: { token: 'tok', nome: 'Ana' } });
-    await screen.findByText(/^Nenhuma análise ainda\./);
+    await screen.findByText(/^No analysis yet\./);
 
     await anexarPdf(user);
-    await user.click(screen.getByRole('button', { name: 'Analisar currículo' }));
+    await user.click(screen.getByRole('button', { name: 'Review résumé' }));
 
     expect(await screen.findByText('PDF ilegível')).toBeInTheDocument();
   });
@@ -88,7 +88,7 @@ describe('ResumeReviewPage', () => {
     ]);
     renderWithProviders(<ResumeReviewPage />, { auth: { token: 'tok', nome: 'Ana' } });
 
-    await user.click(await screen.findByRole('button', { name: /Ruim · nota 4\/10/ }));
+    await user.click(await screen.findByRole('button', { name: /Poor · score 4\/10/ }));
 
     expect(await screen.findByText('Versão antiga do currículo.')).toBeInTheDocument();
     expect(screen.getByText('Refazer o resumo profissional')).toBeInTheDocument();

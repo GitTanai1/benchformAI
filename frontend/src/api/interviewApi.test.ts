@@ -57,12 +57,12 @@ describe('interviewApi.streamNextQuestion', () => {
   it('rejeita com a mensagem do evento "error" quando o backend sinaliza falha no meio do streaming', async () => {
     const fetchMock = vi.fn().mockResolvedValue(sseResponse([
       'event: delta\ndata: O que\n\n',
-      'event: error\ndata: Não foi possível gerar a pergunta em tempo real. Tente novamente.\n\n',
+      'event: error\ndata: Could not generate the question in real time. Try again.\n\n',
     ]));
     vi.stubGlobal('fetch', fetchMock);
 
     await expect(interviewApi.streamNextQuestion('i1', () => {}))
-      .rejects.toThrow('Não foi possível gerar a pergunta em tempo real. Tente novamente.');
+      .rejects.toThrow('Could not generate the question in real time. Try again.');
   });
 
   it('rejeita quando a conexão fecha sem nunca mandar o evento "done"', async () => {
@@ -72,7 +72,7 @@ describe('interviewApi.streamNextQuestion', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     await expect(interviewApi.streamNextQuestion('i1', () => {}))
-      .rejects.toThrow('Conexão encerrada antes da pergunta terminar.');
+      .rejects.toThrow('Connection terminated before the question is over.');
   });
 });
 
@@ -93,7 +93,7 @@ describe('interviewApi — sessão expirada', () => {
     const listener = vi.fn();
     window.addEventListener(SESSION_EXPIRED_EVENT, listener);
 
-    await expect(interviewApi.history()).rejects.toThrow('Sessão expirada. Faça login novamente.');
+    await expect(interviewApi.history()).rejects.toThrow('Session expired. Log in again.');
     expect(listener).toHaveBeenCalledTimes(1);
 
     window.removeEventListener(SESSION_EXPIRED_EVENT, listener);

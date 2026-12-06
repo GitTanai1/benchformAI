@@ -97,7 +97,7 @@ public class OpenAiClient {
         Map<String, Object> body = Map.of(
             "model", model,
             "messages", List.of(
-                Map.of("role", "system", "content", systemPrompt),
+                Map.of("role", "system", "content", systemPrompt + "\nWrite all user-facing prose in English. Keep the specified JSON field names and enum values unchanged."),
                 Map.of("role", "user", "content", userPrompt)
             ),
             "response_format", Map.of("type", "json_object"),

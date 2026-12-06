@@ -22,8 +22,8 @@ describe('ResetPasswordPage', () => {
   it('sem token na URL: mostra link inválido e não renderiza o formulário', () => {
     renderWithProviders(<ResetPasswordPage />, { route: '/redefinir-senha' });
 
-    expect(screen.getByText(/Link inválido/i)).toBeInTheDocument();
-    expect(screen.queryByLabelText('Nova senha')).not.toBeInTheDocument();
+    expect(screen.getByText(/Invalid link/i)).toBeInTheDocument();
+    expect(screen.queryByLabelText('New Password')).not.toBeInTheDocument();
   });
 
   it('redefine a senha com o token da URL e mostra o sucesso', async () => {
@@ -31,11 +31,11 @@ describe('ResetPasswordPage', () => {
     vi.mocked(authApi.resetPassword).mockResolvedValue(undefined);
     renderWithProviders(<ResetPasswordPage />, { route: '/redefinir-senha?token=tok-123' });
 
-    await user.type(screen.getByLabelText('Nova senha'), 'novaSenha123');
-    await user.type(screen.getByLabelText('Confirmar nova senha'), 'novaSenha123');
-    await user.click(screen.getByRole('button', { name: 'Salvar nova senha' }));
+    await user.type(screen.getByLabelText('New Password'), 'novaSenha123');
+    await user.type(screen.getByLabelText('Confirm new password'), 'novaSenha123');
+    await user.click(screen.getByRole('button', { name: 'Save New Password' }));
 
-    expect(await screen.findByText(/Senha redefinida com sucesso/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Password reset successfully/i)).toBeInTheDocument();
     expect(authApi.resetPassword).toHaveBeenCalledWith('tok-123', 'novaSenha123');
   });
 
@@ -43,24 +43,24 @@ describe('ResetPasswordPage', () => {
     const user = userEvent.setup();
     renderWithProviders(<ResetPasswordPage />, { route: '/redefinir-senha?token=tok-123' });
 
-    await user.type(screen.getByLabelText('Nova senha'), 'novaSenha123');
-    await user.type(screen.getByLabelText('Confirmar nova senha'), 'outra-coisa1');
-    await user.click(screen.getByRole('button', { name: 'Salvar nova senha' }));
+    await user.type(screen.getByLabelText('New Password'), 'novaSenha123');
+    await user.type(screen.getByLabelText('Confirm new password'), 'outra-coisa1');
+    await user.click(screen.getByRole('button', { name: 'Save New Password' }));
 
-    expect(await screen.findByText('As senhas não conferem.')).toBeInTheDocument();
+    expect(await screen.findByText('Passwords don\'t match.')).toBeInTheDocument();
     expect(authApi.resetPassword).not.toHaveBeenCalled();
   });
 
   it('token inválido/expirado: mostra a mensagem de erro do backend', async () => {
     const user = userEvent.setup();
     vi.mocked(authApi.resetPassword).mockRejectedValue(
-      new Error('Link de recuperação inválido ou expirado. Peça um novo.'));
+      new Error('Invalid or expired recovery link. Ask for a new one.'));
     renderWithProviders(<ResetPasswordPage />, { route: '/redefinir-senha?token=ruim' });
 
-    await user.type(screen.getByLabelText('Nova senha'), 'novaSenha123');
-    await user.type(screen.getByLabelText('Confirmar nova senha'), 'novaSenha123');
-    await user.click(screen.getByRole('button', { name: 'Salvar nova senha' }));
+    await user.type(screen.getByLabelText('New Password'), 'novaSenha123');
+    await user.type(screen.getByLabelText('Confirm new password'), 'novaSenha123');
+    await user.click(screen.getByRole('button', { name: 'Save New Password' }));
 
-    expect(await screen.findByText(/inválido ou expirado/i)).toBeInTheDocument();
+    expect(await screen.findByText(/invalid or expired/i)).toBeInTheDocument();
   });
 });

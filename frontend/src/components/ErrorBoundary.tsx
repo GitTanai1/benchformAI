@@ -31,9 +31,9 @@ export class ErrorBoundary extends Component<Props, State> {
     if (this.state.erro) {
       return (
         <div className="error-boundary">
-          <h1>Algo deu errado</h1>
-          <p>A tela travou por um erro inesperado. Recarregar costuma resolver.</p>
-          <button type="button" onClick={() => window.location.reload()}>Recarregar</button>
+          <h1>Something went wrong</h1>
+          <p>The screen locked for an unexpected error. Reload usually resolves.</p>
+          <button type="button" onClick={() => window.location.reload()}>Reload</button>
         </div>
       );
     }

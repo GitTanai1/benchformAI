@@ -1,3 +1,4 @@
+import { nivelLabel } from '../labels';
 import { useEffect, useState } from 'react';
 import { interviewApi } from '../api/interviewApi';
 import { ErroCarga } from './ErroCarga';
@@ -35,7 +36,7 @@ export function PontosFracosRecorrentes({ treinos, onComecar }: Props) {
     setErro(null);
     interviewApi.pontosFracos()
       .then(d => { if (ativo) setDados(d); })
-      .catch(err => { if (ativo) setErro(err instanceof Error ? err.message : 'Erro ao analisar os pontos fracos'); });
+      .catch(err => { if (ativo) setErro(err instanceof Error ? err.message : 'Error parsing weaknesses'); });
     return () => { ativo = false; };
   }, [chave, suficiente, tentativa]);
 
@@ -52,21 +53,21 @@ export function PontosFracosRecorrentes({ treinos, onComecar }: Props) {
       const nova = await interviewApi.start(p.stack, p.nivel, p.totalPerguntas, null, p.focoPratica);
       onComecar(nova.id);
     } catch (err) {
-      setErroAcao(err instanceof Error ? err.message : 'Erro ao criar o treino');
+      setErroAcao(err instanceof Error ? err.message : 'Error creating training');
       setComecando(false);
     }
   }
 
   return (
     <section className="pontos-fracos" aria-labelledby="pontos-fracos-titulo" aria-busy={!dados && !erro}>
-      <h3 id="pontos-fracos-titulo">Pontos fracos que se repetem</h3>
+      <h3 id="pontos-fracos-titulo">Recurring weaknesses</h3>
 
-      {!dados && !erro && <p className="evolucao-dica">Analisando seus últimos treinos...</p>}
+      {!dados && !erro && <p className="evolucao-dica">Reviewing your recent practice interviews...</p>}
       {erro && <ErroCarga mensagem={erro} onTentar={() => setTentativa(t => t + 1)} />}
 
       {dados && dados.temas.length === 0 && (
         <p className="evolucao-dica">
-          Nenhum ponto fraco se repetiu nos seus últimos {dados.treinosAnalisados} treinos. Bom sinal.
+          No recurring weaknesses in your last {dados.treinosAnalisados} practice interviews.
         </p>
       )}
 
@@ -78,7 +79,7 @@ export function PontosFracosRecorrentes({ treinos, onComecar }: Props) {
                 <div className="pontos-fracos-tema">
                   <strong>{t.tema}</strong>
                   <span className="pontos-fracos-contagem">
-                    em {t.ocorrencias} de {dados.treinosAnalisados} treinos
+                    in {t.ocorrencias} of {dados.treinosAnalisados} practice interviews
                   </span>
                 </div>
                 {t.descricao && <p>{t.descricao}</p>}
@@ -89,11 +90,11 @@ export function PontosFracosRecorrentes({ treinos, onComecar }: Props) {
           {dados.proximoTreino && (
             <div className="pontos-fracos-sugestao">
               <p>
-                Próximo treino sugerido: <strong>{dados.proximoTreino.stack} · {dados.proximoTreino.nivel}</strong>,
-                {' '}com perguntas focadas nesses temas.
+                Suggested next practice: <strong>{dados.proximoTreino.stack} · {nivelLabel[dados.proximoTreino.nivel] ?? dados.proximoTreino.nivel}</strong>,
+                {' '}with questions focused on these topics.
               </p>
               <button type="button" onClick={treinar} disabled={comecando}>
-                {comecando ? 'Preparando treino...' : 'Treinar esses pontos'}
+                {comecando ? 'Preparing practice...' : 'Practice these topics'}
               </button>
             </div>
           )}

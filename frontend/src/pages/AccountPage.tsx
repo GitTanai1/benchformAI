@@ -50,7 +50,7 @@ export function AccountPage() {
     setErroCarregar(null);
     accountApi.get()
       .then(d => { setDetalhes(d); setNome(d.nome); })
-      .catch(err => setErroCarregar(err instanceof Error ? err.message : 'Erro ao carregar a conta'));
+      .catch(err => setErroCarregar(err instanceof Error ? err.message : 'Error loading account'));
   }, [tentativa]);
 
   async function salvarNome(e: FormEvent) {
@@ -62,9 +62,9 @@ export function AccountPage() {
       const atualizado = await accountApi.updateNome(nome.trim());
       setDetalhes(atualizado);
       updateNome(atualizado.nome);
-      setMsgNome('Nome atualizado.');
+      setMsgNome('Name updated.');
     } catch (err) {
-      setErroNome(err instanceof Error ? err.message : 'Erro ao salvar o nome');
+      setErroNome(err instanceof Error ? err.message : 'Error saving name');
     } finally {
       setSalvandoNome(false);
     }
@@ -75,7 +75,7 @@ export function AccountPage() {
     setErroSenha(null);
     setMsgSenha(null);
     if (novaSenha !== confirmarSenha) {
-      setErroConfirmacao('As senhas não conferem.');
+      setErroConfirmacao('Passwords don\'t match.');
       return;
     }
     setSalvandoSenha(true);
@@ -84,13 +84,13 @@ export function AccountPage() {
       setSenhaAtual('');
       setNovaSenha('');
       setConfirmarSenha('');
-      setMsgSenha('Senha alterada.');
+      setMsgSenha('Password changed.');
     } catch (err) {
       // O código é o mesmo do login, mas a mensagem de lá fala em "email ou senha".
       if (err instanceof ApiError && err.errorCode === 'AUTH_INVALID_CREDENTIALS') {
-        setErroSenhaAtual('Senha atual incorreta.');
+        setErroSenhaAtual('Incorrect current password.');
       } else {
-        setErroSenha(err instanceof Error ? err.message : 'Erro ao trocar a senha');
+        setErroSenha(err instanceof Error ? err.message : 'Error changing password');
       }
     } finally {
       setSalvandoSenha(false);
@@ -105,7 +105,7 @@ export function AccountPage() {
       logout();
       navigate('/login', { replace: true });
     } catch (err) {
-      setErroExcluir(err instanceof Error ? err.message : 'Erro ao excluir a conta');
+      setErroExcluir(err instanceof Error ? err.message : 'Error deleting account');
       setExcluindo(false);
     }
   }
@@ -114,18 +114,18 @@ export function AccountPage() {
     return (
       <div className="conta-page">
         <ErroCarga mensagem={erroCarregar} onTentar={() => setTentativa(t => t + 1)} />
-        <Link to="/">Voltar</Link>
+        <Link to="/">Back</Link>
       </div>
     );
   }
 
   if (!detalhes) {
-    return <div className="conta-page"><Carregando texto="Carregando..." /></div>;
+    return <div className="conta-page"><Carregando texto="Loading..." /></div>;
   }
 
   return (
     <div className="conta-page">
-      <h1>Minha conta</h1>
+      <h1>My account</h1>
 
       <div className="conta-abas" role="tablist">
         <button
@@ -135,7 +135,7 @@ export function AccountPage() {
           className={aba === 'detalhes' ? 'conta-aba ativa' : 'conta-aba'}
           onClick={() => setAba('detalhes')}
         >
-          Detalhes
+          Details
         </button>
         <button
           type="button"
@@ -144,29 +144,29 @@ export function AccountPage() {
           className={aba === 'config' ? 'conta-aba ativa' : 'conta-aba'}
           onClick={() => setAba('config')}
         >
-          Configurações
+          Settings
         </button>
       </div>
 
       {aba === 'detalhes' && (
         <section className="conta-secao">
           <dl className="conta-detalhes">
-            <div><dt>Nome</dt><dd>{detalhes.nome}</dd></div>
+            <div><dt>Name</dt><dd>{detalhes.nome}</dd></div>
             <div><dt>Email</dt><dd>{detalhes.email}</dd></div>
             {/* Candidato tem CPF; recrutador não, e em vez disso vê a empresa e
                 o papel nela (os dados da empresa ficam em "Configurações da empresa"). */}
             {detalhes.tipo === 'RECRUTADOR' ? (
               <>
-                <div><dt>Empresa</dt><dd>{detalhes.nomeEmpresa ?? 'Sem empresa'}</dd></div>
+                <div><dt>Company</dt><dd>{detalhes.nomeEmpresa ?? 'No company'}</dd></div>
                 {detalhes.papelEmpresa && (
-                  <div><dt>Papel na empresa</dt><dd>{papelEmpresaLabel[detalhes.papelEmpresa]}</dd></div>
+                  <div><dt>Role in the company</dt><dd>{papelEmpresaLabel[detalhes.papelEmpresa]}</dd></div>
                 )}
               </>
             ) : (
-              <div><dt>CPF</dt><dd>{detalhes.cpfMascarado ?? 'Não informado'}</dd></div>
+              <div><dt>CPF</dt><dd>{detalhes.cpfMascarado ?? 'Not reported'}</dd></div>
             )}
-            <div><dt>Tipo de conta</dt><dd>{tipoContaLabel[detalhes.tipo]}</dd></div>
-            <div><dt>Membro desde</dt><dd>{formatarData(detalhes.criadoEm)}</dd></div>
+            <div><dt>Account type</dt><dd>{tipoContaLabel[detalhes.tipo]}</dd></div>
+            <div><dt>Member since</dt><dd>{formatarData(detalhes.criadoEm)}</dd></div>
           </dl>
         </section>
       )}
@@ -175,33 +175,33 @@ export function AccountPage() {
         <>
           {detalhes.tipo === 'RECRUTADOR' && (
             <section className="conta-secao">
-              <h2>Foto</h2>
+              <h2>Photo</h2>
               <FotoUpload conta={detalhes} onAtualizada={setDetalhes} />
             </section>
           )}
 
           <section className="conta-secao">
-            <h2>Editar nome</h2>
+            <h2>Edit Name</h2>
             <form onSubmit={salvarNome}>
               {erroNome && <p className="erro" role="alert">{erroNome}</p>}
               {msgNome && <p className="aviso" role="status">{msgNome}</p>}
               <label>
-                Nome de exibição
+                Display name
                 <input type="text" value={nome} onChange={e => setNome(e.target.value)} required />
               </label>
               <button type="submit" disabled={salvandoNome || !nome.trim() || nome.trim() === detalhes.nome}>
-                {salvandoNome ? 'Salvando...' : 'Salvar nome'}
+                {salvandoNome ? 'Saving...' : 'Save Name'}
               </button>
             </form>
           </section>
 
           <section className="conta-secao">
-            <h2>Trocar senha</h2>
+            <h2>Change password</h2>
             <form onSubmit={trocarSenha}>
               {erroSenha && <p className="erro" role="alert">{erroSenha}</p>}
               {msgSenha && <p className="aviso" role="status">{msgSenha}</p>}
               <label>
-                Senha atual
+                Current password
                 <PasswordInput
                   value={senhaAtual}
                   onChange={e => { setSenhaAtual(e.target.value); setErroSenhaAtual(null); }}
@@ -212,7 +212,7 @@ export function AccountPage() {
                 <CampoErro mensagem={erroSenhaAtual} />
               </label>
               <label>
-                Nova senha
+                New Password
                 <PasswordInput
                   value={novaSenha}
                   onChange={e => setNovaSenha(e.target.value)}
@@ -222,7 +222,7 @@ export function AccountPage() {
                 />
               </label>
               <label>
-                Confirmar nova senha
+                Confirm new password
                 <PasswordInput
                   value={confirmarSenha}
                   onChange={e => { setConfirmarSenha(e.target.value); setErroConfirmacao(null); }}
@@ -234,16 +234,15 @@ export function AccountPage() {
                 <CampoErro mensagem={erroConfirmacao} />
               </label>
               <button type="submit" disabled={salvandoSenha}>
-                {salvandoSenha ? 'Salvando...' : 'Trocar senha'}
+                {salvandoSenha ? 'Saving...' : 'Change password'}
               </button>
             </form>
           </section>
 
           <section className="conta-secao conta-perigo">
-            <h2>Excluir conta</h2>
+            <h2>Delete Account</h2>
             <p>
-              Isso apaga sua conta e <strong>todas as entrevistas e análises de currículo</strong>.
-              A ação é irreversível.
+              It erases your account and <strong>all interviews and curriculum analyses</strong>The action is irreversible.
             </p>
             {erroExcluir && <p className="erro" role="alert">{erroExcluir}</p>}
             <label className="conta-perigo-check">
@@ -252,7 +251,7 @@ export function AccountPage() {
                 checked={confirmaExclusao}
                 onChange={e => setConfirmaExclusao(e.target.checked)}
               />
-              Entendo que não dá pra desfazer.
+              I understand that this cannot be undone.
             </label>
             <button
               type="button"
@@ -260,13 +259,13 @@ export function AccountPage() {
               disabled={!confirmaExclusao || excluindo}
               onClick={excluirConta}
             >
-              {excluindo ? 'Excluindo...' : 'Excluir minha conta'}
+              {excluindo ? 'Excluindo...' : 'Delete My Account'}
             </button>
           </section>
         </>
       )}
 
-      <Link to="/" className="nova-entrevista">Voltar para o início</Link>
+      <Link to="/" className="nova-entrevista">Back to home</Link>
     </div>
   );
 }

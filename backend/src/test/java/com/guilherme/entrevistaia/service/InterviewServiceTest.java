@@ -715,7 +715,7 @@ class InterviewServiceTest {
 
         assertThat(question.getOrdem()).isEqualTo(1);
         assertThat(question.getPergunta()).isEqualTo("Conte sobre um deploy que deu errado.");
-        assertThat(question.getTopico()).isEqualTo("Pergunta da empresa");
+        assertThat(question.getTopico()).isEqualTo("Question from the company");
         assertThat(question.getDificuldade()).isEqualTo(Dificuldade.INTERMEDIARIO);
         verify(questionRepository).save(question);
         verifyNoInteractions(questionGenerator);

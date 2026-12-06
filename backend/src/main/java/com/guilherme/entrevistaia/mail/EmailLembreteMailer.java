@@ -35,37 +35,37 @@ public class EmailLembreteMailer implements LembreteMailer {
     static String assunto(Lembrete l) {
         MetaTreino meta = l.meta();
         return switch (l.tipo()) {
-            case VESPERA -> "Amanhã é o dia: " + meta.getTitulo();
-            case SEQUENCIA -> "Sua sequência de " + l.sequencia() + " dias termina hoje";
-            case RITMO -> meta.getTitulo() + ": faltam " + faltam(l) + " em " + l.diasRestantes() + " dias";
+            case VESPERA -> "Your goal is tomorrow: " + meta.getTitulo();
+            case SEQUENCIA -> "Your " + l.sequencia() + "-day practice streak ends today";
+            case RITMO -> meta.getTitulo() + ": " + faltam(l) + " left in " + l.diasRestantes() + " days";
         };
     }
 
     String texto(String nome, Lembrete l) {
         MetaTreino meta = l.meta();
-        String progresso = l.feitos() + " de " + meta.getTreinosAlvo() + " treinos concluídos";
+        String progresso = l.feitos() + " of " + meta.getTreinosAlvo() + " practice sessions completed";
         String corpo = switch (l.tipo()) {
-            case VESPERA -> "Sua meta \"" + meta.getTitulo() + "\" é amanhã (" + DATA.format(meta.getDataAlvo()) + "). "
-                + "Você está com " + progresso + ".\n\n"
+            case VESPERA -> "Your goal \"" + meta.getTitulo() + "\" is tomorrow (" + DATA.format(meta.getDataAlvo()) + "). "
+                + "Progress: " + progresso + ".\n\n"
                 + (l.feitos() >= meta.getTreinosAlvo()
-                    ? "Meta cumprida. Se quiser aquecer, um treino curto hoje ajuda a chegar mais solto.\n"
-                    : "Ainda dá tempo de um treino hoje:\n" + frontendBaseUrl + "\n");
-            case SEQUENCIA -> "Você treinou " + l.sequencia() + " dias seguidos e ainda não treinou hoje. "
-                + "Conclua um treino até o fim do dia para manter a sequência.\n\n"
+                    ? "Goal reached. You can do one more practice session to warm up.\n"
+                    : "There's still time for a practice session today:\n" + frontendBaseUrl + "\n");
+            case SEQUENCIA -> "You trained " + l.sequencia() + " days in a row and you haven't trained today. "
+                + "Complete a practice session by the end of the day to keep your streak.\n\n"
                 + frontendBaseUrl + "\n";
-            case RITMO -> "Para a meta \"" + meta.getTitulo() + "\" (" + DATA.format(meta.getDataAlvo()) + "), "
-                + "você está com " + progresso + " e faltam " + l.diasRestantes() + " dias. "
-                + "Um treino hoje ajuda a voltar ao ritmo.\n\n"
+            case RITMO -> "For the goal \"" + meta.getTitulo() + "\" (" + DATA.format(meta.getDataAlvo()) + "), "
+                + "Progress: " + progresso + ", with " + l.diasRestantes() + " days left. "
+                + "A practice session today helps to get back on track.\n\n"
                 + frontendBaseUrl + "\n";
         };
-        return "Olá" + (nome != null && !nome.isBlank() ? " " + nome : "") + ",\n\n"
+        return "Hello" + (nome != null && !nome.isBlank() ? " " + nome : "") + ",\n\n"
             + corpo + "\n"
-            + "Você recebe este email porque os lembretes da sua meta estão ligados. Para parar, "
-            + "abra o Entrevix, clique em \"Editar\" na meta e desmarque \"Receber lembretes por email\".\n";
+            + "You are receiving this email because goal reminders are enabled. To stop them, "
+            + "open BenchForm AI, edit your goal, and turn off \"Receive email reminders\".\n";
     }
 
     private static String faltam(Lembrete l) {
         int n = Math.max(0, l.meta().getTreinosAlvo() - l.feitos());
-        return n == 1 ? "1 treino" : n + " treinos";
+        return n == 1 ? "1 practice session" : n + " practice sessions";
     }
 }

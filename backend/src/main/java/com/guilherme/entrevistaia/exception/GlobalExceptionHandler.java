@@ -32,14 +32,14 @@ public class GlobalExceptionHandler {
         log.error("[{}] {}", ex.getErrorCode(), ex.getMessage(), ex);
         reportar(ex);
         return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
-            .body(new ErrorResponse(ex.getErrorCode(), "Não foi possível processar a resposta da IA no momento."));
+            .body(new ErrorResponse(ex.getErrorCode(), "Could not process the AI response at the moment."));
     }
 
     @ExceptionHandler(AiSchemaValidationException.class)
     public ResponseEntity<ErrorResponse> handleSchemaInvalid(AiSchemaValidationException ex) {
         log.warn("[{}] {}", ex.getErrorCode(), ex.getMessage());
         return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
-            .body(new ErrorResponse(ex.getErrorCode(), "Resposta da IA fora do formato esperado."));
+            .body(new ErrorResponse(ex.getErrorCode(), "AI response out of the expected format."));
     }
 
     @ExceptionHandler(AiRetriesExhaustedException.class)
@@ -47,7 +47,7 @@ public class GlobalExceptionHandler {
         log.error("[{}] {}", ex.getErrorCode(), ex.getMessage());
         reportar(ex);
         return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
-            .body(new ErrorResponse(ex.getErrorCode(), "Serviço de IA indisponível no momento. Tente novamente em instantes."));
+            .body(new ErrorResponse(ex.getErrorCode(), "AI service currently unavailable. Try again in moments."));
     }
 
     @ExceptionHandler(InterviewNotFoundException.class)
@@ -90,7 +90,7 @@ public class GlobalExceptionHandler {
         log.error("[{}] {}", ex.getErrorCode(), ex.getMessage());
         reportar(ex);
         return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
-            .body(new ErrorResponse(ex.getErrorCode(), "Não foi possível gerar a pergunta em tempo real. Tente novamente."));
+            .body(new ErrorResponse(ex.getErrorCode(), "Could not generate the question in real time. Try again."));
     }
 
     @ExceptionHandler(AudioTranscriptionException.class)
@@ -98,7 +98,7 @@ public class GlobalExceptionHandler {
         log.error("[{}] {}", ex.getErrorCode(), ex.getMessage(), ex);
         reportar(ex);
         return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
-            .body(new ErrorResponse(ex.getErrorCode(), "Não foi possível transcrever o áudio. Tente de novo ou digite a resposta."));
+            .body(new ErrorResponse(ex.getErrorCode(), "Unable to transcribe audio. Try again or enter reply."));
     }
 
     @ExceptionHandler(ShareLinkNotFoundException.class)
@@ -204,7 +204,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleUnreadable(HttpMessageNotReadableException ex) {
         log.info("[INVALID_REQUEST_BODY] {}", ex.getMostSpecificCause().getMessage());
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-            .body(new ErrorResponse("INVALID_REQUEST_BODY", "Corpo da requisição inválido."));
+            .body(new ErrorResponse("INVALID_REQUEST_BODY", "Invalid requisition body."));
     }
 
     // Rota que não existe, ou id que nem é um UUID (ex.: /assessments/abc): sem
@@ -214,7 +214,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleRouteNotFound(Exception ex) {
         log.info("[RESOURCE_NOT_FOUND] {}", ex.getMessage());
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
-            .body(new ErrorResponse("RESOURCE_NOT_FOUND", "Recurso não encontrado."));
+            .body(new ErrorResponse("RESOURCE_NOT_FOUND", "Resource not found."));
     }
 
     // Rede de segurança: qualquer exceção NÃO mapeada acima (bug, NullPointerException,
@@ -231,7 +231,7 @@ public class GlobalExceptionHandler {
             Sentry.captureException(ex);
         });
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-            .body(new ErrorResponse("UNEXPECTED_ERROR", "Erro interno. Referência: " + traceId));
+            .body(new ErrorResponse("UNEXPECTED_ERROR", "Internal error. Reference: " + traceId));
     }
 
     // Manda o erro para o Sentry (v1.4, item 5). Só os erros que pedem atenção

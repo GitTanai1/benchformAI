@@ -18,8 +18,8 @@ function celula(valor: string | number | null | undefined): string {
 
 export function resultadosCsv(resultados: AssessmentResult[]): string {
   const cabecalho = [
-    'Nome', 'Email', 'Situação', 'Começou em', 'Concluiu em', 'Perguntas respondidas', 'Total de perguntas',
-    'Nota', 'Recomendação', 'Nível percebido', 'Respostas com alerta de integridade',
+    'Name', 'Email', 'Situation', 'Started on', 'Completed on', 'Questions answered', 'Total questions',
+    'Score', 'Recommendation', 'Perceived level', 'Answers flagged for integrity review',
   ];
   const linhas = resultados.map(r => [
     r.nome, r.email, andamentoTesteLabel[r.status], formatarDataHora(r.iniciadoEm),
@@ -35,7 +35,7 @@ export function nomeArquivoCsv(tituloTeste: string): string {
   const base = tituloTeste
     .normalize('NFD').replace(/[̀-ͯ]/g, '')
     .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-  return `resultados-${base || 'teste'}.csv`;
+  return `results-${base || 'assessment'}.csv`;
 }
 
 export function baixarArquivo(conteudo: string, nome: string, tipo = 'text/csv;charset=utf-8') {

@@ -20,10 +20,10 @@ describe('ConfirmarEmailPage', () => {
   it('confirma ao abrir o link, sem login', async () => {
     renderWithProviders(<ConfirmarEmailPage />, { route: '/confirmar-email?token=abc' });
 
-    expect(await screen.findByText(/Email confirmado/)).toBeInTheDocument();
+    expect(await screen.findByText(/Email verified/)).toBeInTheDocument();
     expect(authApi.confirmEmail).toHaveBeenCalledTimes(1);
     expect(authApi.confirmEmail).toHaveBeenCalledWith('abc');
-    expect(screen.getByRole('link', { name: 'Entrar' })).toHaveAttribute('href', '/login');
+    expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/login');
     expect(accountApi.get).not.toHaveBeenCalled();
   });
 
@@ -34,7 +34,7 @@ describe('ConfirmarEmailPage', () => {
       route: '/confirmar-email?token=abc', auth: { token: 't', nome: 'Ana', tipo: 'CANDIDATO' },
     });
 
-    await screen.findByText(/Email confirmado/);
+    await screen.findByText(/Email verified/);
     await waitFor(() => expect(localStorage.getItem('emailConfirmado')).toBe('true'));
   });
 
@@ -45,12 +45,12 @@ describe('ConfirmarEmailPage', () => {
     renderWithProviders(<ConfirmarEmailPage />, { route: '/confirmar-email?token=velho' });
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Este link de confirmação não vale mais.');
-    expect(screen.getByText(/Reenviar email/)).toBeInTheDocument();
+    expect(screen.getByText(/Resend email/)).toBeInTheDocument();
   });
 
   it('sem token nem chama a API', () => {
     renderWithProviders(<ConfirmarEmailPage />, { route: '/confirmar-email' });
-    expect(screen.getByRole('alert')).toHaveTextContent('falta o código');
+    expect(screen.getByRole('alert')).toHaveTextContent('missing confirmation code');
     expect(authApi.confirmEmail).not.toHaveBeenCalled();
   });
 });

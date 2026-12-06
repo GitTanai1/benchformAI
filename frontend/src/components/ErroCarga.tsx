@@ -4,7 +4,7 @@ export function ErroCarga({ mensagem, onTentar }: { mensagem: string; onTentar: 
   return (
     <div className="erro erro-carga" role="alert">
       <p>{mensagem}</p>
-      <button type="button" onClick={onTentar}>Tentar de novo</button>
+      <button type="button" onClick={onTentar}>Try again</button>
     </div>
   );
 }

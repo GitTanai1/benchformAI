@@ -18,9 +18,9 @@ describe('ConviteDescricoes', () => {
       perfilEmpresa: { site: 'https://acme.com.br/', setor: 'Pagamentos', tamanho: 'DE_51_A_200', cidade: 'Recife' },
     })} />);
 
-    expect(screen.getByText('Sobre a Acme')).toBeInTheDocument();
+    expect(screen.getByText('About Acme')).toBeInTheDocument();
     expect(screen.getByText('Pagamentos')).toBeInTheDocument();
-    expect(screen.getByText('51 a 200 pessoas')).toBeInTheDocument();
+    expect(screen.getByText('51 to 200 people')).toBeInTheDocument();
     expect(screen.getByText('Recife')).toBeInTheDocument();
     const link = screen.getByRole('link', { name: 'acme.com.br' });
     expect(link).toHaveAttribute('href', 'https://acme.com.br/');
@@ -33,9 +33,9 @@ describe('ConviteDescricoes', () => {
       perfilEmpresa: { site: null, setor: null, tamanho: null, cidade: 'Remoto' },
     })} />);
 
-    expect(screen.getByText('Sobre a Acme')).toBeInTheDocument();
+    expect(screen.getByText('About Acme')).toBeInTheDocument();
     expect(screen.getByText('Remoto')).toBeInTheDocument();
-    expect(screen.queryByText('Setor')).not.toBeInTheDocument();
+    expect(screen.queryByText('Industry')).not.toBeInTheDocument();
     expect(screen.queryByRole('link')).not.toBeInTheDocument();
   });
 

@@ -94,9 +94,9 @@ public class AvisoConclusaoService {
     static String recomendacao(Recomendacao r) {
         if (r == null) return null;
         return switch (r) {
-            case APROVADO -> "Aprovado";
-            case APROVADO_COM_RESSALVAS -> "Aprovado com ressalvas";
-            case NAO_APROVADO -> "Não aprovado";
+            case APROVADO -> "Recommended";
+            case APROVADO_COM_RESSALVAS -> "Recommended with reservations";
+            case NAO_APROVADO -> "Not recommended";
         };
     }
 }

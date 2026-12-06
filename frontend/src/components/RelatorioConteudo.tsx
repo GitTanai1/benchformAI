@@ -9,9 +9,9 @@ const NIVEL_ORDEM: Record<NivelPercebido, number> = { JUNIOR: 0, PLENO: 1, SENIO
 
 function compararNiveis(curriculo: NivelPercebido, demonstrado: NivelPercebido) {
   const diff = NIVEL_ORDEM[demonstrado] - NIVEL_ORDEM[curriculo];
-  if (diff === 0) return { veredito: 'condizente', texto: 'Desempenho condizente com o currículo' } as const;
-  if (diff > 0) return { veredito: 'acima', texto: 'Desempenho acima do que o currículo sugeria' } as const;
-  return { veredito: 'abaixo', texto: 'Desempenho abaixo do que o currículo sugeria' } as const;
+  if (diff === 0) return { veredito: 'condizente', texto: 'Performance consistent with the curriculum' } as const;
+  if (diff > 0) return { veredito: 'acima', texto: 'Performance above what the curriculum suggested' } as const;
+  return { veredito: 'abaixo', texto: 'Performance below what the curriculum suggested' } as const;
 }
 
 interface Props {
@@ -41,25 +41,25 @@ export function RelatorioConteudo({ report, resumeAnalysis, transcript, transcri
         >
           <span className="nota-ring-inner">
             <span className="nota-geral">{report.notaGeral}</span>
-            <span className="nota-geral-max">de 10</span>
+            <span className="nota-geral-max">out of 10</span>
           </span>
         </span>
-        <span className="nivel-percebido">Nível percebido: {nivelPercebidoLabel[report.nivelPercebido]}</span>
+        <span className="nivel-percebido">Perceived level: {nivelPercebidoLabel[report.nivelPercebido]}</span>
       </div>
 
       <p className="resumo-executivo">{report.resumoExecutivo}</p>
 
       {resumeAnalysis && (
         <section className={`curriculo-comparacao veredito-${compararNiveis(resumeAnalysis.nivelPercebidoCurriculo, report.nivelPercebido).veredito}`}>
-          <h2>Currículo x desempenho na entrevista</h2>
+          <h2>Recurriculum x performance in the interview</h2>
           <div className="curriculo-comparacao-niveis">
             <span>
-              <span className="curriculo-comparacao-label">Percebido pelo currículo</span>
+              <span className="curriculo-comparacao-label">Based on the résumé</span>
               {nivelPercebidoLabel[resumeAnalysis.nivelPercebidoCurriculo]}
             </span>
             <span aria-hidden="true">→</span>
             <span>
-              <span className="curriculo-comparacao-label">Demonstrado na entrevista</span>
+              <span className="curriculo-comparacao-label">Shown in the interview</span>
               {nivelPercebidoLabel[report.nivelPercebido]}
             </span>
           </div>
@@ -70,7 +70,7 @@ export function RelatorioConteudo({ report, resumeAnalysis, transcript, transcri
           {resumeAnalysis.aderenciaVagaPercentual !== null && (
             <div className="aderencia-vaga">
               <div className="aderencia-vaga-header">
-                <span>Aderência à vaga</span>
+                <span>Job fit</span>
                 <span className="aderencia-vaga-percentual">{resumeAnalysis.aderenciaVagaPercentual}%</span>
               </div>
               <div className="aderencia-vaga-track">
@@ -96,7 +96,7 @@ export function RelatorioConteudo({ report, resumeAnalysis, transcript, transcri
 
       {report.pontosFortes.length > 0 && (
         <section>
-          <h2>Pontos fortes</h2>
+          <h2>Strengths</h2>
           <ul className="pontos-fortes">
             {report.pontosFortes.map((ponto, idx) => <li key={idx}>{ponto}</li>)}
           </ul>
@@ -105,7 +105,7 @@ export function RelatorioConteudo({ report, resumeAnalysis, transcript, transcri
 
       {report.pontosFracos.length > 0 && (
         <section>
-          <h2>Pontos de melhoria</h2>
+          <h2>Improvement points</h2>
           <ul className="pontos-fracos">
             {report.pontosFracos.map((ponto, idx) => <li key={idx}>{ponto}</li>)}
           </ul>
@@ -114,7 +114,7 @@ export function RelatorioConteudo({ report, resumeAnalysis, transcript, transcri
 
       {report.sugestoesEstudo.length > 0 && (
         <section>
-          <h2>Sugestões de estudo</h2>
+          <h2>Study suggestions</h2>
           <ul className="sugestoes-estudo">
             {report.sugestoesEstudo.map((sugestao, idx) => <li key={idx}>{sugestao}</li>)}
           </ul>
@@ -138,7 +138,7 @@ export function TranscricaoAlternavel({ transcript, aberta, onAlternar }: {
   return (
     <section className="report-transcript">
       <button type="button" className="transcript-toggle" onClick={() => onAlternar(!aberta)}>
-        {aberta ? 'Ocultar' : 'Ver'} perguntas e respostas da entrevista
+        {aberta ? 'Hide' : 'Show'} questions and answers
       </button>
       {aberta && (
         <div className="chat-history transcript-history">

@@ -35,14 +35,14 @@ export function CompanyForm({
     e.preventDefault();
     setErro(null);
     if (cnpj !== '' && !isValidCnpj(cnpj)) {
-      setErroCnpj('CNPJ inválido. Confira os números ou deixe o campo em branco.');
+      setErroCnpj('Invalid CNPJ. Check the numbers or leave the field blank.');
       return;
     }
     setSalvando(true);
     try {
       await onSalvar(nome.trim(), cnpj === '' ? undefined : onlyDigitsCnpj(cnpj), descricao.trim());
     } catch (err) {
-      setErro(err instanceof Error ? err.message : 'Erro ao salvar a empresa');
+      setErro(err instanceof Error ? err.message : 'Error saving company');
     } finally {
       setSalvando(false);
     }
@@ -52,7 +52,7 @@ export function CompanyForm({
     <form className="form-empresa" onSubmit={handleSubmit}>
       {erro && <p className="erro" role="alert">{erro}</p>}
       <label>
-        Nome da empresa
+        Company name
         <input
           type="text"
           value={nome}
@@ -62,7 +62,7 @@ export function CompanyForm({
         />
       </label>
       <label>
-        CNPJ (opcional)
+        CNPJ (optional)
         <input
           type="text"
           inputMode="numeric"
@@ -77,12 +77,12 @@ export function CompanyForm({
       </label>
       {comDescricao && (
         <label>
-          Sobre a empresa (opcional)
-          <span className="curriculo-hint">Os candidatos veem este texto no convite do teste.</span>
+          About the company (optional)
+          <span className="curriculo-hint">The candidates see this text in the invitation of the test.</span>
           <textarea
             value={descricao}
             onChange={e => setDescricao(e.target.value)}
-            placeholder="O que a empresa faz, cultura, como é o time..."
+            placeholder="What the company does, culture, what the team is like..."
             rows={4}
             maxLength={2000}
             readOnly={somenteLeitura}
@@ -91,7 +91,7 @@ export function CompanyForm({
       )}
       {!somenteLeitura && (
         <button type="submit" disabled={salvando}>
-          {salvando ? 'Salvando...' : rotuloBotao}
+          {salvando ? 'Saving...' : rotuloBotao}
         </button>
       )}
     </form>

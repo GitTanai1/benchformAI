@@ -38,6 +38,8 @@ class OpenAiQuestionStreamGeneratorTest {
     @SuppressWarnings("unchecked")
     private void simulateDeltas(String... chunks) {
         doAnswer(invocation -> {
+            String systemPrompt = invocation.getArgument(0);
+            assertThat(systemPrompt).contains("TOPICO:", "DIFICULDADE: BASICO or INTERMEDIARIO or AVANCADO", "###");
             Consumer<String> onDelta = invocation.getArgument(2);
             for (String chunk : chunks) {
                 onDelta.accept(chunk);

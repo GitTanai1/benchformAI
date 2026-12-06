@@ -24,12 +24,12 @@ function responderCom(...pedacos: string[]) {
 // também aparece na região aria-live e na bolha de streaming, por isso não
 // dá para usar findByText.
 async function respostaNaConversa(texto: string) {
-  await waitFor(() => expect(document.querySelector('.ajuda-conversa')).toHaveTextContent(`Ajuda: ${texto}`));
+  await waitFor(() => expect(document.querySelector('.ajuda-conversa')).toHaveTextContent(`Help: ${texto}`));
 }
 async function abrir() {
   const user = userEvent.setup();
   render(<AjudaChat tipo="CANDIDATO" />);
-  await user.click(screen.getByRole('button', { name: 'Ajuda' }));
+  await user.click(screen.getByRole('button', { name: 'Help' }));
   return user;
 }
 
@@ -39,30 +39,30 @@ describe('AjudaChat', () => {
   it('abre como diálogo, com o foco no campo e sugestões do tipo de conta', async () => {
     await abrir();
 
-    expect(screen.getByRole('dialog', { name: 'Ajuda' })).toBeInTheDocument();
-    expect(screen.getByLabelText('Sua dúvida')).toHaveFocus();
-    expect(screen.getByRole('button', { name: 'Onde vejo os testes das empresas?' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Ajuda' })).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('dialog', { name: 'Help' })).toBeInTheDocument();
+    expect(screen.getByLabelText('Your question')).toHaveFocus();
+    expect(screen.getByRole('button', { name: 'Where do I see the company tests?' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Help' })).toHaveAttribute('aria-expanded', 'true');
   });
 
   it('recrutador vê outras sugestões', async () => {
     const user = userEvent.setup();
     render(<AjudaChat tipo="RECRUTADOR" />);
-    await user.click(screen.getByRole('button', { name: 'Ajuda' }));
+    await user.click(screen.getByRole('button', { name: 'Help' }));
 
-    expect(screen.getByRole('button', { name: 'Como adiciono alguém à equipe?' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'How do I add someone to the team?' })).toBeInTheDocument();
   });
 
   it('envia com Enter, mostra a resposta e anuncia quando termina', async () => {
     responderCom('Abra a aba', ' "Convites".');
     const user = await abrir();
 
-    await user.type(screen.getByLabelText('Sua dúvida'), 'Onde vejo meus convites?{Enter}');
+    await user.type(screen.getByLabelText('Your question'), 'Onde vejo meus convites?{Enter}');
 
     await respostaNaConversa('Abra a aba "Convites".');
     expect(screen.getByText('Onde vejo meus convites?')).toBeInTheDocument();
     expect(conversar).toHaveBeenCalledWith('Onde vejo meus convites?', [], expect.any(Function), expect.any(AbortSignal));
-    expect(screen.getByLabelText('Sua dúvida')).toHaveValue('');
+    expect(screen.getByLabelText('Your question')).toHaveValue('');
     // Região aria-live recebe a resposta inteira.
     expect(document.querySelector('[aria-live="polite"]')).toHaveTextContent('Abra a aba "Convites".');
   });
@@ -70,30 +70,30 @@ describe('AjudaChat', () => {
   it('Shift+Enter quebra a linha em vez de enviar', async () => {
     const user = await abrir();
 
-    await user.type(screen.getByLabelText('Sua dúvida'), 'linha 1{Shift>}{Enter}{/Shift}linha 2');
+    await user.type(screen.getByLabelText('Your question'), 'linha 1{Shift>}{Enter}{/Shift}linha 2');
 
     expect(conversar).not.toHaveBeenCalled();
-    expect(screen.getByLabelText('Sua dúvida')).toHaveValue('linha 1\nlinha 2');
+    expect(screen.getByLabelText('Your question')).toHaveValue('linha 1\nlinha 2');
   });
 
   it('clicar numa sugestão envia a pergunta', async () => {
     responderCom('Na aba "Convites".');
     const user = await abrir();
 
-    await user.click(screen.getByRole('button', { name: 'Onde vejo os testes das empresas?' }));
+    await user.click(screen.getByRole('button', { name: 'Where do I see the company tests?' }));
 
     await respostaNaConversa('Na aba "Convites".');
-    expect(conversar.mock.calls[0][0]).toBe('Onde vejo os testes das empresas?');
+    expect(conversar.mock.calls[0][0]).toBe('Where do I see the company tests?');
   });
 
   it('manda a conversa anterior como histórico e a guarda na aba', async () => {
     responderCom('Resposta 1');
     const user = await abrir();
-    await user.type(screen.getByLabelText('Sua dúvida'), 'Pergunta 1{Enter}');
+    await user.type(screen.getByLabelText('Your question'), 'Pergunta 1{Enter}');
     await respostaNaConversa('Resposta 1');
 
     responderCom('Resposta 2');
-    await user.type(screen.getByLabelText('Sua dúvida'), 'Pergunta 2{Enter}');
+    await user.type(screen.getByLabelText('Your question'), 'Pergunta 2{Enter}');
     await respostaNaConversa('Resposta 2');
 
     expect(conversar.mock.calls[1][1]).toEqual([
@@ -111,23 +111,23 @@ describe('AjudaChat', () => {
     const user = await abrir();
 
     expect(screen.getByText('Resposta antiga')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Limpar conversa' }));
+    await user.click(screen.getByRole('button', { name: 'Clear Chat' }));
 
     expect(screen.queryByText('Resposta antiga')).not.toBeInTheDocument();
     expect(lerRascunho('ajuda-chat')).toBeNull();
   });
 
   it('falha mostra o erro e "Tentar de novo" reenvia a mesma pergunta', async () => {
-    conversar.mockRejectedValueOnce(new Error('Não consegui responder agora. Tente de novo em instantes.'));
+    conversar.mockRejectedValueOnce(new Error('I couldn\'t answer that right now.'));
     const user = await abrir();
-    await user.type(screen.getByLabelText('Sua dúvida'), 'Como troco a senha?{Enter}');
+    await user.type(screen.getByLabelText('Your question'), 'Como troco a senha?{Enter}');
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Não consegui responder agora.');
+    expect(await screen.findByRole('alert')).toHaveTextContent('I couldn\'t answer that right now.');
     // A pergunta sem resposta sai da conversa, para não ir duplicada no histórico.
     expect(screen.queryByText('Como troco a senha?')).not.toBeInTheDocument();
 
     responderCom('Em "Minha conta".');
-    await user.click(screen.getByRole('button', { name: 'Tentar de novo' }));
+    await user.click(screen.getByRole('button', { name: 'Try again' }));
 
     await respostaNaConversa('Em "Minha conta".');
     expect(conversar).toHaveBeenLastCalledWith('Como troco a senha?', [], expect.any(Function), expect.any(AbortSignal));
@@ -137,21 +137,21 @@ describe('AjudaChat', () => {
   it('429 vira mensagem de esperar um minuto', async () => {
     conversar.mockRejectedValueOnce(new ApiError('Muitas requisições.', 429, 'RATE_LIMITED'));
     const user = await abrir();
-    await user.type(screen.getByLabelText('Sua dúvida'), 'oi{Enter}');
+    await user.type(screen.getByLabelText('Your question'), 'oi{Enter}');
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Espere um minuto');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Wait a minute');
   });
 
   it('não deixa enviar enquanto responde', async () => {
     let terminar: () => void = () => {};
     conversar.mockImplementation(() => new Promise<void>(r => { terminar = r; }));
     const user = await abrir();
-    await user.type(screen.getByLabelText('Sua dúvida'), 'primeira{Enter}');
-    await user.type(screen.getByLabelText('Sua dúvida'), 'segunda');
+    await user.type(screen.getByLabelText('Your question'), 'primeira{Enter}');
+    await user.type(screen.getByLabelText('Your question'), 'segunda');
 
-    expect(screen.getByRole('button', { name: 'Enviar' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Send' })).toBeDisabled();
     terminar();
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Enviar' })).toBeEnabled());
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Send' })).toBeEnabled());
     expect(conversar).toHaveBeenCalledTimes(1);
   });
 
@@ -161,18 +161,18 @@ describe('AjudaChat', () => {
     await user.keyboard('{Escape}');
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Ajuda' })).toHaveFocus();
+    expect(screen.getByRole('button', { name: 'Help' })).toHaveFocus();
   });
 
   it('Tab fica preso dentro do painel', async () => {
     const user = await abrir();
-    const fechar = screen.getByRole('button', { name: 'Fechar ajuda' });
+    const fechar = screen.getByRole('button', { name: 'Close Help' });
 
     // O último focável é o campo (o Enviar está desabilitado sem texto).
-    expect(screen.getByLabelText('Sua dúvida')).toHaveFocus();
+    expect(screen.getByLabelText('Your question')).toHaveFocus();
     await user.tab();
     expect(fechar).toHaveFocus();
     await user.tab({ shift: true });
-    expect(screen.getByLabelText('Sua dúvida')).toHaveFocus();
+    expect(screen.getByLabelText('Your question')).toHaveFocus();
   });
 });

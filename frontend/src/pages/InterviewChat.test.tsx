@@ -90,13 +90,13 @@ describe('InterviewChat', () => {
   it('status "waiting-answer": o campo de resposta está habilitado', () => {
     stubHook({ status: 'waiting-answer' });
     renderChat();
-    expect(screen.getByPlaceholderText('Digite ou grave sua resposta...')).toBeEnabled();
+    expect(screen.getByPlaceholderText('Enter or record your answer...')).toBeEnabled();
   });
 
   it('status "evaluating": mostra o indicador "Analisando sua resposta..." e trava o input', () => {
     stubHook({ status: 'evaluating' });
     renderChat();
-    expect(screen.getByText('Analisando sua resposta...')).toBeInTheDocument();
+    expect(screen.getByText('Analyzing your answer...')).toBeInTheDocument();
     expect(screen.getByPlaceholderText('Aguarde...')).toBeDisabled();
   });
 
@@ -113,7 +113,7 @@ describe('InterviewChat', () => {
     renderChat();
 
     expect(screen.getByText(/Falha na IA/)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Tentar novamente' }));
+    await user.click(screen.getByRole('button', { name: 'Try again' }));
     expect(retry).toHaveBeenCalledTimes(1);
   });
 
@@ -122,8 +122,8 @@ describe('InterviewChat', () => {
     stubHook({ status: 'finished' });
     renderChat();
 
-    expect(screen.queryByPlaceholderText('Digite ou grave sua resposta...')).not.toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Ver relatório completo' }));
+    expect(screen.queryByPlaceholderText('Enter or record your answer...')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'See full report' }));
     expect(onFinished).toHaveBeenCalledTimes(1);
   });
 
@@ -131,10 +131,10 @@ describe('InterviewChat', () => {
     const user = userEvent.setup();
     renderChat();
 
-    await user.click(screen.getByRole('button', { name: 'Sair da entrevista' }));
-    expect(screen.getByText(/Sair agora abandona a entrevista/)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Leave interview' }));
+    expect(screen.getByText(/Leaving now/)).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Sim, sair da entrevista' }));
+    await user.click(screen.getByRole('button', { name: 'Yeah, quit the interview' }));
 
     await waitFor(() => expect(onExit).toHaveBeenCalledTimes(1));
     expect(interviewApi.abandon).toHaveBeenCalledWith('int-1');
@@ -143,14 +143,14 @@ describe('InterviewChat', () => {
   it('mostra o banner de leitura do currículo quando há análise', async () => {
     vi.mocked(interviewApi.getResume).mockResolvedValue({
       id: 'r1', interviewId: 'int-1', nivelPercebidoCurriculo: 'PLENO',
-      resumo: 'Currículo consistente com pleno.', pontosFortes: [], gaps: [],
+      resumo: 'Résumé consistente com pleno.', pontosFortes: [], gaps: [],
       aderenciaVagaPercentual: 80, pontosAderenciaVaga: [], gapsVaga: [],
     });
     renderChat();
 
-    expect(await screen.findByText('Currículo consistente com pleno.')).toBeInTheDocument();
-    expect(screen.getByText('Leitura do currículo')).toBeInTheDocument();
-    expect(screen.getByText(/Aderência à vaga:/)).toBeInTheDocument();
+    expect(await screen.findByText('Résumé consistente com pleno.')).toBeInTheDocument();
+    expect(screen.getByText('Résumé reading')).toBeInTheDocument();
+    expect(screen.getByText(/Job fit:/)).toBeInTheDocument();
   });
 });
 
@@ -170,7 +170,7 @@ describe('InterviewChat em teste de empresa (origem CONVITE)', () => {
   it('mostra o aviso do teste e não pede a leitura do currículo', async () => {
     renderChat();
 
-    expect(await screen.findByText('Teste de Acme')).toBeInTheDocument();
+    expect(await screen.findByText('Assessment by Acme')).toBeInTheDocument();
     expect(screen.getByText('Back-end Java')).toBeInTheDocument();
     expect(interviewApi.getResume).not.toHaveBeenCalled();
   });
@@ -179,7 +179,7 @@ describe('InterviewChat em teste de empresa (origem CONVITE)', () => {
     vi.mocked(interviewApi.get).mockResolvedValue({ ...convite, corMarcaEmpresa: '#ffeb3b' });
     renderChat();
 
-    const banner = (await screen.findByText('Teste de Acme')).closest('.teste-empresa-banner') as HTMLElement;
+    const banner = (await screen.findByText('Assessment by Acme')).closest('.teste-empresa-banner') as HTMLElement;
     expect(banner).toHaveClass('com-marca');
     // Amarelo é claro demais para texto: o acento sai escurecido.
     expect(banner.style.getPropertyValue('--marca-acento')).not.toBe('#ffeb3b');
@@ -188,7 +188,7 @@ describe('InterviewChat em teste de empresa (origem CONVITE)', () => {
   it('sem cor da marca, o banner fica com o visual padrão', async () => {
     renderChat();
 
-    const banner = (await screen.findByText('Teste de Acme')).closest('.teste-empresa-banner') as HTMLElement;
+    const banner = (await screen.findByText('Assessment by Acme')).closest('.teste-empresa-banner') as HTMLElement;
     expect(banner).not.toHaveClass('com-marca');
   });
 
@@ -197,9 +197,9 @@ describe('InterviewChat em teste de empresa (origem CONVITE)', () => {
     stubHook({ status: 'finished' });
     renderChat();
 
-    expect(await screen.findByText(/Teste concluído/)).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Ver relatório completo' })).not.toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Voltar ao início' }));
+    expect(await screen.findByText(/Assessment complete/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'See full report' })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Back to home' }));
     expect(onExit).toHaveBeenCalledTimes(1);
     expect(onFinished).not.toHaveBeenCalled();
   });
@@ -208,8 +208,8 @@ describe('InterviewChat em teste de empresa (origem CONVITE)', () => {
     const user = userEvent.setup();
     renderChat();
 
-    await user.click(await screen.findByRole('button', { name: 'Sair do teste' }));
-    expect(screen.getByText(/não podem ser retomados nem refeitos/)).toBeInTheDocument();
+    await user.click(await screen.findByRole('button', { name: 'Leave assessment' }));
+    expect(screen.getByText(/cannot be resumed or retaken/)).toBeInTheDocument();
   });
 
   it('resposta enviada sem feedback mostra só "Resposta enviada"', () => {
@@ -221,7 +221,7 @@ describe('InterviewChat em teste de empresa (origem CONVITE)', () => {
     });
     renderChat();
 
-    expect(screen.getByText('✓ Resposta enviada')).toBeInTheDocument();
+    expect(screen.getByText('✓ Answer submitted')).toBeInTheDocument();
   });
 });
 
@@ -240,8 +240,8 @@ describe('InterviewChat: perguntas em voz alta', () => {
 
   it('sem síntese de voz no navegador, não mostra a opção', () => {
     renderChat();
-    expect(screen.queryByLabelText('Ler as perguntas em voz alta')).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Ouvir a pergunta' })).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Read the questions aloud')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Listen to the question' })).not.toBeInTheDocument();
   });
 
   it('ligar a leitura automática lê a pergunta atual e fica salvo', async () => {
@@ -250,7 +250,7 @@ describe('InterviewChat: perguntas em voz alta', () => {
     renderChat();
     expect(voz.faladas).toHaveLength(0);
 
-    await user.click(screen.getByLabelText('Ler as perguntas em voz alta'));
+    await user.click(screen.getByLabelText('Read the questions aloud'));
 
     expect(voz.faladas.map(f => f.text)).toEqual(['O que é a JVM?']);
     expect(localStorage.getItem('voz:lerAutomaticamente')).toBe('1');
@@ -261,9 +261,9 @@ describe('InterviewChat: perguntas em voz alta', () => {
     const user = userEvent.setup();
     renderChat();
 
-    await user.click(screen.getByRole('button', { name: 'Ouvir a pergunta' }));
+    await user.click(screen.getByRole('button', { name: 'Listen to the question' }));
 
     expect(voz.faladas.map(f => f.text)).toEqual(['O que é a JVM?']);
-    expect(screen.getByRole('button', { name: 'Parar leitura' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Stop Reading' })).toBeInTheDocument();
   });
 });

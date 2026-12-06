@@ -70,7 +70,7 @@ class OpenAiAnswerEvaluatorTest {
 
         ArgumentCaptor<String> user = ArgumentCaptor.forClass(String.class);
         verify(client).requestJson(eq(OpenAiAnswerEvaluator.SYSTEM_PROMPT_COMPORTAMENTAL), user.capture(), anyString());
-        assertThat(user.getValue()).contains("Cargo ou área: Desenvolvedor back-end", "Competência: Conflito");
+        assertThat(user.getValue()).contains("Position or area: Desenvolvedor back-end", "Competency: Conflito");
     }
 
     @Test

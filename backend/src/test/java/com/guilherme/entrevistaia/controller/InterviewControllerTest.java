@@ -468,7 +468,7 @@ class InterviewControllerTest {
     void uploadResume_deveRetornar400QuandoPdfInvalido() throws Exception {
         UUID interviewId = UUID.randomUUID();
         when(interviewService.analyzeResume(eq(interviewId), eq(user), any()))
-            .thenThrow(new ResumeParseException("Não foi possível ler o arquivo enviado. Confirme que é um PDF válido."));
+            .thenThrow(new ResumeParseException("Could not read the uploaded file. Confirm it is a valid PDF."));
 
         MockMultipartFile arquivo = new MockMultipartFile(
             "arquivo", "curriculo.pdf", "application/pdf", "nao e um pdf".getBytes());

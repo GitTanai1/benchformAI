@@ -43,6 +43,6 @@ export const supportApi = {
     });
 
     if (erroRecebido) throw new Error(erroRecebido);
-    if (!terminou) throw new Error('A conexão caiu antes de a resposta terminar. Tente de novo.');
+    if (!terminou) throw new Error('The connection fell before the answer ended. Try again.');
   },
 };

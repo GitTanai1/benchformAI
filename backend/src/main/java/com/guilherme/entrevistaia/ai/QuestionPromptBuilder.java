@@ -29,35 +29,35 @@ public class QuestionPromptBuilder {
         StringBuilder sb = new StringBuilder();
         boolean comportamental = interview.comportamental();
         if (comportamental) {
-            sb.append("Tipo: entrevista comportamental (método STAR)\n");
-            sb.append("Cargo ou área: ").append(interview.getStack()).append("\n");
+            sb.append("Type: Behavioral interview (STAR method)\n");
+            sb.append("Position or area: ").append(interview.getStack()).append("\n");
         } else {
             sb.append("Stack: ").append(interview.getStack()).append("\n");
         }
-        sb.append("Nível do candidato: ").append(interview.getNivel()).append("\n");
-        sb.append("Pergunta ").append(numeroAtual).append(" de ").append(interview.getTotalPerguntas()).append("\n");
+        sb.append("Candidate level: ").append(interview.getNivel()).append("\n");
+        sb.append("Question ").append(numeroAtual).append(" of ").append(interview.getTotalPerguntas()).append("\n");
 
         if (interview.getDescricaoVaga() != null && !interview.getDescricaoVaga().isBlank()) {
-            sb.append("\nDescrição da vaga:\n").append(interview.getDescricaoVaga()).append("\n");
+            sb.append("\nvacancy description:\n").append(interview.getDescricaoVaga()).append("\n");
         }
 
         if (interview.getFocoPratica() != null && !interview.getFocoPratica().isBlank()) {
-            sb.append("\nFoco de prática (gaps de uma entrevista anterior a reforçar):\n")
+            sb.append("\nPractice focus (gaps from a previous interview to reinforce):\n")
                 .append(interview.getFocoPratica()).append("\n");
         }
 
         ResumeAnalysis resume = interview.getResumeAnalysis();
         if (resume != null) {
-            sb.append("\nLeitura do currículo do candidato:\n");
-            sb.append("Nível percebido pelo currículo: ").append(resume.getNivelPercebidoCurriculo()).append("\n");
+            sb.append("\nReading the candidate's resume:\n");
+            sb.append("Level perceived by the curriculum: ").append(resume.getNivelPercebidoCurriculo()).append("\n");
             sb.append("Resumo: ").append(resume.getResumo()).append("\n");
             if (!resume.getPontosFortes().isEmpty()) {
-                sb.append("Pontos fortes declarados: ").append(String.join(", ", resume.getPontosFortes())).append("\n");
+                sb.append("Declared strength: ").append(String.join(", ", resume.getPontosFortes())).append("\n");
             }
             if (resume.getAderenciaVagaPercentual() != null) {
-                sb.append("Aderência à vaga: ").append(resume.getAderenciaVagaPercentual()).append("%\n");
+                sb.append("Adherence to the position: ").append(resume.getAderenciaVagaPercentual()).append("%\n");
                 if (!resume.getGapsVaga().isEmpty()) {
-                    sb.append("Gaps em relação à vaga: ").append(String.join(", ", resume.getGapsVaga())).append("\n");
+                    sb.append("Gaps in relation to the position: ").append(String.join(", ", resume.getGapsVaga())).append("\n");
                 }
             }
         }
@@ -65,23 +65,23 @@ public class QuestionPromptBuilder {
 
         if (interview.getQuestions().isEmpty()) {
             if (comportamental) {
-                sb.append("Esta é a primeira pergunta da entrevista. Comece com uma situação ")
-                    .append("acessível, compatível com o cargo ou a área e o nível informados.");
+                sb.append("This is the first question of the interview. Start with a situation ")
+                    .append("accessible, compatible with the position or area and level informed.");
             } else {
-                sb.append("Esta é a primeira pergunta da entrevista. Escolha um tópico introdutório ")
-                    .append("compatível com a stack e o nível informados.");
+                sb.append("This is the first question in the interview. Choose an introductory topic ")
+                    .append("compatible with the stack and level reported.");
             }
             return sb.toString();
         }
 
-        sb.append("Histórico da entrevista até agora:\n");
+        sb.append("Interview history so far:\n");
         for (Question q : interview.getQuestions()) {
-            sb.append("- Pergunta ").append(q.getOrdem()).append(" [").append(q.getTopico())
+            sb.append("- Question ").append(q.getOrdem()).append(" [").append(q.getTopico())
                 .append(" / ").append(q.getDificuldade()).append("]: ").append(q.getPergunta()).append("\n");
             if (q.getAnswer() != null) {
-                sb.append("  Resposta do candidato: ").append(q.getAnswer().getRespostaTexto()).append("\n");
-                sb.append("  Avaliação: nota ").append(q.getAnswer().getNota())
-                    .append(", nível de domínio ").append(q.getAnswer().getNivelDominio())
+                sb.append("  Applicant's response: ").append(q.getAnswer().getRespostaTexto()).append("\n");
+                sb.append("  Evaluation: score ").append(q.getAnswer().getNota())
+                    .append(", proficiency level ").append(q.getAnswer().getNivelDominio())
                     .append(", resumo: ").append(q.getAnswer().getResumoAvaliacao()).append("\n");
                 if (!q.getAnswer().getStar().isEmpty()) {
                     sb.append("  STAR: ").append(resumoStar(q.getAnswer().getStar())).append("\n");
@@ -102,8 +102,8 @@ public class QuestionPromptBuilder {
     }
 
     private static final Map<EtapaStar, String> NOMES_ETAPAS = Map.of(
-        EtapaStar.SITUACAO, "Situação",
-        EtapaStar.TAREFA, "Tarefa",
-        EtapaStar.ACAO, "Ação",
-        EtapaStar.RESULTADO, "Resultado");
+        EtapaStar.SITUACAO, "Situation",
+        EtapaStar.TAREFA, "Task",
+        EtapaStar.ACAO, "Action",
+        EtapaStar.RESULTADO, "Result");
 }

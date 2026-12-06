@@ -57,16 +57,16 @@ describe('supportApi.conversar', () => {
 
   it('rejeita com a mensagem do evento "error"', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(sseResponse([
-      'event:error\ndata:{"message":"Não consegui responder agora."}\n\n',
+      'event:error\ndata:{"message":"I couldn\'t answer that right now."}\n\n',
     ])));
 
-    await expect(supportApi.conversar('oi', [], () => {})).rejects.toThrow('Não consegui responder agora.');
+    await expect(supportApi.conversar('oi', [], () => {})).rejects.toThrow('I couldn\'t answer that right now.');
   });
 
   it('rejeita quando a conexão fecha antes do "done"', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(sseResponse(['event:delta\ndata:{"t":"Abra"}\n\n'])));
 
-    await expect(supportApi.conversar('oi', [], () => {})).rejects.toThrow('A conexão caiu');
+    await expect(supportApi.conversar('oi', [], () => {})).rejects.toThrow('The connection fell');
   });
 
   it('429 do rate limit vira ApiError', async () => {

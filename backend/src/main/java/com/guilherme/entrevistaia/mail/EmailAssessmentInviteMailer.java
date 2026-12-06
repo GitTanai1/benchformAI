@@ -29,18 +29,18 @@ public class EmailAssessmentInviteMailer implements AssessmentInviteMailer {
                                         String linkConvite, OffsetDateTime expiraEm) {
         if (!emailSender.configurado()) {
             log.info("[ASSESSMENT_INVITE_MAIL_DISABLED] Email não configurado (defina BREVO_API_KEY ou MAIL_HOST); "
-                + "convite para {} fica só com o link copiado na tela", destinatario);
+                + "invitation to {} gets only the link copied on the screen", destinatario);
             return false;
         }
 
         return emailSender.enviar("ASSESSMENT_INVITE", destinatario,
-            nomeEmpresa + " convidou você para um teste de entrevista - Entrevix",
-            "Olá,\n\n"
-            + "A empresa " + nomeEmpresa + " convidou você para fazer o teste de entrevista \""
-            + tituloTeste + "\" no Entrevix.\n\n"
-            + "Para começar, abra o link abaixo e entre (ou crie sua conta) com este email:\n\n"
+            nomeEmpresa + " invited you to an assessment - BenchForm AI",
+            "Hello,\n\n"
+            + "The company " + nomeEmpresa + " invited you to take the assessment \""
+            + tituloTeste + "\" in BenchForm AI.\n\n"
+            + "To start, open the link below and log in (or create your account) with this email:\n\n"
             + linkConvite + "\n\n"
-            + "O teste pode ser feito uma única vez, até " + DATA.format(expiraEm.atZoneSameInstant(FUSO)) + ".\n"
-            + "Se você não esperava este convite, é só ignorar este email.\n");
+            + "The test can be done only once, until " + DATA.format(expiraEm.atZoneSameInstant(FUSO)) + ".\n"
+            + "If you did not expect this invitation, just ignore this email.\n");
     }
 }

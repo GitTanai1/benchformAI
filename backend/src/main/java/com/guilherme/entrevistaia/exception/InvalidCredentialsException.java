@@ -6,6 +6,6 @@ package com.guilherme.entrevistaia.exception;
 // cadastrados. Vira HTTP 401.
 public class InvalidCredentialsException extends AppException {
     public InvalidCredentialsException() {
-        super("AUTH_INVALID_CREDENTIALS", "Email ou senha inválidos", null);
+        super("AUTH_INVALID_CREDENTIALS", "Invalid email or password", null);
     }
 }

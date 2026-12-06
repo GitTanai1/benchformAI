@@ -41,7 +41,7 @@ export function AssessmentInvitePage() {
         // pessoa pedir um link novo seria errado.
         const recusado = err instanceof ApiError && err.status < 500;
         if (recusado) setInvalido(err.message);
-        else setFalhaCarga(err instanceof Error ? err.message : 'Erro ao carregar o convite');
+        else setFalhaCarga(err instanceof Error ? err.message : 'Error loading invitation');
       });
   }, [token, tentativa]);
 
@@ -66,7 +66,7 @@ export function AssessmentInvitePage() {
       navigate(`/interview/${interview.id}`, { replace: true });
     } catch (err) {
       setContaErrada(err instanceof ApiError && err.errorCode === 'ASSESSMENT_INVITE_WRONG_ACCOUNT');
-      setErro(err instanceof Error ? err.message : 'Não foi possível começar o teste');
+      setErro(err instanceof Error ? err.message : 'Unable to start test');
       setComecando(false);
     }
   }
@@ -75,13 +75,12 @@ export function AssessmentInvitePage() {
     return (
       <div className="auth-page">
         <div className="auth-form">
-          <h1>Convite indisponível</h1>
+          <h1>Invitation unavailable</h1>
           <p className="erro" role="alert">{invalido}</p>
           <p className="auth-intro">
-            Se você ainda não fez o teste, peça um novo link para a empresa. Testes que você
-            já começou continuam na aba Convites.
+            If you have not yet taken the test, ask for a new link to the company. Tests you have already started continue in the Invitations tab.
           </p>
-          <p className="auth-switch"><Link to="/">Ir para o início</Link></p>
+          <p className="auth-switch"><Link to="/">Go to home</Link></p>
         </div>
       </div>
     );
@@ -96,7 +95,7 @@ export function AssessmentInvitePage() {
   }
 
   if (!convite) {
-    return <div className="auth-page"><Carregando texto="Carregando convite..." /></div>;
+    return <div className="auth-page"><Carregando texto="Loading invitation..." /></div>;
   }
 
   return (
@@ -104,16 +103,16 @@ export function AssessmentInvitePage() {
       <div {...propsMarca(convite.corMarcaEmpresa, 'auth-form convite-teste')}>
         <div className="convite-empresa-cabecalho">
           <LogoEmpresa logoId={convite.logoEmpresaId} nome={convite.nomeEmpresa} />
-          <p className="convite-teste-empresa">Teste de {convite.nomeEmpresa}</p>
+          <p className="convite-teste-empresa">Assessment {convite.nomeEmpresa}</p>
         </div>
         <h1>{convite.titulo}</h1>
         <dl className="convite-teste-dados">
           <div><dt>Stack</dt><dd>{convite.stack}</dd></div>
-          <div><dt>Nível</dt><dd>{nivelLabel[convite.nivel] ?? convite.nivel}</dd></div>
-          <div><dt>Perguntas</dt><dd>{convite.totalPerguntas}</dd></div>
-          <div><dt>Duração</dt><dd>{duracaoEstimada(convite.totalPerguntas)}</dd></div>
+          <div><dt>Level</dt><dd>{nivelLabel[convite.nivel] ?? convite.nivel}</dd></div>
+          <div><dt>Questions</dt><dd>{convite.totalPerguntas}</dd></div>
+          <div><dt>Duration</dt><dd>{duracaoEstimada(convite.totalPerguntas)}</dd></div>
           <div>
-            <dt>Começar até</dt>
+            <dt>Start by</dt>
             <dd className={prazoCurto(convite.expiraEm) ? 'convite-prazo-curto' : undefined}>
               {formatarData(convite.expiraEm)}
               {prazoCurto(convite.expiraEm) && ` (${prazoLabel(convite.expiraEm)})`}
@@ -122,7 +121,7 @@ export function AssessmentInvitePage() {
         </dl>
         <ConviteDescricoes convite={convite} abertos />
         <p className="auth-intro">
-          É uma entrevista com a IA, como um treino, mas as respostas vão para a empresa.
+          It's an interview with the AI, like a practice, but the answers go to the company.
         </p>
         <ComoFuncionaTeste totalPerguntas={convite.totalPerguntas} aberto />
 
@@ -131,15 +130,14 @@ export function AssessmentInvitePage() {
         {!isAuthenticated && (
           <>
             <p className="auth-intro">
-              O convite é para <strong>{convite.email}</strong>. Entre ou crie sua conta de
-              candidato com esse email para fazer o teste.
+              The invitation is for <strong>{convite.email}</strong>. Enter or create your candidate account with this email to take the test.
             </p>
-            <Link className="botao-link" to={`/login?voltar=${voltar}`}>Já tenho conta: entrar</Link>
+            <Link className="botao-link" to={`/login?voltar=${voltar}`}>Sign in</Link>
             <Link
               className="botao-link botao-link-secundario"
               to={`/register?voltar=${voltar}&email=${encodeURIComponent(convite.email)}`}
             >
-              Criar conta de candidato
+              Create candidate account
             </Link>
           </>
         )}
@@ -147,19 +145,18 @@ export function AssessmentInvitePage() {
         {isAuthenticated && tipo === 'RECRUTADOR' && (
           <>
             <p className="aviso">
-              Você está numa conta de recrutador. Só contas de candidato fazem testes:
-              saia e entre com a conta de <strong>{convite.email}</strong>.
+              You're in a recruiter account <strong>{convite.email}</strong>.
             </p>
-            <button type="button" onClick={sair}>Sair desta conta</button>
+            <button type="button" onClick={sair}>Sign out</button>
           </>
         )}
 
         {isAuthenticated && tipo === 'CANDIDATO' && (
           contaErrada ? (
-            <button type="button" onClick={sair}>Sair e entrar com {convite.email}</button>
+            <button type="button" onClick={sair}>Sign out and sign in with {convite.email}</button>
           ) : (
             <button type="button" onClick={comecar} disabled={comecando}>
-              {comecando ? 'Preparando o teste...' : 'Começar o teste'}
+              {comecando ? 'Preparing the test...' : 'Start assessment'}
             </button>
           )
         )}

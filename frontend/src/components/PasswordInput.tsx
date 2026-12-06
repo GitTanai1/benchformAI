@@ -36,7 +36,7 @@ export function PasswordInput(props: Props) {
         type="button"
         className="password-toggle"
         onClick={() => setVisivel(v => !v)}
-        aria-label={visivel ? 'Ocultar senha' : 'Mostrar senha'}
+        aria-label={visivel ? 'Hide Password' : 'Show Password'}
         aria-pressed={visivel}
       >
         {visivel ? <EyeOffIcon /> : <EyeIcon />}

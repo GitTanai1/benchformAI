@@ -19,7 +19,7 @@ describe('integridade', () => {
 
   it('descreve os alertas de uma resposta', () => {
     expect(descreverAlertas({ colagensBloqueadas: 2, saidasAba: 1, segundosFora: 40, segundosResposta: 90 }))
-      .toEqual(['Tentou colar 2 vezes', 'Saiu da aba 1 vez (40 s fora)']);
+      .toEqual(['Tried to paste 2 times', 'Left the tab once (40 s out)']);
     expect(descreverAlertas({ colagensBloqueadas: 0, saidasAba: 0, segundosFora: 0, segundosResposta: 90 })).toEqual([]);
   });
 

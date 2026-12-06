@@ -15,10 +15,10 @@ export const PRAZO_CURTO_DIAS = 3;
 // diante a data: "vale até 12/12/2026".
 export function prazoLabel(iso: string, agora: Date = new Date()): string {
   const dias = diasAte(iso, agora);
-  if (dias <= 0) return 'vence hoje';
-  if (dias === 1) return 'vence amanhã';
-  if (dias <= 7) return `vence em ${dias} dias`;
-  return `vale até ${formatarData(iso)}`;
+  if (dias <= 0) return 'expires today';
+  if (dias === 1) return 'expires tomorrow';
+  if (dias <= 7) return `expires in ${dias} days`;
+  return `valid until ${formatarData(iso)}`;
 }
 
 export function prazoCurto(iso: string, agora: Date = new Date()): boolean {

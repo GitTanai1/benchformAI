@@ -35,9 +35,9 @@ export function AvisoConfirmarEmail() {
     setMensagem(null);
     try {
       await accountApi.reenviarConfirmacao();
-      setMensagem('Enviamos um novo link. Confira também a caixa de spam.');
+      setMensagem('We sent a new link. Check your inbox and spam folder.');
     } catch (err) {
-      setMensagem(err instanceof Error ? err.message : 'Não foi possível reenviar agora.');
+      setMensagem(err instanceof Error ? err.message : 'Could not resend now.');
     } finally {
       setOcupado(false);
     }
@@ -49,9 +49,9 @@ export function AvisoConfirmarEmail() {
     try {
       const conta = await accountApi.get();
       if (conta.emailConfirmado !== false) setEmailConfirmado(true);
-      else setMensagem('Ainda não recebemos a confirmação. Abra o link que enviamos por email.');
+      else setMensagem('We haven\'t received confirmation yet. Open the link we sent by email.');
     } catch (err) {
-      setMensagem(err instanceof Error ? err.message : 'Não foi possível conferir agora.');
+      setMensagem(err instanceof Error ? err.message : 'Could not check now.');
     } finally {
       setOcupado(false);
     }
@@ -60,14 +60,13 @@ export function AvisoConfirmarEmail() {
   return (
     <div className="aviso-confirmar-email" role="status">
       <p>
-        <strong>Confirme seu email.</strong>{' '}
-        Enviamos um link para {email ? <strong>{email}</strong> : 'o seu email'}. Até lá, você navega
-        normalmente, mas não começa treinos nem cria testes.
+        <strong>Verify your email.</strong>{' '}
+        We sent a link to {email ? <strong>{email}</strong> : 'your email'}. You can browse before verifying, but you cannot start practice or create assessments.
       </p>
       <div className="aviso-confirmar-email-acoes">
-        <button type="button" onClick={reenviar} disabled={ocupado}>Reenviar email</button>
+        <button type="button" onClick={reenviar} disabled={ocupado}>Resend email</button>
         <button type="button" className="botao-secundario" onClick={jaConfirmei} disabled={ocupado}>
-          Já confirmei
+          I've verified my email
         </button>
       </div>
       {mensagem && <p className="aviso-confirmar-email-msg" aria-live="polite">{mensagem}</p>}

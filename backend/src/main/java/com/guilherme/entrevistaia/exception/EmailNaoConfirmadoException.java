@@ -7,7 +7,7 @@ public class EmailNaoConfirmadoException extends AppException {
 
     public EmailNaoConfirmadoException() {
         super("EMAIL_NOT_CONFIRMED",
-            "Confirme seu email para continuar. Enviamos um link para a sua caixa de entrada; "
-                + "se não chegou, use \"Reenviar email\" no aviso do topo.", null);
+            "Confirm your email to continue. We sent a link to your inbox; "
+                + "if you have not arrived, use \"Resend email\" in the top warning.", null);
     }
 }

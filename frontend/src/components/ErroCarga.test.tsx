@@ -9,7 +9,7 @@ describe('ErroCarga', () => {
     render(<ErroCarga mensagem="Sem conexão" onTentar={onTentar} />);
 
     expect(screen.getByRole('alert')).toHaveTextContent('Sem conexão');
-    await userEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
     expect(onTentar).toHaveBeenCalledTimes(1);
   });
 });

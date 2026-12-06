@@ -39,7 +39,7 @@ export function AssessmentDetailPage() {
       setConvites(lista);
       setResultados(feitos);
     } catch (err) {
-      setErroCarga(err instanceof Error ? err.message : 'Erro ao carregar o teste');
+      setErroCarga(err instanceof Error ? err.message : 'Error loading test');
     }
   }, [id]);
 
@@ -55,29 +55,29 @@ export function AssessmentDetailPage() {
       await carregar();
       setSucesso(mensagem);
     } catch (err) {
-      setErro(err instanceof Error ? err.message : 'Não foi possível concluir a ação');
+      setErro(err instanceof Error ? err.message : 'Unable to complete action');
     }
   }
 
   function arquivar() {
-    if (!window.confirm('Arquivar este teste? Os convites pendentes deixam de valer; quem já começou ainda pode terminar.')) return;
-    void executar(() => assessmentApi.archive(id), 'Teste arquivado.');
+    if (!window.confirm('File this test? Pending invitations are no longer valid; whoever has already started can still finish.')) return;
+    void executar(() => assessmentApi.archive(id), 'Test filed.');
   }
 
   function cancelarConvite(convite: AssessmentInvite) {
-    if (!window.confirm(`Cancelar o convite de ${convite.email}? O link deixa de funcionar.`)) return;
-    void executar(() => assessmentApi.cancelInvite(id, convite.id), 'Convite cancelado.');
+    if (!window.confirm(`Cancel the invitation of ${convite.email}? The link stops working.`)) return;
+    void executar(() => assessmentApi.cancelInvite(id, convite.id), 'Invitation cancelled.');
   }
 
   if (erroCarga) {
     return (
       <div className="equipe-page">
         <ErroCarga mensagem={erroCarga} onTentar={() => void carregar()} />
-        <Link to="/empresa/testes">Voltar aos testes</Link>
+        <Link to="/empresa/testes">Back to assessments</Link>
       </div>
     );
   }
-  if (!teste) return <div className="equipe-page"><Carregando texto="Carregando teste..." /></div>;
+  if (!teste) return <div className="equipe-page"><Carregando texto="Loading assessment..." /></div>;
 
   const situacao = situacaoTeste(teste);
 
@@ -85,20 +85,20 @@ export function AssessmentDetailPage() {
     <div className="equipe-page">
       <header className="equipe-cabecalho testes-cabecalho">
         <div>
-          <p className="painel-sobretitulo">Teste de entrevista</p>
+          <p className="painel-sobretitulo">Interview assessment</p>
           <h1>{teste.titulo}</h1>
           <p className="painel-texto">
             <span className={situacao.classe}>{situacao.texto}</span>{' '}
-            Criado em {formatarData(teste.criadoEm)}{teste.criadoPor && ` por ${teste.criadoPor}`} ·
-            {teste.aberto ? ' vale até ' : ' valia até '}{formatarData(teste.expiraEm)}
+            Created on {formatarData(teste.criadoEm)}{teste.criadoPor && ` by ${teste.criadoPor}`} ·
+            {teste.aberto ? ' it\'s up to ' : ' was worth it '}{formatarData(teste.expiraEm)}
           </p>
         </div>
         <div className="item-equipe-acoes">
           {teste.editavel && (
-            <Link to={`/empresa/testes/${teste.id}/editar`} className="botao-link botao-link-secundario">Editar</Link>
+            <Link to={`/empresa/testes/${teste.id}/editar`} className="botao-link botao-link-secundario">Edit</Link>
           )}
           {teste.status === 'ATIVO' && (
-            <button type="button" className="botao-perigo" onClick={arquivar}>Arquivar</button>
+            <button type="button" className="botao-perigo" onClick={arquivar}>Archive</button>
           )}
         </div>
       </header>
@@ -107,36 +107,36 @@ export function AssessmentDetailPage() {
       {sucesso && <p className="aviso-sucesso" role="status">{sucesso}</p>}
 
       <section className="painel-card">
-        <h2>Como é o teste</h2>
+        <h2>How's the test?</h2>
         <dl className="convite-teste-dados">
           <div><dt>Stack</dt><dd>{teste.stack}</dd></div>
-          <div><dt>Nível</dt><dd>{nivelLabel[teste.nivel] ?? teste.nivel}</dd></div>
-          <div><dt>Perguntas</dt><dd>{teste.totalPerguntas}</dd></div>
-          <div><dt>Fixas</dt><dd>{teste.perguntasFixas.length}</dd></div>
-          <div><dt>Duração</dt><dd>{duracaoEstimada(teste.totalPerguntas)}</dd></div>
+          <div><dt>Level</dt><dd>{nivelLabel[teste.nivel] ?? teste.nivel}</dd></div>
+          <div><dt>Questions</dt><dd>{teste.totalPerguntas}</dd></div>
+          <div><dt>Fixed questions</dt><dd>{teste.perguntasFixas.length}</dd></div>
+          <div><dt>Duration</dt><dd>{duracaoEstimada(teste.totalPerguntas)}</dd></div>
         </dl>
         {teste.perguntasFixas.length > 0 ? (
           <>
             <p className="painel-texto">
-              Estas vêm primeiro, nesta ordem; a IA gera as outras {teste.totalPerguntas - teste.perguntasFixas.length}.
+              These come first, in this order; the AI generates the other {teste.totalPerguntas - teste.perguntasFixas.length}.
             </p>
             <ol className="lista-perguntas-fixas">
               {teste.perguntasFixas.map((pergunta, i) => <li key={i}>{pergunta}</li>)}
             </ol>
           </>
         ) : (
-          <p className="painel-texto">Sem perguntas fixas: a IA gera todas.</p>
+          <p className="painel-texto">No fixed questions: AI generates them all.</p>
         )}
         {teste.descricaoVaga && (
           <details className="descricao-vaga">
-            <summary>Descrição da vaga</summary>
+            <summary>Job description</summary>
             <p>{teste.descricaoVaga}</p>
           </details>
         )}
         <AvisoConclusao teste={teste} onAlterado={setTeste} />
         {!teste.editavel && teste.aberto && (
           <p className="hint-campo hint-sem-margem">
-            Um candidato já começou, então o teste não pode mais ser editado.
+            One candidate has already started, so the test can no longer be edited.
           </p>
         )}
       </section>
@@ -145,17 +145,17 @@ export function AssessmentDetailPage() {
         <ConvidarCandidato assessmentId={teste.id} onConvidado={carregar} />
       ) : (
         <p className="aviso">
-          Este teste {teste.status === 'ARQUIVADO' ? 'foi arquivado' : 'venceu'} e não aceita novos convites.
+          This assessment {teste.status === 'ARQUIVADO' ? 'was archived' : 'expired'} and no longer accepts invitations.
         </p>
       )}
 
       <ResultadosTeste assessmentId={teste.id} tituloTeste={teste.titulo} resultados={resultados} />
 
       <section className="painel-card">
-        <h2>Convites ({convites.length})</h2>
+        <h2>Invitations ({convites.length})</h2>
         {convites.length === 0 ? (
           <p className="painel-texto">
-            Ninguém foi convidado ainda.{teste.aberto && ' Mande o primeiro convite em "Convidar candidato".'}
+            No one's been invited yet.{teste.aberto && ' Select "Invite candidate" to send the first invitation.'}
           </p>
         ) : (
           <ul className="lista-equipe">
@@ -164,9 +164,9 @@ export function AssessmentDetailPage() {
                 <div className="item-equipe-info">
                   <span className="item-equipe-nome">{convite.email}</span>
                   <span className="item-equipe-detalhe">
-                    Convidado em {formatarData(convite.criadoEm)}
-                    {convite.convidadoPor && ` por ${convite.convidadoPor}`}
-                    {convite.aceitoEm && ` · começou em ${formatarDataHora(convite.aceitoEm)}`}
+                    Invited on {formatarData(convite.criadoEm)}
+                    {convite.convidadoPor && ` by ${convite.convidadoPor}`}
+                    {convite.aceitoEm && ` · started in ${formatarDataHora(convite.aceitoEm)}`}
                   </span>
                 </div>
                 <span className={`tag-papel tag-convite-${(convite.interviewStatus ?? convite.status).toLowerCase()}`}>
@@ -177,7 +177,7 @@ export function AssessmentDetailPage() {
                 {convite.status === 'PENDENTE' && (
                   <div className="item-equipe-acoes">
                     <button type="button" className="botao-perigo" onClick={() => cancelarConvite(convite)}>
-                      Cancelar convite
+                      Cancel invitation
                     </button>
                   </div>
                 )}
@@ -198,7 +198,7 @@ const filtroLabel: Record<FiltroRecomendacao, string> = {
   APROVADO: recomendacaoLabel.APROVADO,
   APROVADO_COM_RESSALVAS: recomendacaoLabel.APROVADO_COM_RESSALVAS,
   NAO_APROVADO: recomendacaoLabel.NAO_APROVADO,
-  SEM_NOTA: 'Sem nota ainda',
+  SEM_NOTA: 'No note yet',
 };
 
 // Maior nota primeiro (sem nota vai para o fim); empate ou "recentes": quem
@@ -216,10 +216,10 @@ export function ordenarResultados(lista: AssessmentResult[], ordem: Ordem): Asse
 
 function andamento(r: AssessmentResult): string {
   if (r.status === 'FINALIZADA') {
-    return r.finalizadoEm ? `Concluiu em ${formatarDataHora(r.finalizadoEm)}` : 'Concluiu';
+    return r.finalizadoEm ? `Finished in ${formatarDataHora(r.finalizadoEm)}` : 'Completed';
   }
-  const progresso = `${r.perguntasRespondidas} de ${r.totalPerguntas} respondidas`;
-  return r.status === 'ABANDONADA' ? `Desistiu · ${progresso}` : `Fazendo o teste · ${progresso}`;
+  const progresso = `${r.perguntasRespondidas} of ${r.totalPerguntas} answered`;
+  return r.status === 'ABANDONADA' ? `Withdrew · ${progresso}` : `In progress · ${progresso}`;
 }
 
 // Painel de resultados: quem aceitou o convite, com nota e recomendação do
@@ -235,8 +235,8 @@ function AvisoConclusao({ teste, onAlterado }: { teste: Assessment; onAlterado: 
     return teste.criadoPor ? (
       <p className="hint-campo hint-sem-margem">
         {ligado
-          ? `Quando um candidato termina ou desiste, ${teste.criadoPor} recebe um aviso por email.`
-          : `${teste.criadoPor} desligou os avisos por email deste teste.`}
+          ? `When a candidate finishes or quits, ${teste.criadoPor} receives an email notice.`
+          : `${teste.criadoPor} turned off the email notices for this test.`}
       </p>
     ) : null;
   }
@@ -247,7 +247,7 @@ function AvisoConclusao({ teste, onAlterado }: { teste: Assessment; onAlterado: 
     try {
       onAlterado(await assessmentApi.avisoConclusao(teste.id, novo));
     } catch (err) {
-      setErro(err instanceof Error ? err.message : 'Não foi possível salvar.');
+      setErro(err instanceof Error ? err.message : 'Couldn\'t save.');
     } finally {
       setSalvando(false);
     }
@@ -257,9 +257,9 @@ function AvisoConclusao({ teste, onAlterado }: { teste: Assessment; onAlterado: 
     <div className="aviso-conclusao">
       <label>
         <input type="checkbox" checked={ligado} disabled={salvando} onChange={e => void alternar(e.target.checked)} />
-        Avisar por email quando um candidato terminar ou desistir
+        Email me when a candidate finishes or withdraws
       </label>
-      <p className="hint-campo hint-sem-margem">O email vai só para você, que criou o teste, com a nota (ou quantas perguntas respondeu, se desistiu) e o link do resultado.</p>
+      <p className="hint-campo hint-sem-margem">The email only goes to you, who created the test, with the note (or how many questions you answered, if you gave up) and the result link.</p>
       {erro && <p className="erro" role="alert">{erro}</p>}
     </div>
   );
@@ -295,31 +295,31 @@ function ResultadosTeste({ assessmentId, tituloTeste, resultados }: {
   return (
     <section className="painel-card">
       <div className="resultados-cabecalho">
-        <h2>Resultados ({resultados.length})</h2>
+        <h2>Results ({resultados.length})</h2>
         {resultados.length > 0 && (
           <button
             type="button"
             className="botao-secundario"
             onClick={() => baixarArquivo(resultadosCsv(ordenarResultados(resultados, ordem)), nomeArquivoCsv(tituloTeste))}
           >
-            Exportar CSV
+            Export CSV
           </button>
         )}
       </div>
       {resultados.length === 0 ? (
-        <p className="painel-texto">Ninguém começou o teste ainda. Os resultados aparecem aqui.</p>
+        <p className="painel-texto">No one's started the test yet.</p>
       ) : (
         <>
           <div className="resultados-filtros">
             <label>
-              Ordenar por
+              Sort by
               <select value={ordem} onChange={e => setOrdem(e.target.value as Ordem)}>
-                <option value="nota">Maior nota</option>
-                <option value="recentes">Mais recentes</option>
+                <option value="nota">Highest score</option>
+                <option value="recentes">Latest</option>
               </select>
             </label>
             <label>
-              Recomendação
+              Recommendation
               <select value={filtro} onChange={e => setFiltro(e.target.value as FiltroRecomendacao)}>
                 {(Object.keys(filtroLabel) as FiltroRecomendacao[]).map(f => (
                   <option key={f} value={f}>{filtroLabel[f]}</option>
@@ -329,7 +329,7 @@ function ResultadosTeste({ assessmentId, tituloTeste, resultados }: {
           </div>
 
           {visiveis.length === 0 ? (
-            <p className="painel-texto">Nenhum candidato com essa recomendação.</p>
+            <p className="painel-texto">No candidate with that recommendation.</p>
           ) : (
             <ul className="lista-equipe">
               {visiveis.map(r => (
@@ -340,14 +340,14 @@ function ResultadosTeste({ assessmentId, tituloTeste, resultados }: {
                     checked={selecionados.includes(r.interviewId)}
                     disabled={!selecionados.includes(r.interviewId) && selecionados.length >= MAX_COMPARAR}
                     onChange={() => alternar(r.interviewId)}
-                    aria-label={`Selecionar ${r.nome} para comparar`}
+                    aria-label={`Select ${r.nome} to compare`}
                   />
                   <div className="item-equipe-info">
                     <span className="item-equipe-nome">{r.nome}</span>
                     <span className="item-equipe-detalhe">{r.email} · {andamento(r)}</span>
                     {!!r.respostasComAlerta && (
                       <span className="item-equipe-detalhe integridade-alerta-texto">
-                        ⚠ {r.respostasComAlerta === 1 ? '1 resposta' : `${r.respostasComAlerta} respostas`} com sinal de cola
+                        ⚠ {r.respostasComAlerta === 1 ? '1 answer' : `${r.respostasComAlerta} answers`} with a paste alert
                       </span>
                     )}
                   </div>
@@ -359,7 +359,7 @@ function ResultadosTeste({ assessmentId, tituloTeste, resultados }: {
                       </span>
                     </span>
                   ) : r.status === 'FINALIZADA' ? (
-                    <span className="tag-papel">Relatório em preparo</span>
+                    <span className="tag-papel">Report in preparation</span>
                   ) : (
                     <span className={`tag-papel tag-convite-${r.status.toLowerCase()}`}>
                       {andamentoTesteLabel[r.status]}
@@ -370,7 +370,7 @@ function ResultadosTeste({ assessmentId, tituloTeste, resultados }: {
                       to={`/empresa/testes/${assessmentId}/candidatos/${r.interviewId}`}
                       className="botao-link botao-link-secundario"
                     >
-                      Ver resultado
+                      View result
                     </Link>
                   </div>
                 </li>
@@ -381,18 +381,18 @@ function ResultadosTeste({ assessmentId, tituloTeste, resultados }: {
             <div className="comparar-barra" role="status">
               <span>
                 {selecionados.length === 0
-                  ? `Marque de ${MIN_COMPARAR} a ${MAX_COMPARAR} candidatos para comparar lado a lado.`
-                  : `${selecionados.length} selecionado${selecionados.length === 1 ? '' : 's'}` +
-                    (selecionados.length >= MAX_COMPARAR ? ` (máximo de ${MAX_COMPARAR})` : '')}
+                  ? `Mark from ${MIN_COMPARAR} to ${MAX_COMPARAR} candidates to compare side by side.`
+                  : `${selecionados.length} selected` +
+                    (selecionados.length >= MAX_COMPARAR ? ` (maximum ${MAX_COMPARAR})` : '')}
               </span>
               <div className="comparar-barra-acoes">
                 {selecionados.length > 0 && (
                   <button type="button" className="botao-secundario" onClick={() => setSelecionados([])}>
-                    Limpar
+                    Clear
                   </button>
                 )}
                 <button type="button" onClick={comparar} disabled={selecionados.length < MIN_COMPARAR}>
-                  Comparar
+                  Compare
                 </button>
               </div>
             </div>
@@ -425,7 +425,7 @@ function ConvidarCandidato({ assessmentId, onConvidado }: { assessmentId: string
       await onConvidado();
     } catch (err) {
       if (err instanceof ApiError && err.status < 500) setErroEmail(err.message);
-      else setErro(err instanceof Error ? err.message : 'Erro ao criar o convite');
+      else setErro(err instanceof Error ? err.message : 'Error creating invitation');
     } finally {
       setEnviando(false);
     }
@@ -438,21 +438,20 @@ function ConvidarCandidato({ assessmentId, onConvidado }: { assessmentId: string
       setCopiado(true);
     } catch {
       // Sem permissão de clipboard: o campo fica selecionável pra copiar à mão.
-      setErro('Não deu para copiar automaticamente. Selecione o link e copie.');
+      setErro('Could not copy automatically. Select link and copy.');
     }
   }
 
   return (
     <section className="painel-card convidar-card">
-      <h2>Convidar candidato</h2>
+      <h2>Invite candidate</h2>
       <p className="painel-texto">
-        O convite é pessoal: só a conta de candidato com este email consegue fazer o teste,
-        uma única vez. Quem ainda não tem conta cria uma pelo link.
+        The invitation is personal: only the candidate account with this email can take the test once. Those who do not have an account yet create one by the link.
       </p>
       <form className="convidar-form convidar-form-simples" onSubmit={handleSubmit}>
         {erro && <p className="erro" role="alert">{erro}</p>}
         <label>
-          Email do candidato
+          Candidate email
           <input
             type="email"
             value={email}
@@ -463,7 +462,7 @@ function ConvidarCandidato({ assessmentId, onConvidado }: { assessmentId: string
           <CampoErro mensagem={erroEmail} />
         </label>
         <button type="submit" disabled={enviando}>
-          {enviando ? 'Criando convite...' : 'Enviar convite'}
+          {enviando ? 'Creating an invitation...' : 'Send invitation'}
         </button>
       </form>
 
@@ -471,15 +470,15 @@ function ConvidarCandidato({ assessmentId, onConvidado }: { assessmentId: string
         <div className="convite-criado" role="status">
           <p>
             {criado.emailEnviado
-              ? <>Enviamos o convite para <strong>{criado.convite.email}</strong>. Você também pode mandar o link abaixo por outro canal.</>
-              : <>Convite criado para <strong>{criado.convite.email}</strong>. O envio por email não está disponível agora — copie o link e mande por WhatsApp, LinkedIn ou outro canal.</>}
+              ? <>We sent the invitation to <strong>{criado.convite.email}</strong>. You can also send the link down by another channel.</>
+              : <>Invitation created for <strong>{criado.convite.email}</strong>. Email sending is not available now — copy the link and send it to WhatsApp, LinkedIn or another channel.</>}
           </p>
           <div className="convite-link">
-            <input type="text" readOnly value={criado.link} aria-label="Link do convite" onFocus={e => e.target.select()} />
-            <button type="button" onClick={copiar}>{copiado ? 'Copiado!' : 'Copiar link'}</button>
+            <input type="text" readOnly value={criado.link} aria-label="Invitation link" onFocus={e => e.target.select()} />
+            <button type="button" onClick={copiar}>{copiado ? 'Copied!' : 'Copy link'}</button>
           </div>
           <p className="convite-validade">
-            Vale enquanto o teste estiver aberto. Este link só aparece agora: se perder, convide o mesmo email de novo.
+            The link works while the assessment is open. Copy it now; if you lose it, invite the same email again.
           </p>
         </div>
       )}

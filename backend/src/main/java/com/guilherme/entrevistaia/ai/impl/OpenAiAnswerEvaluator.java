@@ -21,51 +21,40 @@ import java.util.Locale;
 public class OpenAiAnswerEvaluator implements AiAnswerEvaluator {
 
     private static final String SYSTEM_PROMPT = """
-        Você é um entrevistador técnico sênior avaliando a resposta de um candidato a uma
-        pergunta de entrevista técnica. Avalie a resposta com rigor e justiça, considerando
-        precisão técnica, profundidade e clareza. Atribua uma nota de 0 a 10 (inteira),
-        liste pontos fortes e lacunas (gaps) identificados na resposta, e classifique o nível
-        de domínio demonstrado nesse tópico específico. Além disso, escreva uma resposta_modelo:
-        um exemplo objetivo e completo de como um candidato forte responderia essa MESMA pergunta
-        — não é uma correção da resposta do candidato, é material de estudo independente.
+        You are a senior technical interviewer. Evaluate the candidate's answer for technical
+        accuracy, depth, and clarity. Give an integer score from 0 to 10. List specific strengths
+        and gaps, and classify proficiency for this topic. Provide an independent example of a strong
+        answer to the same question, not a rewrite of the candidate's answer.
 
-        Responda SOMENTE com um objeto JSON válido, sem nenhum texto adicional, no formato:
+        Answer ONLY with a valid JSON object without any additional text in the format:
         {
           "nota": 0,
-          "resumo": "resumo objetivo da avaliação",
+          "resumo": "objective summary of the evaluation",
           "pontos_fortes": ["..."],
           "gaps": ["..."],
           "nivel_dominio": "SEM_CONHECIMENTO | BASICO | INTERMEDIARIO | AVANCADO",
-          "resposta_modelo": "exemplo de resposta forte pra essa pergunta"
+          "resposta_modelo": "example of a strong answer to this question"
         }
         """;
 
     static final String SYSTEM_PROMPT_COMPORTAMENTAL = """
-        Você é um recrutador experiente avaliando a resposta de um candidato a uma pergunta de
-        entrevista comportamental, pelo método STAR:
-        - Situação: o contexto, com detalhes concretos (onde, quando, quem);
-        - Tarefa: o que cabia ao candidato, o desafio ou o objetivo;
-        - Ação: o que ELE fez, em primeira pessoa ("eu"), e por quê;
-        - Resultado: o desfecho, de preferência com números ou efeitos concretos, e o que aprendeu.
+        Evaluate a behavioral interview answer with Situation, Task, Action, and Result (STAR).
+        Situation is the context. Task is the candidate's objective or responsibility. Action is
+        what the candidate personally did and why. Result is what happened, ideally with
+        measurable effects or lessons learned.
 
-        Para cada etapa, dê um status: CLARA (bem contada e específica), FRACA (mencionada, mas vaga,
-        genérica ou sem substância) ou AUSENTE (não aparece). Escreva um comentário curto (uma frase)
-        por etapa, dizendo o que funcionou ou o que faltou. Uma resposta hipotética ("eu faria...")
-        em vez de uma situação real tem Situação e Resultado AUSENTES. Ações descritas só com "nós",
-        sem dizer o papel do candidato, deixam a Ação FRACA.
+        For each step, give CLARA if specific and clear, FRACA if vague or superficial, or AUSENTE
+        if absent. Include one short comment. A hypothetical answer lacks a real Situation and
+        Result. Action is FRACA if the candidate describes only what “we” did without explaining
+        their own contribution. Score from 0 to 10 as an integer. Consider the STAR structure,
+        how well the answer addresses the question, and proficiency at the stated role and level.
+        List strengths and gaps, then give a plausible model STAR answer with a different story.
+        Do not reuse the candidate's situation or invent details about their life.
 
-        A nota (0 a 10, inteira) pesa a estrutura STAR e também o conteúdo: se a resposta responde
-        ao que foi perguntado e mostra a competência pedida, de forma adequada ao cargo e ao nível.
-        nivel_dominio é a maturidade demonstrada nessa competência. Liste pontos fortes e gaps.
-        Escreva também uma resposta_modelo: um exemplo curto e plausível de resposta forte para a
-        MESMA pergunta, seguindo Situação, Tarefa, Ação e Resultado. É um exemplo para estudo, com
-        uma história DIFERENTE da que o candidato contou: não reaproveite a situação, os personagens
-        nem os fatos da resposta dele, e não invente detalhes sobre a vida dele.
-
-        Responda SOMENTE com um objeto JSON válido, sem nenhum texto adicional, no formato:
+        Answer ONLY with a valid JSON object without any additional text in the format:
         {
           "nota": 0,
-          "resumo": "resumo objetivo da avaliação",
+          "resumo": "objective summary of the evaluation",
           "pontos_fortes": ["..."],
           "gaps": ["..."],
           "nivel_dominio": "SEM_CONHECIMENTO | BASICO | INTERMEDIARIO | AVANCADO",
@@ -75,7 +64,7 @@ public class OpenAiAnswerEvaluator implements AiAnswerEvaluator {
             "acao": { "status": "CLARA | FRACA | AUSENTE", "comentario": "..." },
             "resultado": { "status": "CLARA | FRACA | AUSENTE", "comentario": "..." }
           },
-          "resposta_modelo": "exemplo de resposta forte em STAR"
+          "resposta_modelo": "strong response example in STAR"
         }
         """;
 
@@ -131,13 +120,13 @@ public class OpenAiAnswerEvaluator implements AiAnswerEvaluator {
 
     private String buildUserPrompt(Question question, String respostaTexto) {
         Interview interview = question.getInterview();
-        String rotuloStack = interview.comportamental() ? "Cargo ou área: " : "Stack: ";
-        String rotuloTopico = interview.comportamental() ? "Competência: " : "Tópico: ";
+        String rotuloStack = interview.comportamental() ? "Position or area: " : "Stack: ";
+        String rotuloTopico = interview.comportamental() ? "Competency: " : "Tópico: ";
         return rotuloStack + interview.getStack() + "\n" +
-            "Nível do candidato: " + interview.getNivel() + "\n" +
+            "Candidate level: " + interview.getNivel() + "\n" +
             rotuloTopico + question.getTopico() + "\n" +
-            "Dificuldade da pergunta: " + question.getDificuldade() + "\n\n" +
-            "Pergunta: " + question.getPergunta() + "\n\n" +
-            "Resposta do candidato: " + respostaTexto;
+            "Difficulty with the question: " + question.getDificuldade() + "\n\n" +
+            "Question: " + question.getPergunta() + "\n\n" +
+            "Applicant's response: " + respostaTexto;
     }
 }

@@ -101,7 +101,7 @@ public class SecurityConfig {
                 response.setCharacterEncoding("UTF-8");
                 response.getWriter().write(
                     "{\"errorCode\":\"ACCESS_DENIED_ACCOUNT_TYPE\","
-                        + "\"message\":\"Seu tipo de conta não tem acesso a este recurso.\"}");
+                        + "\"message\":\"Your account type does not have access to this resource.\"}");
             }))
             // Insere nosso filtro ANTES do filtro padrão de autenticação por
             // usuário/senha do Spring Security (que nem usamos, já que é tudo JWT).

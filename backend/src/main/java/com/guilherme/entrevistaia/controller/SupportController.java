@@ -35,7 +35,7 @@ import java.util.concurrent.Executors;
 public class SupportController {
 
     private static final Logger log = LoggerFactory.getLogger(SupportController.class);
-    static final String MENSAGEM_FALHA = "Não consegui responder agora. Tente de novo em instantes.";
+    static final String MENSAGEM_FALHA = "I couldn't answer that right now.";
 
     private final AiSupportChat supportChat;
     // Mesmo motivo do InterviewController: a chamada em streaming prende a

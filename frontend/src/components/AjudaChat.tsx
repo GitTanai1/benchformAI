@@ -23,22 +23,22 @@ const MAX_GUARDADAS = 30;
 
 const SUGESTOES: Record<TipoConta, string[]> = {
   CANDIDATO: [
-    'Como funciona o treino de entrevista?',
-    'Onde vejo os testes das empresas?',
-    'Por que não vejo a nota do teste?',
+    'How does interview training work?',
+    'Where do I see the company tests?',
+    'Why don\'t I see the test score?',
   ],
   RECRUTADOR: [
-    'Como crio um teste e convido candidatos?',
-    'Como adiciono alguém à equipe?',
-    'Onde mudo a logo e a cor da empresa?',
+    'How do I create a test and invite candidates?',
+    'How do I add someone to the team?',
+    'Where do I change the logo and the color of the company?',
   ],
 };
 
 function mensagemDeErro(err: unknown): string {
   if (err instanceof ApiError && err.status === 429) {
-    return 'Muitas perguntas seguidas. Espere um minuto e tente de novo.';
+    return 'Wait a minute and try again.';
   }
-  return err instanceof Error ? err.message : 'Não consegui responder agora. Tente de novo em instantes.';
+  return err instanceof Error ? err.message : 'I couldn\'t answer that right now.';
 }
 
 export function AjudaChat({ tipo }: { tipo: TipoConta }) {
@@ -90,7 +90,7 @@ export function AjudaChat({ tipo }: { tipo: TipoConta }) {
     setTexto('');
     setErro(null);
     setPendente(null);
-    setAnuncio('Escrevendo resposta...');
+    setAnuncio('Writing an answer...');
     setResposta('');
 
     const controle = new AbortController();
@@ -179,12 +179,12 @@ export function AjudaChat({ tipo }: { tipo: TipoConta }) {
           onKeyDown={aoTeclarNoPainel}
         >
           <div className="ajuda-cabecalho">
-            <h2 id={tituloId}>Ajuda</h2>
+            <h2 id={tituloId}>Help</h2>
             <div className="ajuda-cabecalho-acoes">
               {turnos.length > 0 && !respondendo && (
-                <button type="button" className="ajuda-limpar" onClick={limparConversa}>Limpar conversa</button>
+                <button type="button" className="ajuda-limpar" onClick={limparConversa}>Clear Chat</button>
               )}
-              <button type="button" className="ajuda-fechar" onClick={fechar} aria-label="Fechar ajuda">×</button>
+              <button type="button" className="ajuda-fechar" onClick={fechar} aria-label="Close Help">×</button>
             </div>
           </div>
 
@@ -192,10 +192,9 @@ export function AjudaChat({ tipo }: { tipo: TipoConta }) {
             {turnos.length === 0 && !respondendo && (
               <div className="ajuda-boas-vindas">
                 <p>
-                  Oi! Tiro dúvidas sobre como usar o app. Não vejo os dados da sua conta, mas
-                  explico onde encontrar cada coisa.
+                  Hi! I ask questions about how to use the app. I do not see your account data, but I explain where to find everything.
                 </p>
-                <ul className="ajuda-sugestoes" aria-label="Sugestões de pergunta">
+                <ul className="ajuda-sugestoes" aria-label="Question suggestions">
                   {SUGESTOES[tipo].map(s => (
                     <li key={s}>
                       <button type="button" onClick={() => void enviar(s)}>{s}</button>
@@ -206,20 +205,20 @@ export function AjudaChat({ tipo }: { tipo: TipoConta }) {
             )}
             {turnos.map((t, i) => (
               <div key={i} className={`ajuda-msg ajuda-msg-${t.papel === 'user' ? 'voce' : 'bot'}`}>
-                <span className="sr-only">{t.papel === 'user' ? 'Você: ' : 'Ajuda: '}</span>
+                <span className="sr-only">{t.papel === 'user' ? 'You: ' : 'Help: '}</span>
                 {t.texto}
               </div>
             ))}
             {respondendo && (
               <div className="ajuda-msg ajuda-msg-bot" aria-hidden="true">
-                {resposta || <span className="ajuda-digitando">Escrevendo</span>}
+                {resposta || <span className="ajuda-digitando">Generating</span>}
               </div>
             )}
             {erro && (
               <div className="ajuda-erro" role="alert">
                 <p>{erro}</p>
                 {pendente && (
-                  <button type="button" onClick={() => void enviar(pendente)}>Tentar de novo</button>
+                  <button type="button" onClick={() => void enviar(pendente)}>Try again</button>
                 )}
               </div>
             )}
@@ -229,20 +228,20 @@ export function AjudaChat({ tipo }: { tipo: TipoConta }) {
           <p className="sr-only" aria-live="polite">{anuncio}</p>
 
           <form className="ajuda-form" onSubmit={aoEnviar}>
-            <label className="sr-only" htmlFor={`${painelId}-campo`}>Sua dúvida</label>
+            <label className="sr-only" htmlFor={`${painelId}-campo`}>Your question</label>
             <textarea
               id={`${painelId}-campo`}
               ref={campoRef}
               rows={2}
               value={texto}
               maxLength={AJUDA_MAX_MENSAGEM}
-              placeholder="Escreva sua dúvida..."
+              placeholder="Write your question..."
               onChange={e => setTexto(e.target.value)}
               onKeyDown={aoTeclarNoCampo}
             />
             <div className="ajuda-form-rodape">
-              {restante <= 100 && <span className="ajuda-contador">{restante} caracteres restantes</span>}
-              <button type="submit" disabled={respondendo || texto.trim() === ''}>Enviar</button>
+              {restante <= 100 && <span className="ajuda-contador">{restante} characters left</span>}
+              <button type="submit" disabled={respondendo || texto.trim() === ''}>Send</button>
             </div>
           </form>
         </div>
@@ -257,7 +256,7 @@ export function AjudaChat({ tipo }: { tipo: TipoConta }) {
         onClick={() => (aberto ? fechar() : setAberto(true))}
       >
         <span aria-hidden="true" className="ajuda-botao-icone">?</span>
-        Ajuda
+        Help
       </button>
     </div>
   );

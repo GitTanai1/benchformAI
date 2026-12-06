@@ -35,9 +35,9 @@ function BackButton() {
   }
 
   return (
-    <button type="button" className="header-back" onClick={voltar} aria-label="Voltar">
+    <button type="button" className="header-back" onClick={voltar} aria-label="Back">
       <span aria-hidden="true">←</span>
-      <span className="header-back-label">Voltar</span>
+      <span className="header-back-label">Back</span>
     </button>
   );
 }
@@ -96,9 +96,9 @@ export function Layout({ children }: { children: ReactNode }) {
           <div className="header-left">
             {mostrarVoltar && <BackButton />}
             {naTelaDeAcesso && (
-              <Link to="/" className="header-back" aria-label="Página inicial">
+              <Link to="/" className="header-back" aria-label="Home">
                 <span aria-hidden="true">←</span>
-                <span className="header-back-label">Página inicial</span>
+                <span className="header-back-label">Home</span>
               </Link>
             )}
             <Link to="/" className="brand">
@@ -114,22 +114,22 @@ export function Layout({ children }: { children: ReactNode }) {
             )}
           </div>
           {mostrarAcessoVisitante && (
-            <nav className="header-visitante" aria-label="Acesso">
-              <Link to="/login" className="header-nav-link">Entrar</Link>
-              <Link to="/register" className="botao-link header-criar-conta">Criar conta</Link>
+            <nav className="header-visitante" aria-label="Access">
+              <Link to="/login" className="header-nav-link">Sign in</Link>
+              <Link to="/register" className="botao-link header-criar-conta">Create account</Link>
             </nav>
           )}
           {isAuthenticated && (
             <div className="header-user">
               {tipo === 'CANDIDATO' && (
-                <nav className="nav-candidato" aria-label="Candidato">
-                  <NavLink to="/convites" className="header-nav-link">Convites</NavLink>
-                  <NavLink to="/curriculo" className="header-nav-link">Analisar currículo</NavLink>
+                <nav className="nav-candidato" aria-label="Candidate">
+                  <NavLink to="/convites" className="header-nav-link">Invitations</NavLink>
+                  <NavLink to="/curriculo" className="header-nav-link">Review résumé</NavLink>
                 </nav>
               )}
               {modoEmpresa && (
-                <nav className="nav-empresa" aria-label="Modo empresa">
-                  <NavLink to="/" end className="header-nav-link">Painel</NavLink>
+                <nav className="nav-empresa" aria-label="Business mode">
+                  <NavLink to="/" end className="header-nav-link">Dashboard</NavLink>
                   <NavLink to="/empresa/testes" className="header-nav-link">Assessments</NavLink>
                   <NavLink to="/empresa/question-bank" className="header-nav-link">Question bank</NavLink>
                   <NavLink to="/empresa/equipe" className="header-nav-link">Reviewers</NavLink>
@@ -153,17 +153,17 @@ export function Layout({ children }: { children: ReactNode }) {
                 {menuAberto && (
                   <div className="header-conta-menu" role="menu">
                     <Link to="/conta" role="menuitem" onClick={() => setMenuAberto(false)}>
-                      {modoEmpresa ? 'Minha conta' : 'Detalhes da conta'}
+                      {modoEmpresa ? 'My account' : 'Account details'}
                     </Link>
                     <Link to="/conta?tab=config" role="menuitem" onClick={() => setMenuAberto(false)}>
-                      {modoEmpresa ? 'Configurações pessoais' : 'Configurações'}
+                      {modoEmpresa ? 'Personal Settings' : 'Settings'}
                     </Link>
                     {modoEmpresa && (
                       <Link to="/empresa/configuracoes" role="menuitem" onClick={() => setMenuAberto(false)}>
-                        Configurações da empresa
+                        Company Settings
                       </Link>
                     )}
-                    <button type="button" role="menuitem" onClick={handleLogout}>Sair</button>
+                    <button type="button" role="menuitem" onClick={handleLogout}>Sign out</button>
                   </div>
                 )}
               </div>

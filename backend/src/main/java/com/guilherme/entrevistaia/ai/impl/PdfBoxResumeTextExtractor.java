@@ -21,11 +21,11 @@ public class PdfBoxResumeTextExtractor implements ResumeTextExtractor {
         try (PDDocument document = Loader.loadPDF(arquivoPdf)) {
             String texto = new PDFTextStripper().getText(document).trim();
             if (texto.isBlank()) {
-                throw new ResumeParseException("Não foi possível extrair texto do PDF enviado (arquivo vazio ou só com imagens).");
+                throw new ResumeParseException("Could not extract text from the sent PDF (empty file or only with images).");
             }
             return texto;
         } catch (IOException e) {
-            throw new ResumeParseException("Não foi possível ler o arquivo enviado. Confirme que é um PDF válido.");
+            throw new ResumeParseException("Could not read the uploaded file. Confirm it is a valid PDF.");
         }
     }
 }

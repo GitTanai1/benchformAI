@@ -52,8 +52,8 @@ class QuestionPromptBuilderTest {
         String prompt = builder.build(i, 2);
 
         assertThat(prompt)
-            .contains("entrevista comportamental", "Cargo ou área: Analista de dados")
-            .contains("STAR: Situação CLARA, Tarefa FRACA, Ação CLARA, Resultado AUSENTE")
+            .contains("Behavioral interview", "Position or area: Analista de dados")
+            .contains("STAR: Situation CLARA, Task FRACA, Action CLARA, Result AUSENTE")
             .doesNotContain("Stack:");
     }
 }

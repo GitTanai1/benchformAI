@@ -32,15 +32,15 @@ describe('LoginPage', () => {
 
   async function preencherEEnviar(user: ReturnType<typeof userEvent.setup>) {
     await user.type(screen.getByLabelText('Email'), 'ana@teste.com');
-    await user.type(screen.getByLabelText('Senha'), 'segredo123');
-    await user.click(screen.getByRole('button', { name: 'Entrar' }));
+    await user.type(screen.getByLabelText('Password'), 'segredo123');
+    await user.click(screen.getByRole('button', { name: 'Sign in' }));
   }
 
   it('com ?voltar= (link de teste), volta pra ele depois de entrar', async () => {
     const user = userEvent.setup();
     vi.mocked(authApi.login).mockResolvedValue({ token: 't', nome: 'Ana', tipo: 'CANDIDATO', emailConfirmado: true });
     renderWithProviders(<LoginPage />, { route: '/login?voltar=%2Fteste%2Ftok' });
-    expect(screen.getByRole('link', { name: 'Cadastre-se' })).toHaveAttribute('href', '/register?voltar=%2Fteste%2Ftok');
+    expect(screen.getByRole('link', { name: 'Sign up' })).toHaveAttribute('href', '/register?voltar=%2Fteste%2Ftok');
 
     await preencherEEnviar(user);
 
@@ -62,7 +62,7 @@ describe('LoginPage', () => {
   it('já logado: não mostra o formulário (redireciona em vez de exibir o login com a conta no topo)', () => {
     renderWithProviders(<LoginPage />, { route: '/login', auth: { token: 'tok', nome: 'Ana' } });
 
-    expect(screen.queryByRole('heading', { name: 'Entrar' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Sign in' })).not.toBeInTheDocument();
     expect(screen.queryByLabelText('Email')).not.toBeInTheDocument();
   });
 
@@ -82,7 +82,7 @@ describe('LoginPage', () => {
 
     act(() => { window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT)); });
 
-    expect(screen.getByText('Sua sessão expirou. Faça login novamente.')).toBeInTheDocument();
+    expect(screen.getByText('Your session has expired. Log in again.')).toBeInTheDocument();
   });
 
   it('durante o envio o botão fica desabilitado e vira "Entrando..."', async () => {
@@ -93,7 +93,7 @@ describe('LoginPage', () => {
 
     await preencherEEnviar(user);
 
-    expect(screen.getByRole('button', { name: 'Entrando...' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Signing in...' })).toBeDisabled();
     resolver({ token: 't', nome: 'n', tipo: 'CANDIDATO', emailConfirmado: true });
     await waitFor(() => expect(navigateSpy).toHaveBeenCalled());
   });
@@ -102,30 +102,30 @@ describe('LoginPage', () => {
     vi.mocked(useSlowRequestHint).mockReturnValue(true);
     renderWithProviders(<LoginPage />, { route: '/login' });
 
-    expect(screen.getByText(/servidor está acordando/i)).toBeInTheDocument();
+    expect(screen.getByText(/server is waking up/i)).toBeInTheDocument();
   });
 
   it('não mostra o aviso enquanto useSlowRequestHint retorna false', () => {
     vi.mocked(useSlowRequestHint).mockReturnValue(false);
     renderWithProviders(<LoginPage />, { route: '/login' });
 
-    expect(screen.queryByText(/servidor está acordando/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/server is waking up/i)).not.toBeInTheDocument();
   });
 
   it('mostra o link "Esqueceu sua senha?" apontando para /esqueci-senha', () => {
     renderWithProviders(<LoginPage />, { route: '/login' });
-    expect(screen.getByRole('link', { name: 'Esqueceu sua senha?' })).toHaveAttribute('href', '/esqueci-senha');
+    expect(screen.getByRole('link', { name: 'Forgot your password?' })).toHaveAttribute('href', '/esqueci-senha');
   });
 
   it('o botão "Mostrar senha" revela o que foi digitado no campo de senha', async () => {
     const user = userEvent.setup();
     renderWithProviders(<LoginPage />, { route: '/login' });
 
-    const senha = screen.getByLabelText('Senha');
+    const senha = screen.getByLabelText('Password');
     await user.type(senha, 'minha-senha-secreta');
     expect(senha).toHaveAttribute('type', 'password');
 
-    await user.click(screen.getByRole('button', { name: 'Mostrar senha' }));
+    await user.click(screen.getByRole('button', { name: 'Show Password' }));
     expect(senha).toHaveAttribute('type', 'text');
     expect(senha).toHaveValue('minha-senha-secreta');
   });

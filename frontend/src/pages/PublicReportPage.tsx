@@ -5,7 +5,7 @@ import { interviewApi } from '../api/interviewApi';
 import { ErroCarga } from '../components/ErroCarga';
 import { Carregando } from '../components/HintServidor';
 import type { PublicReport } from '../types/interview';
-import { nivelPercebidoLabel, recomendacaoLabel } from '../labels';
+import { nivelPercebidoLabel, recomendacaoLabel, nivelLabel } from '../labels';
 
 // Versão pública do relatório — acessível sem login via link compartilhado
 // (ver botão "Compartilhar relatório" em InterviewReportPage). Deliberadamente
@@ -22,28 +22,28 @@ export function PublicReportPage() {
     setErro(null);
     interviewApi.getPublicReport(token)
       .then(setReport)
-      .catch(err => setErro(err instanceof Error ? err.message : 'Erro ao carregar relatório'));
+      .catch(err => setErro(err instanceof Error ? err.message : 'Error loading report'));
   }, [token, tentativa]);
 
   if (erro) {
     return (
       <div className="report-page">
         <ErroCarga mensagem={erro} onTentar={() => setTentativa(t => t + 1)} />
-        <Link to="/">Ir para o Entrevix</Link>
+        <Link to="/">Go to BenchForm AI</Link>
       </div>
     );
   }
 
   if (!report) {
-    return <div className="report-page"><Carregando texto="Carregando relatório..." /></div>;
+    return <div className="report-page"><Carregando texto="Loading report..." /></div>;
   }
 
   return (
     <div className="report-page">
       <p className="public-report-tag">
-        Relatório de entrevista {report.tipo === 'COMPORTAMENTAL' ? 'comportamental' : 'técnica'} — {report.stack} · {report.nivel}
+        {report.tipo === 'COMPORTAMENTAL' ? 'Behavioral' : 'Technical'} interview report — {report.stack} · {nivelLabel[report.nivel] ?? report.nivel}
       </p>
-      <h1>Resultado da entrevista</h1>
+      <h1>Interview result</h1>
 
       <div className={`recomendacao recomendacao-${report.recomendacao.toLowerCase()}`}>
         {recomendacaoLabel[report.recomendacao]}
@@ -56,17 +56,17 @@ export function PublicReportPage() {
         >
           <span className="nota-ring-inner">
             <span className="nota-geral">{report.notaGeral}</span>
-            <span className="nota-geral-max">de 10</span>
+            <span className="nota-geral-max">out of 10</span>
           </span>
         </span>
-        <span className="nivel-percebido">Nível percebido: {nivelPercebidoLabel[report.nivelPercebido]}</span>
+        <span className="nivel-percebido">Perceived level: {nivelPercebidoLabel[report.nivelPercebido]}</span>
       </div>
 
       <p className="resumo-executivo">{report.resumoExecutivo}</p>
 
       {report.pontosFortes.length > 0 && (
         <section>
-          <h2>Pontos fortes</h2>
+          <h2>Strengths</h2>
           <ul className="pontos-fortes">
             {report.pontosFortes.map((ponto, idx) => <li key={idx}>{ponto}</li>)}
           </ul>
@@ -75,14 +75,14 @@ export function PublicReportPage() {
 
       {report.pontosFracos.length > 0 && (
         <section>
-          <h2>Pontos de melhoria</h2>
+          <h2>Improvement points</h2>
           <ul className="pontos-fracos">
             {report.pontosFracos.map((ponto, idx) => <li key={idx}>{ponto}</li>)}
           </ul>
         </section>
       )}
 
-      <Link to="/" className="nova-entrevista">Feito com Entrevix</Link>
+      <Link to="/" className="nova-entrevista">Powered by BenchForm AI</Link>
     </div>
   );
 }

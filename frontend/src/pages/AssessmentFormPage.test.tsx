@@ -54,18 +54,18 @@ describe('AssessmentFormPage', () => {
       await user.click(screen.getByLabelText(label));
       await user.paste(texto);
     };
-    await colar('Título', ' Back-end Java ');
+    await colar('Title', ' Back-end Java ');
     await colar('Stack', 'Java');
-    await user.click(screen.getByRole('button', { name: '+ Adicionar pergunta' }));
-    await colar('Pergunta fixa 1', 'Fale de um projeto seu.');
-    await user.click(screen.getByRole('button', { name: '+ Adicionar pergunta' }));
-    await user.click(screen.getByRole('button', { name: 'Criar teste' }));
+    await user.click(screen.getByRole('button', { name: '+ Add question' }));
+    await colar('Fixed question 1', 'Fale de um projeto seu.');
+    await user.click(screen.getByRole('button', { name: '+ Add question' }));
+    await user.click(screen.getByRole('button', { name: 'Create assessment' }));
 
     await waitFor(() => expect(assessmentApi.create).toHaveBeenCalledWith({
       titulo: 'Back-end Java', stack: 'Java', nivel: 'junior', totalPerguntas: 8,
       descricaoVaga: null, perguntasFixas: ['Fale de um projeto seu.'],
     }));
-    await waitFor(() => expect(navigateSpy).toHaveBeenCalledWith('/empresa/testes/novo-1', { replace: true, state: { sucesso: 'Teste criado.' } }));
+    await waitFor(() => expect(navigateSpy).toHaveBeenCalledWith('/empresa/testes/novo-1', { replace: true, state: { sucesso: 'Test created.' } }));
   });
 
   it('edição: carrega os dados e salva com PUT', async () => {
@@ -76,7 +76,7 @@ describe('AssessmentFormPage', () => {
 
     expect(await screen.findByDisplayValue('Back-end Java')).toBeInTheDocument();
     expect(screen.getByDisplayValue('P fixa')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Salvar alterações' }));
+    await user.click(screen.getByRole('button', { name: 'Save changes' }));
 
     expect(assessmentApi.update).toHaveBeenCalledWith('as-1', expect.objectContaining({ perguntasFixas: ['P fixa'] }));
   });
@@ -85,21 +85,21 @@ describe('AssessmentFormPage', () => {
     vi.mocked(assessmentApi.get).mockResolvedValue(makeAssessment({ editavel: false }));
     renderEdicao();
 
-    expect(await screen.findByText('Este teste não pode mais ser editado')).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Salvar alterações' })).not.toBeInTheDocument();
+    expect(await screen.findByText('This test can no longer be edited')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Save changes' })).not.toBeInTheDocument();
   });
 
   describe('rascunho', () => {
     it('teste novo: recupera depois de recarregar e deixa descartar', async () => {
       const { unmount } = renderNovo();
-      await userEvent.type(screen.getByLabelText('Título'), 'Vaga X');
+      await userEvent.type(screen.getByLabelText('Title'), 'Vaga X');
       unmount();
 
       renderNovo();
 
-      expect(screen.getByLabelText('Título')).toHaveValue('Vaga X');
-      await userEvent.click(screen.getByRole('button', { name: 'Descartar rascunho' }));
-      expect(screen.getByLabelText('Título')).toHaveValue('');
+      expect(screen.getByLabelText('Title')).toHaveValue('Vaga X');
+      await userEvent.click(screen.getByRole('button', { name: 'Discard draft' }));
+      expect(screen.getByLabelText('Title')).toHaveValue('');
       expect(screen.queryByRole('status')).not.toBeInTheDocument();
     });
 
@@ -109,40 +109,40 @@ describe('AssessmentFormPage', () => {
 
       renderNovo();
 
-      expect(screen.queryByRole('button', { name: 'Descartar rascunho' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Discard draft' })).not.toBeInTheDocument();
     });
 
     it('edição: o rascunho vem por cima do que está salvo', async () => {
       vi.mocked(assessmentApi.get).mockResolvedValue(makeAssessment());
       const { unmount } = renderEdicao();
-      const titulo = await screen.findByLabelText('Título');
+      const titulo = await screen.findByLabelText('Title');
       await userEvent.type(titulo, ' editado');
       unmount();
 
       renderEdicao();
 
-      expect(await screen.findByLabelText('Título')).toHaveValue('Back-end Java editado');
-      await userEvent.click(screen.getByRole('button', { name: 'Descartar rascunho' }));
-      expect(screen.getByLabelText('Título')).toHaveValue('Back-end Java');
+      expect(await screen.findByLabelText('Title')).toHaveValue('Back-end Java editado');
+      await userEvent.click(screen.getByRole('button', { name: 'Discard draft' }));
+      expect(screen.getByLabelText('Title')).toHaveValue('Back-end Java');
     });
 
     it('salvar apaga o rascunho', async () => {
       const { unmount } = renderNovo();
-      await userEvent.type(screen.getByLabelText('Título'), 'Vaga X');
+      await userEvent.type(screen.getByLabelText('Title'), 'Vaga X');
       await userEvent.type(screen.getByLabelText('Stack'), 'Java');
-      await userEvent.click(screen.getByRole('button', { name: 'Criar teste' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Create assessment' }));
       await waitFor(() => expect(navigateSpy).toHaveBeenCalled());
       unmount();
 
       renderNovo();
 
-      expect(screen.getByLabelText('Título')).toHaveValue('');
+      expect(screen.getByLabelText('Title')).toHaveValue('');
     });
 
     it('edição que falha ao carregar não apaga o rascunho e deixa tentar de novo', async () => {
       vi.mocked(assessmentApi.get).mockResolvedValueOnce(makeAssessment());
       const { unmount } = renderEdicao();
-      await userEvent.type(await screen.findByLabelText('Título'), ' editado');
+      await userEvent.type(await screen.findByLabelText('Title'), ' editado');
       unmount();
 
       vi.mocked(assessmentApi.get).mockRejectedValueOnce(new Error('Sem conexão'));
@@ -150,9 +150,9 @@ describe('AssessmentFormPage', () => {
       expect(await screen.findByRole('alert')).toHaveTextContent('Sem conexão');
 
       vi.mocked(assessmentApi.get).mockResolvedValueOnce(makeAssessment());
-      await userEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
 
-      expect(await screen.findByLabelText('Título')).toHaveValue('Back-end Java editado');
+      expect(await screen.findByLabelText('Title')).toHaveValue('Back-end Java editado');
     });
   });
 });

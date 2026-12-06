@@ -5,6 +5,6 @@ package com.guilherme.entrevistaia.exception;
 // link novo". A mensagem é genérica de propósito (não diz qual dos três casos).
 public class InvalidResetTokenException extends AppException {
     public InvalidResetTokenException() {
-        super("AUTH_RESET_TOKEN_INVALID", "Link de recuperação inválido ou expirado. Peça um novo.", null);
+        super("AUTH_RESET_TOKEN_INVALID", "Invalid or expired recovery link. Ask for a new one.", null);
     }
 }

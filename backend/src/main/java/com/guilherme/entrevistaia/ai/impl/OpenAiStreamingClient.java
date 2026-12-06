@@ -52,7 +52,7 @@ public class OpenAiStreamingClient {
     // a partir dos deltas de novo.
     public String streamChatCompletion(String systemPrompt, String userPrompt, Consumer<String> onDelta) {
         return streamChat(List.of(
-            Map.of("role", "system", "content", systemPrompt),
+            Map.of("role", "system", "content", systemPrompt + "\nWrite all user-facing prose in English. Keep the specified JSON field names and enum values unchanged."),
             Map.of("role", "user", "content", userPrompt)
         ), 0.7, null, onDelta);
     }
@@ -72,7 +72,7 @@ public class OpenAiStreamingClient {
         try {
             jsonBody = objectMapper.writeValueAsString(body);
         } catch (IOException e) {
-            throw new AiStreamingException("Falha ao montar requisição de streaming: " + e.getMessage());
+            throw new AiStreamingException("Failed to mount streaming request: " + e.getMessage());
         }
 
         HttpRequest request = HttpRequest.newBuilder()
@@ -89,7 +89,7 @@ public class OpenAiStreamingClient {
                 httpClient.send(request, HttpResponse.BodyHandlers.ofLines());
 
             if (response.statusCode() >= 400) {
-                throw new AiStreamingException("OpenAI respondeu status " + response.statusCode());
+                throw new AiStreamingException("OpenAI responded status " + response.statusCode());
             }
 
             response.body().forEach(line -> {
@@ -111,11 +111,11 @@ public class OpenAiStreamingClient {
             });
         } catch (IOException | InterruptedException e) {
             if (e instanceof InterruptedException) Thread.currentThread().interrupt();
-            throw new AiStreamingException("Falha na chamada de streaming à OpenAI: " + e.getMessage());
+            throw new AiStreamingException("OpenAI streaming call failed: " + e.getMessage());
         }
 
         if (full.isEmpty()) {
-            throw new AiStreamingException("OpenAI não devolveu nenhum conteúdo no streaming.");
+            throw new AiStreamingException("OpenAI did not return any content in streaming.");
         }
 
         return full.toString();

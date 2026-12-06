@@ -4,94 +4,94 @@ import type {
 } from './types/interview';
 
 export const tamanhoEmpresaLabel: Record<TamanhoEmpresa, string> = {
-  ATE_10: 'Até 10 pessoas',
-  DE_11_A_50: '11 a 50 pessoas',
-  DE_51_A_200: '51 a 200 pessoas',
-  DE_201_A_1000: '201 a 1.000 pessoas',
-  MAIS_DE_1000: 'Mais de 1.000 pessoas',
+  ATE_10: 'Up to 10 people',
+  DE_11_A_50: '11 to 50 people',
+  DE_51_A_200: '51 to 200 people',
+  DE_201_A_1000: '201 to 1,000 people',
+  MAIS_DE_1000: 'More than 1,000 people',
 };
 
 // Traduz os valores de enum que vêm crus da API (sempre em maiúsculas, ver
 // types/interview.ts) para o rótulo exibido na tela — mantém os componentes
 // livres de cadeias de if/switch repetidas.
 export const dificuldadeLabel: Record<Dificuldade, string> = {
-  BASICO: 'Básico',
-  INTERMEDIARIO: 'Intermediário',
-  AVANCADO: 'Avançado',
+  BASICO: 'Basic',
+  INTERMEDIARIO: 'Intermediate',
+  AVANCADO: 'Advanced',
 };
 
 export const nivelDominioLabel: Record<NivelDominio, string> = {
-  SEM_CONHECIMENTO: 'Sem conhecimento',
-  BASICO: 'Básico',
-  INTERMEDIARIO: 'Intermediário',
-  AVANCADO: 'Avançado',
+  SEM_CONHECIMENTO: 'No knowledge',
+  BASICO: 'Basic',
+  INTERMEDIARIO: 'Intermediate',
+  AVANCADO: 'Advanced',
 };
 
 export const nivelPercebidoLabel: Record<NivelPercebido, string> = {
-  JUNIOR: 'Júnior',
-  PLENO: 'Pleno',
-  SENIOR: 'Sênior',
+  JUNIOR: 'Junior',
+  PLENO: 'Mid-level',
+  SENIOR: 'Senior',
 };
 
 export const recomendacaoLabel: Record<Recomendacao, string> = {
-  APROVADO: 'Aprovado',
-  APROVADO_COM_RESSALVAS: 'Aprovado com ressalvas',
-  NAO_APROVADO: 'Não aprovado',
+  APROVADO: 'Recommended',
+  APROVADO_COM_RESSALVAS: 'Recommended with reservations',
+  NAO_APROVADO: 'Not recommended',
 };
 
 export const veredictoCurriculoLabel: Record<VeredictoCurriculo, string> = {
-  RUIM: 'Ruim',
-  REGULAR: 'Regular',
-  BOM: 'Bom',
-  EXCELENTE: 'Excelente',
+  RUIM: 'Poor',
+  REGULAR: 'Fair',
+  BOM: 'Good',
+  EXCELENTE: 'Excellent',
 };
 
 export const tipoContaLabel: Record<TipoConta, string> = {
-  CANDIDATO: 'Candidato',
-  RECRUTADOR: 'Recrutador',
+  CANDIDATO: 'Candidate',
+  RECRUTADOR: 'Recruiter',
 };
 
 export const papelEmpresaLabel: Record<PapelEmpresa, string> = {
-  ADMIN: 'Administrador',
-  RECRUTADOR: 'Recrutador',
+  ADMIN: 'Administrator',
+  RECRUTADOR: 'Recruiter',
 };
 
 // Nível do teste/treino: o formulário grava em minúsculas (junior/pleno/senior).
 export const nivelLabel: Record<string, string> = {
-  junior: 'Júnior',
-  pleno: 'Pleno',
-  senior: 'Sênior',
+  junior: 'Junior',
+  pleno: 'Mid-level',
+  senior: 'Senior',
 };
 
 export const conviteTesteStatusLabel: Record<AssessmentInviteStatus, string> = {
-  PENDENTE: 'Aguardando o candidato',
-  ACEITO: 'Começou',
-  CANCELADO: 'Cancelado',
-  EXPIRADO: 'Vencido',
+  PENDENTE: 'Awaiting candidate',
+  ACEITO: 'Started',
+  CANCELADO: 'Canceled',
+  EXPIRADO: 'Expired',
 };
 
 // Andamento do candidato no teste, do ponto de vista da empresa.
 export const andamentoTesteLabel: Record<InterviewStatus, string> = {
-  EM_ANDAMENTO: 'Fazendo o teste',
-  FINALIZADA: 'Concluiu',
-  ABANDONADA: 'Desistiu',
+  EM_ANDAMENTO: 'In progress',
+  FINALIZADA: 'Completed',
+  ABANDONADA: 'Withdrew',
 };
 
 // Treino comportamental (v1.4): tipo e etapas do método STAR.
 export const tipoEntrevistaLabel: Record<TipoEntrevista, string> = {
-  TECNICA: 'Técnica',
-  COMPORTAMENTAL: 'Comportamental',
+  TECNICA: 'Technical',
+  COMPORTAMENTAL: 'Behavioral',
 };
 
 export const etapaStarLabel: Record<EtapaStar, string> = {
-  SITUACAO: 'Situação',
+  SITUACAO: 'Situation',
   TAREFA: 'Tarefa',
-  ACAO: 'Ação',
-  RESULTADO: 'Resultado',
+  ACAO: 'Action',
+  RESULTADO: 'Result',
 };
 
 export const statusEtapaStarLabel: Record<StatusEtapaStar, string> = {
-  CLARA: 'Clara',
-  FRACA: 'Fraca',
-  AUSENTE: 'Faltou',
+  CLARA: 'Clear',
+  FRACA: 'Weak',
+  AUSENTE: 'Missing',
 };

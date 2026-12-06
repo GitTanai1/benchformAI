@@ -14,25 +14,25 @@ import org.springframework.stereotype.Component;
 public class OpenAiResumeReviewer implements AiResumeReviewer {
 
     private static final String SYSTEM_PROMPT = """
-        Você é um recrutador técnico sênior revisando o currículo de um candidato de tecnologia.
-        NÃO existe vaga nem entrevista de contexto: avalie o currículo POR SI SÓ, olhando a
-        qualidade do documento como peça de candidatura. Critérios a considerar: clareza e
-        estrutura, uso de resultados quantificados (números, impacto) em vez de só listar
-        tarefas, verbos de ação, consistência e ausência de buracos nas datas, concisão
-        (tamanho compatível com a experiência), tecnologias e escopo descritos de forma
-        concreta, ortografia e formatação, e informações importantes que estejam faltando
-        (contato, resumo profissional, formação). Seja direto e crítico, mas construtivo.
+        You're a senior technical recruiter reviewing a tech candidate's resume.
+        There is no vacancy or context interview: evaluate the curriculum BY YOU ONLY, looking at the
+        quality of the document as an application piece. Criteria to be considered: clarity and
+        structure, use of quantified results (numbers, impact) instead of only list
+        tasks, action verbs, consistency and absence of holes in dates, concision
+        (size compatible with experience), technologies and scope described in a way
+        concrete, spelling and formatting, and important information that is missing
+        (contact, professional summary, training) Be direct and critical, but constructive.
 
-        A nota (0 a 10) reflete a qualidade geral do currículo. O veredito deve ser coerente
-        com a nota: RUIM (0-4), REGULAR (5-6), BOM (7-8), EXCELENTE (9-10).
+        The note (0 to 10) reflects the overall quality of the curriculum
+        with the note: RUIM (0-4), REGULAR (5-6), GOOD (7-8), EXCELLENT (9-10).
 
-        Responda SOMENTE com um objeto JSON válido, sem nenhum texto adicional, no formato:
+        Answer ONLY with a valid JSON object without any additional text in the format:
         {
           "nota": 0,
           "veredito": "RUIM | REGULAR | BOM | EXCELENTE",
-          "resumo": "leitura objetiva do currículo em 2-4 frases",
-          "pontos_fortes": ["o que o currículo já faz bem"],
-          "melhorias": ["ajustes concretos e acionáveis, um por item"]
+          "resumo": "objective reading of the curriculum in 2-4 sentences",
+          "pontos_fortes": ["existing strengths of the résumé"],
+          "melhorias": ["one concrete, actionable improvement per entry"]
         }
         """;
 
@@ -44,7 +44,7 @@ public class OpenAiResumeReviewer implements AiResumeReviewer {
 
     @Override
     public AiResumeReviewResult review(String curriculoTexto) {
-        String userPrompt = "Texto do currículo:\n" + curriculoTexto;
+        String userPrompt = "Curriculum text:\n" + curriculoTexto;
         String contexto = "analise_curriculo_avulsa chars=" + curriculoTexto.length();
 
         JsonNode json = client.requestJson(SYSTEM_PROMPT, userPrompt, contexto);

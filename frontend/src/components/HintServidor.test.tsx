@@ -12,7 +12,7 @@ describe('HintServidor', () => {
 
     act(() => vi.advanceTimersByTime(4000));
 
-    expect(screen.getByRole('status')).toHaveTextContent('O servidor está acordando');
+    expect(screen.getByRole('status')).toHaveTextContent('The server is waking up');
   });
 
   it('não aparece sem nada em andamento', () => {
@@ -22,8 +22,8 @@ describe('HintServidor', () => {
   });
 
   it('Carregando mostra o texto na hora e o aviso depois', () => {
-    render(<Carregando texto="Carregando convite..." />);
-    expect(screen.getByText('Carregando convite...')).toBeInTheDocument();
+    render(<Carregando texto="Loading invitation..." />);
+    expect(screen.getByText('Loading invitation...')).toBeInTheDocument();
 
     act(() => vi.advanceTimersByTime(4000));
 

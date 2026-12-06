@@ -17,7 +17,7 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.RUNTIME)
 @Constraint(validatedBy = CnpjValidator.class)
 public @interface Cnpj {
-    String message() default "CNPJ inválido";
+    String message() default "Invalid CNPJ";
     Class<?>[] groups() default {};
     Class<? extends Payload>[] payload() default {};
 }

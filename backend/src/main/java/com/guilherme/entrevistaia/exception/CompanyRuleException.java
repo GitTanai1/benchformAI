@@ -19,55 +19,55 @@ public class CompanyRuleException extends AppException {
 
     public static CompanyRuleException nomeEmpresaObrigatorio() {
         return new CompanyRuleException("VALIDATION_ERROR",
-            "nomeEmpresa: obrigatório para conta de recrutador", HttpStatus.BAD_REQUEST);
+            "company name: required for recruiter account", HttpStatus.BAD_REQUEST);
     }
 
     // Recrutador sem empresa (foi removido da equipe) — o front mostra o
     // formulário de criar uma nova.
     public static CompanyRuleException semEmpresa() {
         return new CompanyRuleException("COMPANY_NOT_FOUND",
-            "Você não faz parte de nenhuma empresa.", HttpStatus.NOT_FOUND);
+            "You're not part of any company.", HttpStatus.NOT_FOUND);
     }
 
     public static CompanyRuleException jaTemEmpresa() {
         return new CompanyRuleException("COMPANY_ALREADY_EXISTS",
-            "Você já faz parte de uma empresa.", HttpStatus.CONFLICT);
+            "You're already part of a company.", HttpStatus.CONFLICT);
     }
 
     public static CompanyRuleException adminObrigatorio() {
         return new CompanyRuleException("COMPANY_ADMIN_REQUIRED",
-            "Só administradores da empresa podem fazer isso.", HttpStatus.FORBIDDEN);
+            "Only company administrators can do that.", HttpStatus.FORBIDDEN);
     }
 
     public static CompanyRuleException membroNaoEncontrado() {
         return new CompanyRuleException("COMPANY_MEMBER_NOT_FOUND",
-            "Membro não encontrado na sua empresa.", HttpStatus.NOT_FOUND);
+            "Member not found in your company.", HttpStatus.NOT_FOUND);
     }
 
     public static CompanyRuleException ultimoAdmin() {
         return new CompanyRuleException("COMPANY_LAST_ADMIN",
-            "A empresa precisa de pelo menos um administrador. Promova outro membro antes.",
+            "The company needs at least one administrator. Promote another member before.",
             HttpStatus.CONFLICT);
     }
 
     public static CompanyRuleException naoPodeRemoverASiMesmo() {
         return new CompanyRuleException("COMPANY_CANNOT_REMOVE_SELF",
-            "Você não pode remover a si mesmo da equipe.", HttpStatus.CONFLICT);
+            "You can't remove yourself from the team.", HttpStatus.CONFLICT);
     }
 
     public static CompanyRuleException corInvalida() {
         return new CompanyRuleException("COMPANY_COLOR_INVALID",
-            "Cor inválida. Use o formato #RRGGBB, como #0f766e.", HttpStatus.BAD_REQUEST);
+            "Invalid color. Use #RRGGBB format, as #0f766e.", HttpStatus.BAD_REQUEST);
     }
 
     public static CompanyRuleException siteInvalido() {
         return new CompanyRuleException("COMPANY_SITE_INVALID",
-            "Site inválido. Use um endereço como https://suaempresa.com.br.", HttpStatus.BAD_REQUEST);
+            "Invalid website. Use an address like https://suaempresa.com.br.", HttpStatus.BAD_REQUEST);
     }
 
     public static CompanyRuleException conviteInvalido() {
         return new CompanyRuleException("COMPANY_INVITE_INVALID",
-            "Este convite não é válido: pode ter expirado, sido cancelado ou já usado.",
+            "This invitation is not valid: it may have expired, cancelled or already used.",
             HttpStatus.NOT_FOUND);
     }
 }

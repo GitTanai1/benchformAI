@@ -14,19 +14,18 @@ import java.util.List;
 public class OpenAiWeaknessGrouper implements AiWeaknessGrouper {
 
     private static final String SYSTEM_PROMPT = """
-        Você é um mentor técnico analisando o histórico de treinos de entrevista de um candidato.
-        Você recebe os pontos fracos apontados no relatório de cada treino, numerados.
-        Agrupe os pontos fracos que tratam do MESMO assunto, mesmo escritos com palavras diferentes,
-        e devolva só os temas que aparecem em PELO MENOS 2 treinos diferentes.
-        Cada tema deve ter um nome curto (até 6 palavras) e uma descrição de uma frase, dirigida
-        ao candidato (você), dizendo o que ele precisa reforçar. Ordene do tema mais frequente ao
-        menos frequente. Não invente temas que não estejam nos pontos fracos. Se nada se repetir,
-        devolva a lista vazia.
+        You're a technical mentor analyzing a candidate's history of interview training.
+        You get the weak points pointed out in the report of each training, numbered.
+        Group the weak points that deal with the same subject, even written with different words,
+        Return only themes that occur in at least two different practice interviews.
+        Each theme should have a short name (up to 6 words) and a description of a phrase, addressed
+        to the candidate (you), describing what to improve. Sort by frequency, highest first.
+        Do not invent themes. If none qualify, return an empty list.
 
-        Responda SOMENTE com um objeto JSON válido, sem nenhum texto adicional, no formato:
+        Answer ONLY with a valid JSON object without any additional text in the format:
         {
           "temas": [
-            {"tema": "nome curto", "descricao": "uma frase", "treinos": [1, 3]}
+            {"tema": "short name", "descricao": "one sentence", "treinos": [1, 3]}
           ]
         }
         """;
@@ -52,9 +51,9 @@ public class OpenAiWeaknessGrouper implements AiWeaknessGrouper {
     }
 
     private String buildUserPrompt(List<Treino> treinos) {
-        StringBuilder sb = new StringBuilder("Pontos fracos de cada treino:\n");
+        StringBuilder sb = new StringBuilder("Weak points of each training:\n");
         for (Treino t : treinos) {
-            sb.append("\nTreino ").append(t.numero()).append(" (").append(t.stack())
+            sb.append("\nPractice interview ").append(t.numero()).append(" (").append(t.stack())
                 .append(" · ").append(t.nivel()).append("):\n");
             t.pontosFracos().forEach(p -> sb.append("- ").append(p).append("\n"));
         }
